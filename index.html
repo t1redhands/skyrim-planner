@@ -531,6 +531,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     <nav class="steps" id="playNav" role="tablist" aria-label="Play-through" hidden>
       <button role="tab" id="tab-play" aria-controls="p-play" aria-selected="false" data-step="play">Now</button>
       <button role="tab" id="tab-pcoll" aria-controls="p-pcoll" aria-selected="false" data-step="pcoll">Collections</button>
+      <button role="tab" id="tab-pshop" aria-controls="p-pshop" aria-selected="false" data-step="pshop">Shopping</button>
       <button role="tab" id="tab-pspeed" aria-controls="p-pspeed" aria-selected="false" data-step="pspeed">Speed leveling</button>
       <button role="tab" id="tab-journal" aria-controls="p-journal" aria-selected="false" data-step="journal">Journal</button>
     </nav>
@@ -932,6 +933,18 @@ footer p { margin: 4px 0; max-width: 80ch; }
     </div>
     <div id="pcollTally" class="milestones"></div>
     <div class="gear-sets" id="pcollList"></div>
+  </section>
+  <section class="panel" id="p-pshop" role="tabpanel" aria-labelledby="tab-pshop" hidden>
+    <div class="intro">
+      <h2>Shopping</h2>
+      <p class="muted">Ingredients for the potions and food you marked as favorites, to tick off as you gather or buy them. Your favorites and what goes into each are listed below the list. To change the favorites, go back to planning (Loadout, Potions and Food).</p>
+    </div>
+    <div class="box craft-box">
+      <div class="xpbar" aria-hidden="true"><i id="shopBar"></i></div>
+      <p id="shopTally" role="status" style="margin:0"></p>
+      <div class="row" style="margin:0"><label class="check"><input type="checkbox" id="shopHide"> Hide what I have</label><label class="check"><input type="checkbox" id="shopPlant"> Only ingredients I can plant</label><button class="btn quiet" id="shopReset">Untick everything</button></div>
+    </div>
+    <div class="gear-sets" id="shopList"></div>
   </section>
   <section class="panel" id="p-pspeed" role="tabpanel" aria-labelledby="tab-pspeed" hidden>
     <div class="intro">
@@ -1431,7 +1444,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
   const J_KINDS = { start: 'Beginning', level: 'Level-up', perk: 'Perk', quest: 'Quest', item: 'Find', note: 'Entry' };
   const blankPlay = () => ({ on: false, start: 1, ups: [], date: { ...START_DATE } });
   function blankState(race = 'nord') {
-    return { v: 2, name: 'New character', race, alignment: 'Neutral Neutral', style: 'warrior', picks: {}, stones: { 20: null, 40: null, 60: null }, shouts: {}, spells: {}, buffs: {}, gear: {}, mods: {}, notes: '', moves: [], creature: null, collections: {}, got: {}, want: {}, allies: {}, pets: {}, play: blankPlay(), journal: [], speed: { path: '', done: {} }, craft: { path: '', added: {} }, has: { gear: {}, stone: {} }, potions: [], food: {}, scrolls: {}, spiders: {}, scrollUse: 'none', spiderUse: 'none', cwSide: 'none', dgSide: 'none', skipConflicts: false, quests: {}, done: {}, followers: {}, spouse: null, homes: {},
+    return { v: 2, name: 'New character', race, alignment: 'Neutral Neutral', style: 'warrior', picks: {}, stones: { 20: null, 40: null, 60: null }, shouts: {}, spells: {}, buffs: {}, gear: {}, mods: {}, notes: '', moves: [], creature: null, collections: {}, got: {}, want: {}, allies: {}, pets: {}, play: blankPlay(), journal: [], speed: { path: '', done: {} }, shopGot: {}, craft: { path: '', added: {} }, has: { gear: {}, stone: {} }, potions: [], food: {}, scrolls: {}, spiders: {}, scrollUse: 'none', spiderUse: 'none', cwSide: 'none', dgSide: 'none', skipConflicts: false, quests: {}, done: {}, followers: {}, spouse: null, homes: {},
       bands: { 20: [7, 6, 6], 40: [7, 7, 6], 60: [7, 7, 6] }, ratios: { 20: [1, 1, 1], 40: [1, 1, 1], 60: [1, 1, 1] }, example: false };
   }
   function exampleState() {
@@ -1496,6 +1509,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     out.play = pl && pl.on ? { on: true, start: Math.min(Math.max(parseInt(pl.start) || 1, 1), 81),
       ups: (Array.isArray(pl.ups) ? pl.ups : []).slice(0, 300).map(u => ({ a: [0, 1, 2].includes(u?.a) ? u.a : null, p: u?.p === 'save' || RANK[u?.p] ? u.p : null })),
       date: okDate(pl.date) || { ...START_DATE } } : blankPlay();
+    out.shopGot = Object.fromEntries(Object.keys(s.shopGot && typeof s.shopGot === 'object' ? s.shopGot : {}).filter(k => typeof k === 'string' && k.length < 80).map(k => [k, 1]));
     out.speed = { path: SPDP[s.speed?.path] ? s.speed.path : '', done: Object.fromEntries(Object.keys(s.speed?.done && typeof s.speed.done === 'object' ? s.speed.done : {}).filter(k => SPEED_IDS.has(k)).map(k => [k, 1])) };
     out.journal = (Array.isArray(s.journal) ? s.journal : []).slice(-3000).filter(e => e && typeof e === 'object').map(e => ({
       id: String(e.id || Math.random().toString(36).slice(2)).slice(0, 24), k: J_KINDS[e.k] ? e.k : 'note', at: typeof e.at === 'string' ? e.at.slice(0, 30) : new Date().toISOString(),
@@ -1577,8 +1591,9 @@ footer p { margin: 4px 0; max-width: 80ch; }
   function showStep(step) {
     document.querySelectorAll('nav.steps button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.step === step)));
     if (step === 'attributes') { step = 'skills'; psTab = 'attrs'; }   // attributes now live on the perk step
-    ['identity','skills','loadout','household','collections','quests','summary','play','pcoll','pspeed','journal'].forEach(p => $('p-' + p).hidden = p !== step);
-    const playing = step === 'play' || step === 'journal' || step === 'pcoll' || step === 'pspeed';
+    ['identity','skills','loadout','household','collections','quests','summary','play','pcoll','pshop','pspeed','journal'].forEach(p => $('p-' + p).hidden = p !== step);
+    const playing = step === 'play' || step === 'journal' || step === 'pcoll' || step === 'pspeed' || step === 'pshop';
+    if (step === 'pshop') renderShop();
     if (step === 'pcoll') renderPlayColl();
     if (step === 'pspeed') renderSpeed();
     if (playing !== (MODE === 'play')) setMode(playing ? 'play' : 'plan', false);
@@ -1600,7 +1615,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     $('planNav').hidden = m === 'play'; $('playNav').hidden = m !== 'play';
     $('modeBtn').textContent = m === 'play' ? 'Back to plan' : 'Play mode';
     document.body.dataset.mode = m;
-    if (go) { let s = null; try { s = localStorage.getItem(m === 'play' ? 'skp.pstep' : 'skp.step'); } catch {} showStep(m === 'play' ? (['journal', 'pcoll', 'pspeed'].includes(s) ? s : 'play') : (s && !['play', 'journal', 'pcoll', 'pspeed'].includes(s) ? s : 'identity')); }
+    if (go) { let s = null; try { s = localStorage.getItem(m === 'play' ? 'skp.pstep' : 'skp.step'); } catch {} showStep(m === 'play' ? (['journal', 'pcoll', 'pspeed', 'pshop'].includes(s) ? s : 'play') : (s && !['play', 'journal', 'pcoll', 'pspeed', 'pshop'].includes(s) ? s : 'identity')); }
   }
   $('modeBtn').addEventListener('click', () => setMode(MODE === 'play' ? 'plan' : 'play'));
 
@@ -3341,6 +3356,36 @@ footer p { margin: 4px 0; max-width: 80ch; }
     encode(state).then(c => { $('codeOut').value = c; $('codeLen').textContent = `(${c.length.toLocaleString()} characters)`; });
     renderSaved();
   }
+  // ---------- Shopping (play mode): the shopping list as a checklist ----------
+  const shopKey = r => r.name.toLowerCase();
+  let shopHide = false, shopPlant = false;
+  function renderShop() {
+    const sl = shoppingList(), got = state.shopGot, have = sl.filter(r => got[shopKey(r)]).length;
+    $('shopHide').checked = shopHide; $('shopPlant').checked = shopPlant;
+    $('shopBar').style.width = (sl.length ? have / sl.length * 100 : 0).toFixed(1) + '%';
+    $('shopTally').innerHTML = sl.length ? `<strong class="num">${have}</strong> of <span class="num">${sl.length}</span> ingredients in hand${have === sl.length ? ' · Ready to brew and cook.' : ''}` : 'Nothing to buy yet.';
+    if (!sl.length) { $('shopList').innerHTML = '<p class="muted">Mark some potions or food as favorites while planning (Loadout, then Potions or Food) and their ingredients show up here.</p>'; return; }
+    const rows = sl.filter(r => (!shopHide || !got[shopKey(r)]) && (!shopPlant || r.plant));
+    const where = r => { const w = r.ing?.source ? firstSentence(r.ing.source) : ''; return w.length > 12 ? w : ''; };   // skip bare labels like "Food."
+    const list = rows.length ? `<ul class="speed-list">${rows.map(r => { const k = shopKey(r), id = 'shp-' + k.replace(/[^a-z0-9]+/g, '-');
+      return `<li class="coll-item${got[k] ? ' done' : ''}"><input type="checkbox" id="${id}" data-shop="${esc(k)}"${got[k] ? ' checked' : ''}><div><label for="${id}"><strong>${esc(r.name)}</strong></label>${r.plant ? '<span class="tagd good">Can be planted</span>' : ''}${r.ing?.dlc && r.ing.dlc !== 'base' ? `<span class="tagd">${esc(DLC[r.ing.dlc] || r.ing.dlc)}</span>` : ''}<div class="pr">For ${esc(r.uses.join(', '))}${where(r) ? ` · ${esc(where(r))}` : ''}</div></div></li>`; }).join('')}</ul>`
+      : `<p class="muted" style="margin:0">${shopHide && rows.length < sl.length ? 'You have everything on the list.' : 'Nothing here matches.'}</p>`;
+    const favP = state.potions, favF = RECIPES.filter(r => state.food[r.id]);
+    const tick = n => got[n.toLowerCase().replace(/^\d+\s*(?:x|×)\s*/i, '').replace(/\s*\(.*\)$/, '').trim()] ? ' ✓' : '';
+    const recipes = `${favP.length ? `<h3 style="margin:14px 0 6px">Potions and poisons</h3><ul class="shop">${favP.map(x => `<li><strong>${esc(potionName(x.effects))}</strong> <span class="muted">· ${x.ingredients.map(id => esc(ING[id].name) + tick(ING[id].name)).join(' + ')}</span></li>`).join('')}</ul>` : ''}${favF.length ? `<h3 style="margin:14px 0 6px">Food</h3><ul class="shop">${favF.map(r => `<li><strong>${esc(r.name)}</strong> <span class="muted">· ${r.ingredients.map(n => esc(n) + tick(n)).join(' + ')}${r.method ? ` · ${esc({ cook: 'cooking pot', bake: 'oven' }[r.method] || r.method)}` : ''}</span></li>`).join('')}</ul>` : ''}`;
+    $('shopList').innerHTML = fold('shop-ing', 'Ingredients', list, { count: `${have} of ${sl.length}`, open: true }) + fold('shop-fav', 'Your favorites', recipes, { count: `${favP.length + favF.length}`, open: true });
+  }
+  $('shopList').addEventListener('change', e => {
+    const t = e.target; if (!t.dataset.shop) return;
+    if (t.checked) state.shopGot[t.dataset.shop] = 1; else delete state.shopGot[t.dataset.shop];
+    touch(); renderShop(); $(t.id)?.focus();
+  });
+  $('shopHide').addEventListener('change', e => { shopHide = e.target.checked; renderShop(); });
+  $('shopPlant').addEventListener('change', e => { shopPlant = e.target.checked; renderShop(); });
+  $('shopReset').addEventListener('click', e => {
+    const b = e.target; if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Confirm: untick everything'; return; }
+    delete b.dataset.armed; b.textContent = 'Untick everything'; state.shopGot = {}; touch(); renderShop();
+  });
   // ---------- Shopping list: ingredients for favorite potions and food ----------
   const ING_BY_NAME = Object.fromEntries(INGR.map(i => [i.name.toLowerCase(), i]));
   function shoppingList() {
@@ -3763,7 +3808,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     // some groups redraw when a choice changes: put focus back on the same choice
     if (!document.contains(items[i]) && group.id) { const g2 = $(group.id); const again = g2 && [...g2.querySelectorAll('[role="radio"], [role="tab"], button')].filter(b => b.offsetParent !== null)[i]; again?.focus(); }
   });
-  function renderAll() { renderSurvival(); renderHeader(); renderIdentity(); renderSkills(); renderAttributes(); renderLoadout(); renderHousehold(); renderQuests(); renderSummary(); if (MODE === 'play') { renderPlay(); renderJournal(); renderSpeed(); } }
+  function renderAll() { renderSurvival(); renderHeader(); renderIdentity(); renderSkills(); renderAttributes(); renderLoadout(); renderHousehold(); renderQuests(); renderSummary(); if (MODE === 'play') { renderPlay(); renderJournal(); renderSpeed(); renderShop(); } }
   renderAll();
   // a share link (#b=...) offers to open that build without overwriting this one silently
   async function checkShared() {
