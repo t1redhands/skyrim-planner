@@ -134,6 +134,10 @@
     "frostbitten-dreams-aura-of-dark-dreams",
     "frostbitten-dreams-midnight-globe",
     "frostbitten-dreams-mind-terror",
+    "constellation-gravity-diamond",
+    "constellation-stardust",
+    "constellation-celestial-rays",
+    "constellation-supernova",
     "flames",
     "frostbite",
     "sparks",
@@ -204,15 +208,292 @@
     "Flames of Coldharbour",
     "Vanilla",
     "Frostbitten Dreams Magic",
-    "Winter Wonderland Magic"
+    "Winter Wonderland Magic",
+    "Constellation Magic"
    ],
    "perkTree": {
     "pick": "both",
-    "vokrii": 92,
+    "vokrii": 112,
     "ascension": 48,
-    "unknown": 17,
-    "text": "Both trees, split by element. Its Destruction spells: 92 fire, frost or shock spells (Arclight, Odin, Vulcano and Winter Wonderland) that Vokrii's Augmented perks and their branches boost; 48 Natura spells that Ascension's Raw Power, Aspection and Execution boost; 17 from Flames of Coldharbour and Odin that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
-   }
+    "unknown": 4,
+    "text": "Split by element. Fire, frost, shock, mixed and force (112 spells) suit Vokrii's Destruction tree; stone, water and wind (48) suit Ascension 2; Winter Wonderland's frost spirits (4) are untested. Pick the tree that matches the elements you'll lean on; the spell list groups them."
+   },
+   "elements": [
+    {
+     "id": "fire",
+     "name": "Fire",
+     "tree": "vokrii",
+     "note": "Augmented Flames, then Devouring Flames and Scorched Earth. Constellation's cosmic spells count as fire (its mod page says so); Vulcano's molten fire is Darenii fire, not yet confirmed in game.",
+     "spells": [
+      "vulcano-molten-ash",
+      "vulcano-molten-bolt",
+      "vulcano-molten-touch",
+      "vulcano-molten-rune",
+      "vulcano-molten-lava",
+      "vulcano-molten-aura",
+      "vulcano-molten-contact",
+      "vulcano-molten-skoria",
+      "vulcano-molten-wall",
+      "vulcano-molten-fragment",
+      "vulcano-molten-blade",
+      "vulcano-molten-grasp",
+      "vulcano-molten-lava-rune",
+      "vulcano-molten-earth",
+      "vulcano-molten-core",
+      "vulcano-molten-lava-detonation",
+      "vulcano-molten-palm",
+      "vulcano-molten-ray",
+      "vulcano-molten-eruption",
+      "vulcano-molten-body",
+      "vulcano-molten-heart",
+      "constellation-stardust",
+      "constellation-celestial-rays",
+      "constellation-supernova",
+      "flames",
+      "firebolt",
+      "odin-taldam-s-scorcher",
+      "fire-rune",
+      "fireball",
+      "odin-firehand",
+      "odin-flame-darts",
+      "flame-cloak",
+      "incinerate",
+      "odin-wildfire",
+      "wall-of-flames",
+      "odin-firebloom",
+      "odin-flame-tempest",
+      "fire-storm",
+      "ignite",
+      "maras-wrath",
+      "unbounded-flames",
+      "arniels-convection"
+     ]
+    },
+    {
+     "id": "frost",
+     "name": "Frost",
+     "tree": "vokrii",
+     "note": "Augmented Frost, then Chilling Frost and Winter's Grasp. Flames of Coldharbour's cold fire is frost damage that works with frost perks, per its mod page.",
+     "spells": [
+      "flames-of-coldharbour-cold-flames",
+      "flames-of-coldharbour-cold-fire-bolt",
+      "flames-of-coldharbour-cold-burn-touch",
+      "flames-of-coldharbour-cold-fire-rune",
+      "flames-of-coldharbour-cold-fire-ball",
+      "flames-of-coldharbour-cold-flame-cloak",
+      "flames-of-coldharbour-greater-cold-flames",
+      "flames-of-coldharbour-cold-flame-touch",
+      "flames-of-coldharbour-cold-combustion",
+      "flames-of-coldharbour-wall-of-cold-flames",
+      "flames-of-coldharbour-cold-fire-grasp",
+      "flames-of-coldharbour-greater-cold-fire-rune",
+      "flames-of-coldharbour-cold-devastation",
+      "flames-of-coldharbour-cold-flame-tempest",
+      "flames-of-coldharbour-cold-fire-storm",
+      "flames-of-coldharbour-cold-scorch",
+      "flames-of-coldharbour-cold-fire-body",
+      "frostbite",
+      "ice-spike",
+      "odin-arctic-blast",
+      "frost-rune",
+      "ice-storm",
+      "odin-frosthand",
+      "odin-ice-shards",
+      "frost-cloak",
+      "icy-spear",
+      "odin-arctic-frost",
+      "wall-of-frost",
+      "odin-frostbloom",
+      "odin-black-winter",
+      "blizzard",
+      "freeze",
+      "unbounded-freezing"
+     ]
+    },
+    {
+     "id": "shock",
+     "name": "Shock",
+     "tree": "vokrii",
+     "note": "Augmented Shock, then Deafening Shock and Crackling Sphere. Arclight is Darenii shock magic, not yet confirmed in game.",
+     "spells": [
+      "arclight-arclight-sparks",
+      "arclight-arclight-bolt",
+      "arclight-arclight-touch",
+      "arclight-arclight-rune",
+      "arclight-arclight-chain",
+      "arclight-arclight-aura",
+      "arclight-arclight-contact",
+      "arclight-arclight-wall",
+      "arclight-arclight-flash",
+      "arclight-arclight-wave",
+      "arclight-arclight-grasp",
+      "arclight-arclight-charged-rune",
+      "arclight-arclight-discharge",
+      "arclight-arclight-detonation",
+      "arclight-arclight-palm",
+      "arclight-arclight-storm",
+      "arclight-arclight-body",
+      "sparks",
+      "lightning-bolt",
+      "odin-lightning-grasp",
+      "lightning-rune",
+      "chain-lightning",
+      "odin-stormhand",
+      "odin-charged-storm",
+      "lightning-cloak",
+      "thunderbolt",
+      "odin-thundering-grasp",
+      "wall-of-storms",
+      "odin-shockbloom",
+      "lightning-storm",
+      "odin-lightning-fury",
+      "unbounded-storms"
+     ]
+    },
+    {
+     "id": "mixed",
+     "name": "Mixed elements",
+     "tree": "vokrii",
+     "note": "Odin's Elemental spells deal fire, frost and shock at once, so all three Augmented perks add to them.",
+     "spells": [
+      "elemental-flare",
+      "elemental-bolt",
+      "elemental-burst",
+      "elemental-blast"
+     ]
+    },
+    {
+     "id": "force",
+     "name": "Force",
+     "tree": "vokrii",
+     "note": "Non-elemental Destruction, which Vokrii's own Raw Power boosts.",
+     "spells": [
+      "whirlwind-cloak"
+     ]
+    },
+    {
+     "id": "stone",
+     "name": "Stone",
+     "tree": "ascension",
+     "note": "Ascension's Raw Power and Execution add damage; Aspection adds Stone Shred, which lowers armor. Natura is one of the packs Ascension's page names.",
+     "spells": [
+      "natura-stone-spray",
+      "natura-stone-throw",
+      "natura-stone-rune",
+      "natura-stone-touch",
+      "natura-stone-shattering",
+      "natura-stone-cloak",
+      "natura-stone-hand",
+      "natura-greater-stone-spray",
+      "natura-stone-fall",
+      "natura-greater-stone-rune",
+      "natura-stone-grasp",
+      "natura-wall-of-stones",
+      "natura-stone-crack",
+      "natura-stone-fist",
+      "natura-stone-burst",
+      "natura-stone-hail"
+     ]
+    },
+    {
+     "id": "water",
+     "name": "Water",
+     "tree": "ascension",
+     "note": "Ascension's Raw Power and Execution add damage; Aspection adds Deep Waters, which drains Magicka and Stamina.",
+     "spells": [
+      "natura-water-spray",
+      "natura-water-bolt",
+      "natura-water-rune",
+      "natura-water-touch",
+      "natura-water-ball",
+      "natura-water-wave",
+      "natura-water-cloak",
+      "natura-water-hand",
+      "natura-greater-water-spray",
+      "natura-greater-water-rune",
+      "natura-water-grasp",
+      "natura-wall-of-water",
+      "natura-water-vortex",
+      "natura-water-palm",
+      "natura-water-surge",
+      "natura-water-geyser"
+     ]
+    },
+    {
+     "id": "wind",
+     "name": "Wind",
+     "tree": "ascension",
+     "note": "Ascension's Raw Power and Execution add damage; Aspection adds Wind Force, a chance to blow back targets under half Health.",
+     "spells": [
+      "natura-wind-current",
+      "natura-wind-gust",
+      "natura-wind-rune",
+      "natura-wind-touch",
+      "natura-wind-swirl",
+      "natura-wind-blade",
+      "natura-wind-cloak",
+      "natura-wind-push",
+      "natura-greater-wind-current",
+      "natura-greater-wind-rune",
+      "natura-wind-grasp",
+      "natura-wall-of-wind",
+      "natura-wind-gale",
+      "natura-wind-blow",
+      "natura-wind-storm",
+      "natura-wind-turbulence"
+     ]
+    },
+    {
+     "id": "aspect",
+     "name": "Natura Aspects",
+     "tree": "ascension",
+     "note": "Self-buffs that take on an animal or element's traits. Natura is an Ascension pack, but these are buffs, so damage perks matter less.",
+     "spells": [
+      "natura-aspect-of-the-viper",
+      "natura-aspect-of-the-fire-wyrm",
+      "natura-aspect-of-the-frost-wyrm",
+      "natura-aspect-of-the-shock-wyrm",
+      "natura-aspect-of-the-bear",
+      "natura-aspect-of-the-rain",
+      "natura-aspect-of-the-deer",
+      "natura-aspect-of-ferocity",
+      "natura-aspect-of-fury",
+      "natura-aspect-of-the-crab",
+      "natura-aspect-of-the-phoenix",
+      "natura-aspect-of-the-basilisk"
+     ]
+    },
+    {
+     "id": "spirits",
+     "name": "Frost spirits",
+     "tree": "unique",
+     "note": "Winter Wonderland (Kittytail): frost-spirit spells. Neither perk tree's page covers them, so they're a unique element until tested in game.",
+     "spells": [
+      "winter-wonderland-boreal-touch",
+      "winter-wonderland-boreal-nova",
+      "winter-wonderland-enchanted-snowball",
+      "winter-wonderland-enchanted-circle"
+     ]
+    },
+    {
+     "id": "support",
+     "name": "Support spells",
+     "tree": "none",
+     "note": "Spells from other schools that back up an elementalist; Destruction perks don't affect them.",
+     "spells": [
+      "frostbitten-dreams-shadow-pet",
+      "frostbitten-dreams-insomnia",
+      "frostbitten-dreams-fluttering-shadows",
+      "frostbitten-dreams-colors-of-nightmare",
+      "frostbitten-dreams-aura-of-dark-dreams",
+      "frostbitten-dreams-midnight-globe",
+      "frostbitten-dreams-mind-terror",
+      "constellation-gravity-diamond",
+      "odin-vulnerability",
+      "odin-dire-vulnerability"
+     ]
+    }
+   ]
   },
   {
    "id": "entropist",
@@ -454,11 +735,11 @@
     "Odin"
    ],
    "perkTree": {
-    "pick": "ascension",
-    "vokrii": 0,
+    "pick": "both",
+    "vokrii": 16,
     "ascension": 17,
-    "unknown": 21,
-    "text": "Ascension 2. Its Destruction spells: 17 Bloodmoon spells that Ascension's Raw Power, Aspection and Execution boost; 21 from Flames of Coldharbour and Odin that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
+    "unknown": 5,
+    "text": "Both trees, split by element. Its Destruction spells: 16 fire, frost or shock spells (Flames of Coldharbour) that Vokrii's Augmented perks and their branches boost; 17 Bloodmoon spells that Ascension's Raw Power, Aspection and Execution boost; 5 from Odin that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
    }
   },
   {
@@ -864,10 +1145,10 @@
    ],
    "perkTree": {
     "pick": "ascension",
-    "vokrii": 0,
+    "vokrii": 3,
     "ascension": 17,
-    "unknown": 12,
-    "text": "Ascension 2. Its Destruction spells: 17 Arcane spells that Ascension's Raw Power, Aspection and Execution boost; 12 from Astral and Constellation that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
+    "unknown": 9,
+    "text": "Ascension 2. Its Destruction spells: 3 fire, frost or shock spells (Constellation) that Vokrii's Augmented perks and their branches boost; 17 Arcane spells that Ascension's Raw Power, Aspection and Execution boost; 9 from Astral that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
    }
   },
   {

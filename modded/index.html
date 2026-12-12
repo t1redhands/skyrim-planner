@@ -2363,7 +2363,8 @@ footer p { margin: 4px 0; max-width: 80ch; }
   const USE_NOTE = { main: 'Who this character is: most perks and most fights.', secondary: 'Used in most fights, with a few perks behind it.', dabble: 'A few handy spells; no perks needed.' };
   const MAGIC = SCHOOLS.map(([k]) => k);
   const spellUse = t => DISCS.filter(d => state.spells[d.id]?.tier === t);
-  const TREE_TAG = { vokrii: "Vokrii's Destruction", ascension: 'Ascension 2', both: 'Vokrii + Ascension', unknown: 'Destruction tree unclear' };
+  const ELEM_TREE = { vokrii: "Vokrii's Destruction", ascension: 'Ascension 2', unique: 'Unique element: untested' };
+  const TREE_TAG = { vokrii: "Vokrii's Destruction", ascension: 'Ascension 2', both: 'Vokrii + Ascension, by element', unknown: 'Destruction tree unclear' };
   // how the perk plan backs up each level of use
   function spellIssues(d) {
     const v = state.spells[d.id]; if (!v || v.tier === 'dabble') return [];
@@ -2404,8 +2405,11 @@ footer p { margin: 4px 0; max-width: 80ch; }
       const schools = SCHOOLS.filter(([k]) => d.schools.includes(k));
       const bySchool = schools.map(([k, l]) => [k, l, shown.filter(s => s.school === k)]).filter(([, , x]) => x.length);
       const packs = d.packs.filter(n => PACK[n] && !['Odin', 'Vanilla'].includes(n));
-      const inner = bySchool.map(([k, l, x]) => `<h4 style="margin:.6rem 0 .2rem">${l} <span class="muted" style="font-weight:400">· ${x.length}</span></h4>` +
-          TIER_ORDER.map(t => [t, x.filter(s => s.tier === t)]).filter(([, y]) => y.length).map(([t, y]) => `<div class="pr" style="margin-top:.3rem">${TIER_LABEL[t] || t}</div><ul style="margin:.1rem 0 .3rem;padding-left:1.1rem">${y.map(spellRow).join('')}</ul>`).join('')).join('')
+      const tierList = x => TIER_ORDER.map(t => [t, x.filter(s => s.tier === t)]).filter(([, y]) => y.length).map(([t, y]) => `<div class="pr" style="margin-top:.3rem">${TIER_LABEL[t] || t}</div><ul style="margin:.1rem 0 .3rem;padding-left:1.1rem">${y.map(spellRow).join('')}</ul>`).join('');
+      const byElement = d.elements && d.elements.map(g => [g, shown.filter(s => g.spells.includes(s.id))]).filter(([, x]) => x.length);
+      const inner = (byElement ? byElement.map(([g, x]) => `<h4 style="margin:.8rem 0 .2rem">${esc(g.name)} <span class="muted" style="font-weight:400">· ${x.length}</span>${g.tree !== 'none' ? ` <span class="tagd${g.tree === 'unique' ? ' warn' : ''}">${esc(ELEM_TREE[g.tree])}</span>` : ''}</h4><div class="pr">${esc(g.note)}</div>` + tierList(x)).join('')
+        : bySchool.map(([k, l, x]) => `<h4 style="margin:.6rem 0 .2rem">${l} <span class="muted" style="font-weight:400">· ${x.length}</span></h4>` +
+          TIER_ORDER.map(t => [t, x.filter(s => s.tier === t)]).filter(([, y]) => y.length).map(([t, y]) => `<div class="pr" style="margin-top:.3rem">${TIER_LABEL[t] || t}</div><ul style="margin:.1rem 0 .3rem;padding-left:1.1rem">${y.map(spellRow).join('')}</ul>`).join('')).join(''))
         + (packs.length ? `<h4 style="margin:.8rem 0 .2rem">Where the pack spells come from</h4><ul style="margin:0;padding-left:1.1rem">${packs.map(n => { const pk = PACK[n]; return `<li><strong>${esc(n)}</strong> (${esc(pk.author)}): ${pk.where ? esc(pk.where) : 'see the mod page.'}${pk.url ? ` <a href="${esc(pk.url)}" target="_blank" rel="noopener">Mod page</a>` : ''}</li>`; }).join('')}</ul>` : '')
         + (d.packs.includes('Odin') ? '<p class="pr" style="margin-top:.6rem">Odin\'s spells here (the ones without a pack tag) are sold by the usual court wizards and College vendors: Adept tomes appear once the school reaches about 40, Expert at 65, and Master spells come from the College ritual quests at 90.</p>' : '');
       return `<div class="perk${v ? ' taken' : ''}" style="display:block"><div style="display:flex;gap:1rem;justify-content:space-between;align-items:flex-start"><div>
