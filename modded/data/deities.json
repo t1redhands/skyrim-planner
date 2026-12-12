@@ -30,7 +30,9 @@
     "imperial",
     "khajiit",
     "nord"
-   ]
+   ],
+   "followerGift": "Bonus damage against dragons, scaling with favor",
+   "devoteeGift": "Praying resets the cooldown on your last-used shout and power"
   },
   {
    "id": "arkay",
@@ -54,7 +56,9 @@
     "imperial",
     "nord",
     "woodElf"
-   ]
+   ],
+   "followerGift": "Health regenerates faster the more Health you're missing; you can perform Arkay's Rites",
+   "devoteeGift": "Revive at full Health after a fatal blow (costs favor)"
   },
   {
    "id": "dibella",
@@ -77,7 +81,9 @@
     "breton",
     "imperial",
     "nord"
-   ]
+   ],
+   "followerGift": "Lover's Comfort also improves all skills",
+   "devoteeGift": "Make a person in combat drop their gear and follow you (costs favor)"
   },
   {
    "id": "julianos",
@@ -98,7 +104,9 @@
    ],
    "starting": [
     "imperial"
-   ]
+   ],
+   "followerGift": "Spells cost less Magicka, scaling with favor",
+   "devoteeGift": "Spells and scrolls are more effective, scaling with favor"
   },
   {
    "id": "kynareth",
@@ -121,7 +129,9 @@
     "imperial",
     "khajiit",
     "nord"
-   ]
+   ],
+   "followerGift": "Move faster in combat",
+   "devoteeGift": "Praying summons a sacred sabre cat mount"
   },
   {
    "id": "mara",
@@ -145,7 +155,9 @@
     "imperial",
     "nord",
     "woodElf"
-   ]
+   ],
+   "followerGift": "Praying cures diseases for you and nearby allies",
+   "devoteeGift": "A healing aura for nearby living allies, scaling with favor"
   },
   {
    "id": "stendarr",
@@ -170,7 +182,9 @@
     "imperial",
     "nord",
     "woodElf"
-   ]
+   ],
+   "followerGift": "Take less damage from Daedra and undead, scaling with favor",
+   "devoteeGift": "Spend favor while praying for a short combat boost"
   },
   {
    "id": "talos",
@@ -192,7 +206,9 @@
    "starting": [
     "imperial",
     "nord"
-   ]
+   ],
+   "followerGift": "Bonus damage against elves, scaling with favor",
+   "devoteeGift": "Shout cooldowns halve when enemies die nearby"
   },
   {
    "id": "zenithar",
@@ -215,7 +231,9 @@
     "breton",
     "imperial",
     "nord"
-   ]
+   ],
+   "followerGift": "Learn Smithing, Alchemy and Enchanting faster and better",
+   "devoteeGift": "Praying lets you buy and sell items anywhere"
   },
   {
    "id": "azura",
@@ -230,7 +248,9 @@
     "darkElf",
     "khajiit"
    ],
-   "quest": "The Black Star"
+   "quest": "The Black Star",
+   "followerGift": "Nearby foes lose magic resistance and can't absorb spells",
+   "devoteeGift": "Paralyze a weakened person in combat (costs favor)"
   },
   {
    "id": "boethiah",
@@ -243,7 +263,9 @@
    "starting": [
     "darkElf"
    ],
-   "quest": "Boethiah's Calling"
+   "quest": "Boethiah's Calling",
+   "followerGift": "More damage when fighting a single opponent",
+   "devoteeGift": "Brief superior invisibility while praying (costs favor)"
   },
   {
    "id": "clavicus-vile",
@@ -254,7 +276,9 @@
     "darkElf"
    ],
    "starting": [],
-   "quest": "A Daedra's Best Friend"
+   "quest": "A Daedra's Best Friend",
+   "followerGift": "Conjuration effects last longer; praying makes pacts",
+   "devoteeGift": "Pray to wish for a permanent perk point (costs favor)"
   },
   {
    "id": "hermaeus-mora",
@@ -265,7 +289,9 @@
     "woodElf"
    ],
    "starting": [],
-   "quest": "Discerning the Transmundane"
+   "quest": "Discerning the Transmundane",
+   "followerGift": "Find eldritch pages on corpses and bind them into tomes",
+   "devoteeGift": "Pray to raise one skill by a level for good (costs favor)"
   },
   {
    "id": "hircine",
@@ -280,7 +306,9 @@
     "woodElf"
    ],
    "quest": "Ill Met by Moonlight",
-   "also": "werewolves"
+   "also": "werewolves",
+   "followerGift": "Double damage to living foes below a Health threshold",
+   "devoteeGift": "Praying starts a hunt that reveals nearby living foes (costs favor)"
   },
   {
    "id": "jyggalag",
@@ -299,7 +327,9 @@
     "redguard",
     "woodElf"
    ],
-   "starting": []
+   "starting": [],
+   "followerGift": "Obelisks restore Health, Magicka and Stamina when used",
+   "devoteeGift": "Trap an opponent in invulnerable stasis for a moment (costs favor)"
   },
   {
    "id": "malacath",
@@ -314,7 +344,9 @@
     "darkElf",
     "orc"
    ],
-   "quest": "The Cursed Tribe"
+   "quest": "The Cursed Tribe",
+   "followerGift": "Power attacks hit harder, scaling with favor",
+   "devoteeGift": "Heal from overkill damage when nearby enemies die"
   },
   {
    "id": "mehrunes-dagon",
@@ -329,7 +361,9 @@
     "darkElf",
     "khajiit"
    ],
-   "quest": "Pieces of the Past"
+   "quest": "Pieces of the Past",
+   "followerGift": "Praying drains Magicka and burns you, with more favor when your Health is low",
+   "devoteeGift": "Nearby foes burn and explode on death; recharged by praying"
   },
   {
    "id": "mephala",
@@ -344,7 +378,9 @@
     "darkElf",
     "khajiit"
    ],
-   "quest": "The Whispering Door"
+   "quest": "The Whispering Door",
+   "followerGift": "Sneak attacks from behind hit harder",
+   "devoteeGift": "Take control of a nearby person to fight for you (costs favor)"
   },
   {
    "id": "meridia",
@@ -355,7 +391,9 @@
     "highElf"
    ],
    "starting": [],
-   "quest": "The Break of Dawn"
+   "quest": "The Break of Dawn",
+   "followerGift": "Bonus damage against undead",
+   "devoteeGift": "A solar strike on an undead foe that spreads to nearby undead (costs favor)"
   },
   {
    "id": "molag-bal",
@@ -369,7 +407,9 @@
     "darkElf"
    ],
    "quest": "The House of Horrors",
-   "also": "vampires"
+   "also": "vampires",
+   "followerGift": "Drains Magicka and Stamina from nearby enemies in combat",
+   "devoteeGift": "Banish a person to Coldharbour (costs favor)"
   },
   {
    "id": "namira",
@@ -380,7 +420,9 @@
     "darkElf"
    ],
    "starting": [],
-   "quest": "The Taste of Death"
+   "quest": "The Taste of Death",
+   "followerGift": "Lowers the poison resistance of nearby foes",
+   "devoteeGift": "Poisoning, or carrying flesh, draws insects that strip armor and spread disease"
   },
   {
    "id": "nocturnal",
@@ -391,7 +433,9 @@
     "darkElf"
    ],
    "starting": [],
-   "quest": "Darkness Returns"
+   "quest": "Darkness Returns",
+   "followerGift": "Praying clears small non-violent bounties",
+   "devoteeGift": "Watch a nearby person from afar while praying"
   },
   {
    "id": "peryite",
@@ -401,7 +445,9 @@
    "follow": [],
    "starting": [],
    "quest": "The Only Cure",
-   "also": "The diseased"
+   "also": "The diseased",
+   "followerGift": "Learn skills faster; praying gathers gifts of pestilence",
+   "devoteeGift": "Pass your gifts and disease damage on to a living foe"
   },
   {
    "id": "sanguine",
@@ -412,7 +458,9 @@
     "darkElf"
    ],
    "starting": [],
-   "quest": "A Night to Remember"
+   "quest": "A Night to Remember",
+   "followerGift": "Regenerate faster while a potion, food or ingredient is active",
+   "devoteeGift": "Make nearby hostiles dance when you pray in combat (costs favor)"
   },
   {
    "id": "sheogorath",
@@ -427,7 +475,9 @@
     "darkElf",
     "khajiit"
    ],
-   "quest": "The Mind of Madness"
+   "quest": "The Mind of Madness",
+   "followerGift": "Praying grants random Touches of Madness",
+   "devoteeGift": "Gain a Touch of Madness whenever combat starts"
   },
   {
    "id": "vaermina",
@@ -438,7 +488,9 @@
     "darkElf"
    ],
    "starting": [],
-   "quest": "Waking Nightmare"
+   "quest": "Waking Nightmare",
+   "followerGift": "Mind-affecting illusions work on higher-level targets",
+   "devoteeGift": "Summon an illusion companion from a sleeping person (costs favor)"
   },
   {
    "id": "auriel",
@@ -453,7 +505,9 @@
    "starting": [
     "highElf",
     "woodElf"
-   ]
+   ],
+   "followerGift": "Learn skills faster",
+   "devoteeGift": "Skills at 100 keep improving, scaling with favor"
   },
   {
    "id": "jephre",
@@ -475,7 +529,9 @@
    "starting": [
     "highElf",
     "woodElf"
-   ]
+   ],
+   "followerGift": "Move faster out of combat",
+   "devoteeGift": "Fast Stamina regeneration out of combat; praying clears the weather"
   },
   {
    "id": "magnus",
@@ -498,7 +554,9 @@
     "breton",
     "highElf",
     "woodElf"
-   ]
+   ],
+   "followerGift": "Praying restores Magicka quickly; spells cost much less",
+   "devoteeGift": "Praying casts held self-spells for free and makes them last longer"
   },
   {
    "id": "phynaster",
@@ -514,7 +572,9 @@
     "breton",
     "highElf",
     "woodElf"
-   ]
+   ],
+   "followerGift": "Regenerate faster standing still, slower while moving",
+   "devoteeGift": "Teleport to where you last prayed (costs favor)"
   },
   {
    "id": "syrabane",
@@ -528,7 +588,9 @@
    ],
    "starting": [
     "highElf"
-   ]
+   ],
+   "followerGift": "More spell tomes and scrolls from kills",
+   "devoteeGift": "Learn mage skills faster, scaling with favor"
   },
   {
    "id": "trinimac",
@@ -543,7 +605,9 @@
    "starting": [
     "highElf",
     "orc"
-   ]
+   ],
+   "followerGift": "Extra damage and critical damage against humans",
+   "devoteeGift": "Become ethereal and invulnerable until your next attack (costs favor)"
   },
   {
    "id": "xarxes",
@@ -559,7 +623,9 @@
     "breton",
     "highElf",
     "woodElf"
-   ]
+   ],
+   "followerGift": "Reading a skill book gives an extra skill point",
+   "devoteeGift": "Rise while praying to reveal people over a wide area"
   },
   {
    "id": "z-en",
@@ -571,7 +637,9 @@
    ],
    "starting": [
     "woodElf"
-   ]
+   ],
+   "followerGift": "Potions and food last longer and are stronger if used while praying",
+   "devoteeGift": "Pray to open unlimited extra storage"
   },
   {
    "id": "leki",
@@ -583,7 +651,9 @@
    ],
    "starting": [
     "redguard"
-   ]
+   ],
+   "followerGift": "Power attacks ignore some armor",
+   "devoteeGift": "Spend favor while praying for a melee damage boost"
   },
   {
    "id": "morwha",
@@ -595,7 +665,9 @@
    ],
    "starting": [
     "redguard"
-   ]
+   ],
+   "followerGift": "Praying heals you and nearby allies",
+   "devoteeGift": "Praying yields enchanted fruit that boosts an attribute"
   },
   {
    "id": "satakal",
@@ -607,7 +679,9 @@
    ],
    "starting": [
     "redguard"
-   ]
+   ],
+   "followerGift": "Other gods' shrine blessings are stronger and last longer",
+   "devoteeGift": "Pray to redistribute attribute points (costs favor)"
   },
   {
    "id": "tall-papa",
@@ -619,7 +693,9 @@
    ],
    "starting": [
     "redguard"
-   ]
+   ],
+   "followerGift": "Weapon enchantments use less charge",
+   "devoteeGift": "Rise again on death if the fight ends soon (costs favor)"
   },
   {
    "id": "the-hoonding",
@@ -631,7 +707,9 @@
    ],
    "starting": [
     "redguard"
-   ]
+   ],
+   "followerGift": "Staggering an enemy briefly lowers its armor",
+   "devoteeGift": "Chance to resist stagger"
   },
   {
    "id": "rajhin",
@@ -643,7 +721,9 @@
    ],
    "starting": [
     "khajiit"
-   ]
+   ],
+   "followerGift": "Extra gold in containers, sometimes a lot",
+   "devoteeGift": "Pray to break a nearby lock (costs favor)"
   },
   {
    "id": "riddle-thar",
@@ -655,7 +735,9 @@
    ],
    "starting": [
     "khajiit"
-   ]
+   ],
+   "followerGift": "All skills improve, scaling with favor",
+   "devoteeGift": "Praying summons an ancient Mane who grants a blessing"
   },
   {
    "id": "baan-dar",
@@ -666,7 +748,9 @@
     "khajiit",
     "woodElf"
    ],
-   "starting": []
+   "starting": [],
+   "followerGift": "Goods from other races cost more; pickpocketing is easier",
+   "devoteeGift": "Ignite skooma planted in people's pockets (costs favor)"
   },
   {
    "id": "ebonarm",
@@ -685,7 +769,9 @@
     "redguard",
     "woodElf"
    ],
-   "starting": []
+   "starting": [],
+   "followerGift": "Extra damage against Daedra and those who summon them",
+   "devoteeGift": "Lower nearby enemies' armor and gain the total"
   },
   {
    "id": "mannimarco",
@@ -704,7 +790,9 @@
     "redguard",
     "woodElf"
    ],
-   "starting": []
+   "starting": [],
+   "followerGift": "Conjured undead last longer at night",
+   "devoteeGift": "Conjured undead hit harder and regenerate Health"
   },
   {
    "id": "shor",
@@ -719,7 +807,9 @@
    ],
    "starting": [
     "nord"
-   ]
+   ],
+   "followerGift": "Take less damage from elves",
+   "devoteeGift": "Shor sends a Shield-Thane to help against mighty foes"
   },
   {
    "id": "sithis",
@@ -732,7 +822,9 @@
    "starting": [
     "argonian"
    ],
-   "quest": "Innocence Lost"
+   "quest": "Innocence Lost",
+   "followerGift": "Harder to detect nearby; chance to find hearts on kills",
+   "devoteeGift": "Briefly open a void portal that kills nearby targets who haven't spotted you (costs favor)"
   },
   {
    "id": "st-alessia",
@@ -745,7 +837,9 @@
     "nord",
     "redguard"
    ],
-   "starting": []
+   "starting": [],
+   "followerGift": "Divine blessings are stronger",
+   "devoteeGift": "Turn non-hostile people into friends during a Divine blessing (costs favor)"
   },
   {
    "id": "the-all-maker",
@@ -758,7 +852,9 @@
     "nord",
     "redguard"
    ],
-   "starting": []
+   "starting": [],
+   "followerGift": "Healing spells restore more Health",
+   "devoteeGift": "Restore an All-Maker Stone power after using it"
   },
   {
    "id": "the-hist",
@@ -770,7 +866,9 @@
    ],
    "starting": [
     "argonian"
-   ]
+   ],
+   "followerGift": "Praying briefly boosts all attributes",
+   "devoteeGift": "Absorb Magicka and Stamina from the dead nearby"
   },
   {
    "id": "the-magna-ge",
@@ -789,7 +887,9 @@
     "redguard",
     "woodElf"
    ],
-   "starting": []
+   "starting": [],
+   "followerGift": "Weapon charge regenerates over time",
+   "devoteeGift": "Let the Magna-Ge carry you to a place you can see (costs favor)"
   },
   {
    "id": "the-old-ways",
@@ -800,7 +900,10 @@
     "breton",
     "nord"
    ],
-   "starting": []
+   "starting": [],
+   "followerGift": "Sacrifice gems while praying to take an animal god's power",
+   "devoteeGift": "Take on the power of the Dragon (costs favor every hour)"
   }
- ]
+ ],
+ "giftsSource": "https://www.nexusmods.com/skyrimspecialedition/mods/22506"
 }
