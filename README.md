@@ -119,6 +119,7 @@ It identifies itself to UESP with this repository's URL and waits between reques
 - **Races and stones:** Morningstar racial bonuses (Imperials get 2 extra perk points) and Evenstar standing stones.
 - **Faith:** a Wintersun deity on the Identity step, with each deity's shrine blessing and who can follow it.
 - **Classes:** each class has notes on how it plays in the modlist.
+- **Spells:** Odin's roster (vanilla spells rebalanced plus its new ones) and 21 Darenii and Kittytail packs, 759 spells in all. Pick a source to see a pack's description, where its tomes come from and a link to its page. Effects are paraphrased from each mod page; where a page gives no level, the spell is listed under "Level not given". Obscure Magic's page couldn't be read, so its spells aren't listed yet.
 - **Left out:** Survival Mode (the list uses Exhaustion, Sustenance and Exercise instead), the Craft Leveling preset and the Speed leveling checklist, which are built on vanilla perks.
 
-Spells, quests, gear and the rest still use the vanilla data for now.
+Quests, gear and the rest still use the vanilla data for now.
