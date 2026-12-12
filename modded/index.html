@@ -663,7 +663,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     <div class="ps-sec" data-ps="perks">
     <div class="intro">
       <h2>Perk plan at levels 20, 40 and 60</h2>
-      <p class="muted">Choose Vokrii perks and the milestone you want each one by. You get one perk point per level (Imperials start with two extra), so level 20 allows 19 perks, level 40 allows 39 and level 60 allows 59. With Experience, your level comes from quests and exploration, and each skill is capped at 18 plus 2 per level: 58 at level 20, 98 at level 40 and 100 from level 41. A perk that needs a skill above the cap gets flagged. Vokrii's page doesn't say which perks lead to which, so the planner checks only skill levels.</p>
+      <p class="muted">Choose Vokrii perks and the milestone you want each one by. You get one perk point per level (Imperials start with two extra), so level 20 allows 19 perks, level 40 allows 39 and level 60 allows 59. With Experience, your level comes from quests and exploration, and each skill is capped at 18 plus 2 per level: 58 at level 20, 98 at level 40 and 100 from level 41. A perk that needs a skill above the cap gets flagged. Each perk also needs one of the perks before it in its tree, read from Vokrii's in-game perk map; the planner flags a perk planned before the one it hangs from.</p>
     </div>
     <div class="box craft-box" id="craftBox" hidden>
       <h3>Speed leveling preset: Craft Leveling</h3>
@@ -1785,7 +1785,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     const s = SK[shownTree], tree = TREES[shownTree], start = startOf(state.race, shownTree);
     const lvls = MS.map(m => skillLevels(state.picks, state.race, m)[shownTree]);
     let html = `<div class="tree-head"><h3>${s.name}</h3><div class="lv"><span class="muted">Starts at <span class="num">${start}</span></span>${MS.map((m, k) => `<span>By ${m}: <strong class="num">${lvls[k]}</strong>${LEG[shownTree] === m ? ' <span class="muted">(legendary)</span>' : ''}</span>`).join('')}</div></div>`;
-    if (!tree.verified) html += `<p class="flag">This tree was entered by hand and is being checked against <a href="${tree.source}" target="_blank" rel="noopener">UESP</a>.</p>`;
+    if (!tree.verified) html += tree.prereqSource ? `<p class="flag">From <a href="${tree.source}" target="_blank" rel="noopener">Vokrii's mod page</a>, with prerequisites read from its in-game perk map. Skill levels for later ranks are estimates.</p>` : `<p class="flag">This tree was entered by hand and is being checked against <a href="${tree.source}" target="_blank" rel="noopener">UESP</a>.</p>`;
     html += '<div class="perks">';
     for (const p of perksIn(shownTree)) {
       const first = state.picks[rankKey(p.id, 0)];
