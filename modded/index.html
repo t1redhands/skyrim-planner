@@ -608,6 +608,12 @@ footer p { margin: 4px 0; max-width: 80ch; }
       </div>
     </div>
     <div class="box">
+      <h3>Start (Alternate Perspective)</h3>
+      <p class="muted" style="margin:0;font-size:.9rem" id="startNote"></p>
+      <div class="field"><label class="label" for="startSel">How this character begins</label><select id="startSel"></select></div>
+      <div class="deity-detail" id="startDetail"></div>
+    </div>
+    <div class="box">
       <h3>Deity (Wintersun)</h3>
       <p class="muted" style="margin:0;font-size:.9rem">Any shrine gives its blessing to anyone, but you follow one deity. Your race sets the starting choices and who you're allowed to follow; some deities open up after their quest. Following earns a Follower gift, and 100% favor a stronger Devotee gift.</p>
       <div class="field"><label class="label" for="deitySel">Deity to follow</label><select id="deitySel"></select></div>
@@ -748,15 +754,17 @@ footer p { margin: 4px 0; max-width: 80ch; }
       <h2>Shouts</h2>
       <p class="muted">Choose each shout as <strong>Expedite</strong>, needed by a milestone, or <strong>Selected</strong>, wanted with no deadline, and how many of its three words you want. Word walls teach a shout's words in order, so what you control is how many words and which places you get them from: untick a place, such as a quest your character wouldn't do, and the planner finds the words elsewhere or warns you. Each word takes one dragon soul.</p>
     </div>
+    <p class="muted" id="stormNote" style="margin:-.3rem 0 .8rem;font-size:.92rem"></p>
     <div class="milestones" id="shoutTally"></div>
     <div class="row" id="shoutFilter" role="radiogroup" aria-label="Show shouts">
-      <button class="chip" data-f="all" aria-checked="true">All 27</button>
+      <button class="chip" data-f="all" aria-checked="true">All 29</button>
       <button class="chip" data-f="base" aria-checked="false">Base game</button>
       <button class="chip" data-f="dawnguard" aria-checked="false">Dawnguard</button>
       <button class="chip" data-f="dragonborn" aria-checked="false">Dragonborn</button>
       <button class="chip" data-f="wanted" aria-checked="false">Chosen</button>
     </div>
     <div class="gear-sets" id="shoutList"></div>
+    <div id="dbTree" style="margin-top:1rem"></div>
     </div>
     <div class="sub" data-sub="spells" hidden>
     <div class="intro">
@@ -1352,12 +1360,21 @@ footer p { margin: 4px 0; max-width: 80ch; }
   }
   // Experience: character level comes from quests and exploration, not skills; each skill is capped at 18 + 2 per level
   const skillCap = m => Math.min(100, 18 + 2 * m);
-  const perkBudget = (m, race = state.race) => m - 1 + (race === 'imperial' ? 2 : 0);   // Morningstar: Imperials start with 2 extra perk points
+  // QAPP: a perk point for each listed quest the quest plan expedites by this level
+  const QAPP = MODDATA.qapp, QAPP_PTS = Object.fromEntries(QAPP.groups.flatMap(g => g.quests.map(id => [id, g.points || 1])));
+  function qappBy(m) {
+    if (!state) return { n: 0, list: [] };   // the example build is made before any state exists
+    const { plan } = buildQuestPlan(), list = [];
+    let n = 0;
+    for (const [id, p] of Object.entries(plan)) if (QAPP_PTS[id] && p.tier === 0 && p.m <= m) { n += QAPP_PTS[id]; list.push(p.q.name); }
+    return { n, list };
+  }
+  const perkBudget = (m, race = state.race, qapp = qappBy(m).n) => m - 1 + (race === 'imperial' ? 2 : 0) + qapp;   // Morningstar: Imperials start with 2 extra perk points
   function milestoneInfo(m) {
     const picks = state.picks;
     const lv = skillLevels(picks, state.race, m), cap = skillCap(m);
     const used = ALL_RANKS.filter(r => takenBy(picks, r.key, m)).length;
-    const budget = perkBudget(m);
+    const qa = qappBy(m), budget = perkBudget(m, state.race, qa.n);
     const capped = SKILLS.filter(s => lv[s.id] > cap);
     const top = Math.max(...SKILLS.map(s => lv[s.id]));
     let status, hint;
@@ -1365,7 +1382,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     else if (capped.length) { status = 'under'; hint = `At level ${m} skills stop at ${cap}, but ${capped.map(s => `${s.name} needs ${lv[s.id]}`).join(', ')}. Move ${capped.length === 1 ? 'that perk' : 'those perks'} to a later milestone.`; }
     else if (used < budget) { status = 'ok'; hint = `${budget - used} perk point${budget - used === 1 ? '' : 's'} left to spend. Skills can reach ${cap} by level ${m}.`; }
     else { status = 'ok'; hint = `Every perk point is spent, and every skill fits under the level ${m} cap of ${cap}.`; }
-    return { xp: 0, lvl: top, cap, need: 0, used, budget, status, hint, lv };
+    return { xp: 0, lvl: top, cap, need: 0, used, budget, status, hint, lv, qapp: qa };
   }
 
   // Suggest: plan skill levels by combat style, then fill each milestone's perk points from what those levels unlock
@@ -1378,7 +1395,8 @@ footer p { margin: 4px 0; max-width: 80ch; }
     const targets = suggestTargets(race, style), w = ST[style].w, picks = {};
     for (const m of MS) {
       let used = Object.keys(picks).length;
-      while (used < perkBudget(m, race)) {
+      const budget = perkBudget(m, race);
+      while (used < budget) {
         const cands = ALL_RANKS.filter(r => picks[r.key] == null
           && targets[m][r.perk.skill] >= r.req && targets[m][r.perk.skill] > startOf(race, r.perk.skill)
           && (r.i === 0 ? !prereqMissing(picks, r.perk, m) : picks[rankKey(r.perk.id, r.i - 1)] != null));
@@ -1446,7 +1464,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
   const J_KINDS = { start: 'Beginning', level: 'Level-up', perk: 'Perk', quest: 'Quest', item: 'Find', note: 'Entry' };
   const blankPlay = () => ({ on: false, start: 1, ups: [], date: { ...START_DATE } });
   function blankState(race = 'nord') {
-    return { v: 2, name: 'New character', race, alignment: 'Neutral Neutral', style: 'warrior', picks: {}, stones: { 20: null, 40: null, 60: null }, shouts: {}, spells: {}, buffs: {}, gear: {}, mods: {}, notes: '', moves: [], creature: null, collections: {}, got: {}, want: {}, allies: {}, pets: {}, play: blankPlay(), journal: [], speed: { path: '', done: {} }, shopGot: {}, craft: { path: '', added: {} }, has: { gear: {}, stone: {} }, potions: [], food: {}, scrolls: {}, spiders: {}, scrollUse: 'none', spiderUse: 'none', cwSide: 'none', dgSide: 'none', skipConflicts: false, quests: {}, done: {}, followers: {}, spouse: null, homes: {},
+    return { v: 2, name: 'New character', race, alignment: 'Neutral Neutral', style: 'warrior', picks: {}, stones: { 20: null, 40: null, 60: null }, shouts: {}, dbPerks: {}, spells: {}, buffs: {}, gear: {}, mods: {}, notes: '', moves: [], creature: null, collections: {}, got: {}, want: {}, allies: {}, pets: {}, play: blankPlay(), journal: [], speed: { path: '', done: {} }, shopGot: {}, craft: { path: '', added: {} }, has: { gear: {}, stone: {} }, potions: [], food: {}, scrolls: {}, spiders: {}, scrollUse: 'none', spiderUse: 'none', cwSide: 'none', dgSide: 'none', skipConflicts: false, quests: {}, done: {}, followers: {}, spouse: null, homes: {},
       bands: { 20: [7, 6, 6], 40: [7, 7, 6], 60: [7, 7, 6] }, ratios: { 20: [1, 1, 1], 40: [1, 1, 1], 60: [1, 1, 1] }, example: false };
   }
   function exampleState() {
@@ -1519,6 +1537,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     out.has = { gear: favs(s.has?.gear, GR), stone: favs(s.has?.stone, STN) };
     out.gender = ['male', 'female'].includes(s.gender) ? s.gender : '';
     out.deity = DEITYDATA.deities.some(d => d.id === s.deity) ? s.deity : '';
+    out.start = MODDATA.starts.options.some(o => o.id === s.start) ? s.start : '';
     out.survival = false;   // the modlist uses Exhaustion, Sustenance and Exercise instead of Survival Mode
     out.bands = {}; out.ratios = {};
     BANDS.forEach(([m, , , n]) => {
@@ -1570,6 +1589,8 @@ footer p { margin: 4px 0; max-width: 80ch; }
     out.followers = keep(s.followers, FOL); out.homes = keep(s.homes, HOM);
     out.spouse = s.spouse && SPO[s.spouse.id] && MS.includes(s.spouse.m) ? { id: s.spouse.id, m: s.spouse.m } : null;
     out.done = Object.fromEntries(Object.entries(s.done && typeof s.done === 'object' ? s.done : {}).filter(([k, v]) => QID[k] && v === true));
+    out.dbPerks = {};
+    if (s.dbPerks && typeof s.dbPerks === 'object') for (const p of SHOUTDATA.stormcrown.tree.perks) { const n = +s.dbPerks[p.id]; if (n >= 1) out.dbPerks[p.id] = Math.min(n, p.ranks); }
     out.shouts = {};
     // shouts: { tier: 'expedite' (with milestone m) | 'selected', words: 1-3, skip: [place indexes not used] }; old builds stored a milestone number
     if (s.shouts && typeof s.shouts === 'object') for (const [k, v] of Object.entries(s.shouts)) {
@@ -1657,7 +1678,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     $('gender').querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === (state.gender || ''))));
     $('buildName').value = state.name;
     if (document.activeElement !== $('rpNotes')) $('rpNotes').value = state.notes;
-    renderCreature(); renderDeity();
+    renderCreature(); renderDeity(); renderStart();
     $('rpCount').textContent = state.notes.length > 5000 ? `${6000 - state.notes.length} characters left` : '';
     $('races').innerHTML = RACES.map(r => `<button class="race" role="radio" aria-checked="${r.id === state.race}" data-race="${r.id}"><span class="rn">${r.name}</span><span class="rb">+10 ${SK[r.p10].name}</span></button>`).join('');
     const r = RC[state.race];
@@ -1690,9 +1711,22 @@ footer p { margin: 4px 0; max-width: 80ch; }
     else if (canFollow(d, r)) note = `<div>${esc(rn)} can follow ${esc(d.name)}, but it isn't a starting choice: switch to it later at one of its shrines.</div>`;
     else if (d.quest) note = `<div class="svn">${esc(rn)} can follow ${esc(d.name)} only after ${esc(d.quest)}.</div>`;
     else note = `<div class="svn">${esc(rn)} can't follow ${esc(d.name)}${d.also ? ` (open to: ${esc(d.also)})` : ''}. You can still take its shrine blessing.</div>`;
-    $('deityDetail').innerHTML = `<div><span class="label">Shrine blessing</span> ${esc(d.blessing)}</div><div><span class="label">Who can follow</span> ${esc(who)}${d.also ? `, ${esc(d.also)}` : ''}${d.quest ? `, or anyone after ${esc(d.quest)}` : ''}</div>${note}`;
+    $('deityDetail').innerHTML = `<div><span class="label">Shrine blessing</span> ${esc(d.blessing)}</div>${d.followerGift ? `<div><span class="label">Follower gift</span> ${esc(d.followerGift)}</div><div><span class="label">Devotee gift (100% favor)</span> ${esc(d.devoteeGift)}</div>` : ''}<div><span class="label">Who can follow</span> ${esc(who)}${d.also ? `, ${esc(d.also)}` : ''}${d.quest ? `, or anyone after ${esc(d.quest)}` : ''}</div>${note}`;
   }
   $('deitySel').addEventListener('change', e => { state.deity = e.target.value; touch(); renderDeity(); });
+  // ---------- Alternate Perspective start ----------
+  const STARTS = MODDATA.starts, STO = Object.fromEntries(STARTS.options.map(o => [o.id, o]));
+  function renderStart() {
+    $('startNote').innerHTML = `${esc(STARTS.note)} <a href="${esc(STARTS.url)}" target="_blank" rel="noopener">Mod page</a>`;
+    $('startSel').innerHTML = '<option value="">Not chosen</option>' + STARTS.options.map(o => `<option value="${o.id}"${state.start === o.id ? ' selected' : ''}>${esc(o.name)}</option>`).join('');
+    const o = STO[state.start];
+    if (!o) { $('startDetail').innerHTML = `<div class="pw">${esc(STARTS.todo)}</div>`; return; }
+    const tie = o.creature ? `<div>${state.creature?.kind === o.creature ? `Matches your ${esc(CREATURE[o.creature].name)} choice below.` : `Pairs with choosing ${esc(CREATURE[o.creature].name)} under "Werewolf, vampire or lich" below.`}</div>`
+      : o.side ? `<div>${state.cwSide === o.side ? 'Matches your Civil War side.' : `Leans toward the ${o.side === 'imperial' ? 'Imperial' : 'Stormcloak'} side in the Civil War, which you set on the Quest plan step.`}</div>`
+      : o.line ? `<div>Starts you toward the ${esc(o.line)} questline.</div>` : '';
+    $('startDetail').innerHTML = `<div>${esc(o.desc)}</div>${o.main ? `<div><span class="label">Main quest</span> ${esc(o.main)}</div>` : ''}${tie}${o.pending ? `<div class="pw">To confirm: ${esc(o.pending)}</div>` : ''}`;
+  }
+  $('startSel').addEventListener('change', e => { state.start = e.target.value; touch(); renderStart(); });
   $('gender').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; state.gender = b.dataset.v; touch(); renderIdentity(); $('gender').querySelector(`[data-v="${b.dataset.v}"]`)?.focus(); });
   $('buildName').addEventListener('input', e => { state.name = e.target.value.trim() || 'Unnamed build'; touch(); });
   $('rpNotes').addEventListener('input', e => { state.notes = e.target.value.slice(0, 6000); touch(); $('rpCount').textContent = state.notes.length > 5000 ? `${6000 - state.notes.length} characters left` : ''; });
@@ -1784,8 +1818,9 @@ footer p { margin: 4px 0; max-width: 80ch; }
         <div class="xpbar" aria-hidden="true"><i style="width:${Math.min(100, i.used / i.budget * 100).toFixed(1)}%"></i></div>
         <div class="ms-stats"><span><strong class="num">${i.used}</strong> of <span class="num">${i.budget}</span> perk points</span><span>Skills cap at <strong class="num">${i.cap}</strong></span></div>
         <div class="ms-note">${esc(i.hint)}</div>
+        ${i.qapp.n ? `<div class="ms-note">Includes ${i.qapp.n} from QAPP quests expedited by level ${m}: ${esc(i.qapp.list.join(', '))}.</div>` : ''}
       </div>`;
-    }).join('');
+    }).join('') + `<div class="ms"><div class="ms-head"><span class="ms-level">QAPP perk points</span></div><div class="ms-note">${esc(QAPP.note)} ${esc(QAPP.unconfirmedNote)} (${esc(QAPP.unconfirmed.join(', '))}.)</div></div>`;
   }
   function renderTrees() {
     $('trees').innerHTML = GROUPS.map(g => `<div class="tree-group"><span class="label">${g}</span>${SKILLS.filter(s => s.group === g).map(s => {
@@ -1951,7 +1986,25 @@ footer p { margin: 4px 0; max-width: 80ch; }
   }
   const shoutBy = m => SHOUTS.filter(s => state.shouts[s.id]?.tier === 'expedite' && state.shouts[s.id].m <= m);
   const shoutLabel = s => { const v = state.shouts[s.id]; return v ? `${s.name}${v.words < 3 ? ` (${v.words} word${v.words > 1 ? 's' : ''})` : ''}` : s.name; };
+  // Stormcrown's Dragonborn perk tree: bought with absorbed dragon souls, not perk points
+  function renderDbTree() {
+    const T = SHOUTDATA.stormcrown.tree, P = T.perks, have = (state.dbPerks ||= {});
+    const ranks = P.reduce((n, p) => n + (have[p.id] || 0), 0);
+    const lo = T.souls.slice(0, ranks).reduce((a, b) => a + b, 0), hi = T.souls.slice(-ranks || T.souls.length).reduce((a, b) => a + b, 0);
+    $('dbTree').innerHTML = `<div class="box"><h3 style="margin:0 0 .3rem">Dragonborn perks (Stormcrown)</h3><p class="muted" style="margin:0 0 .5rem;font-size:.92rem">${esc(T.note)}</p>
+      <div class="pw">${T.total - T.known} of the tree's ${T.total} perks, and which soul tier each sits in, are still to confirm in game.</div>
+      <div class="perks">${P.map(p => `<div class="perk${have[p.id] ? ' taken' : ''}"><div><div class="pn">${esc(p.name)}${p.ranks > 1 ? `<span class="tagd">${p.ranks} ranks</span>` : ''}</div><div class="pe">${esc(p.effect)}</div></div>
+        <div class="ranks"><label class="rank"><span class="rl">Ranks</span><select id="dbp-${p.id}" data-dbp="${p.id}" class="${have[p.id] ? 'on' : ''}" aria-label="${esc(p.name)} ranks">${Array.from({ length: p.ranks + 1 }, (_, i) => `<option value="${i}"${(have[p.id] || 0) === i ? ' selected' : ''}>${i ? (p.ranks > 1 ? `Rank ${i}` : 'Take it') : 'Not taken'}</option>`).join('')}</select></label></div></div>`).join('')}</div>
+      <p class="pr" style="margin-top:.5rem">${ranks ? `${ranks} rank${ranks === 1 ? '' : 's'} planned: ${lo === hi ? lo : `${lo}–${hi}`} dragon souls, depending on which tier each perk sits in. Souls stay available for shouts.` : 'No Dragonborn perks planned.'}</p></div>`;
+  }
+  $('dbTree').addEventListener('change', e => {
+    const el = e.target.closest('select[data-dbp]'); if (!el) return;
+    const n = +el.value; state.dbPerks ||= {}; if (n) state.dbPerks[el.dataset.dbp] = n; else delete state.dbPerks[el.dataset.dbp];
+    touch(); renderDbTree(); $(el.id)?.focus();
+  });
   function renderShouts() {
+    renderDbTree();
+    $('stormNote').innerHTML = `${esc(SHOUTDATA.stormcrown.note)} <a href="${esc(SHOUTDATA.stormcrown.url)}" target="_blank" rel="noopener">Stormcrown on Nexus</a>`;
     const sel = SHOUTS.filter(s => state.shouts[s.id]?.tier === 'selected');
     $('shoutTally').innerHTML = MS.map(m => {
       const by = shoutBy(m);
@@ -1975,8 +2028,10 @@ footer p { margin: 4px 0; max-width: 80ch; }
         return `<li><label class="check"><input type="checkbox" data-shsrc="${s.id}" data-i="${x.i}" ${x.ok && used ? 'checked' : ''} ${x.ok ? '' : 'disabled'}> <span>${label}${!x.ok ? ` <span class="tagd warn">Left out</span> <span class="muted">${esc(x.why)}</span>` : inPlan ? ' <span class="tagd need">In quest plan</span>' : ''}</span></label></li>`;
       }).join('');
       return `<div class="perk${v ? ' taken' : ''}"><div>
-          <div class="pn">${esc(s.name)}${sx(s.name)}${s.dlc !== 'base' ? `<span class="tagd">${DLC[s.dlc]}</span>` : ''}${s.questOnly ? '<span class="tagd q">Quest only</span>' : ''}</div>
+          <div class="pn">${esc(s.name)}${s.new ? '<span class="tagd good">New in Stormcrown</span>' : sx(s.vanillaName || s.name)}${s.vanillaName ? `<span class="tagd">was ${esc(s.vanillaName)}</span>` : ''}${s.dlc !== 'base' ? `<span class="tagd">${DLC[s.dlc]}</span>` : ''}${s.questOnly ? '<span class="tagd q">Quest only</span>' : ''}</div>
           <div class="pe">${esc(s.effect)}</div>
+          <div class="pr">${s.meditation ? `Meditation (1 dragon soul, from Paarthurnax once all three words are mastered): ${esc(s.meditation)}` : 'No Meditation listed on the Stormcrown page.'}</div>
+          ${s.todo ? `<div class="pw">To confirm in game: ${esc(s.todo)}</div>` : ''}
           <div class="words">${s.words.map((w, k) => `<b${v && k >= v.words ? ' class="muted"' : ''}>${esc(w.word)}</b> <span class="muted">${esc(w.meaning)}</span>`).join(' · ')}</div>
           <div class="pr">${v ? 'Word sources (untick any you won\'t use):' : 'Words at:'}</div><ul class="sh-src">${srcList}</ul>
           ${pl && pl.short ? `<div class="pw">Only ${pl.have} of the ${v.words} word${v.words > 1 ? 's' : ''} you want can be had from the sources left. Choose fewer words, tick another source, or change your sides.</div>` : ''}</div>
@@ -1986,7 +2041,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     };
     const sg = ['base', 'dawnguard', 'dragonborn'].map(d => [d, list.filter(s => s.dlc === d)]).filter(([, l]) => l.length);
     $('shoutList').innerHTML = sg.length ? (sg.length > 1 ? foldBar('shoutList') : '') + sg.map(([d, l]) => fold(`shout-${d}`, DLC[d], `<div class="perks">${l.map(shoutRow).join('')}</div>`, { count: l.length, chosen: l.filter(s => state.shouts[s.id] != null).length, force: shoutFilter !== 'all' })).join('')
-      : '<div class="box"><p class="muted" style="margin:0">No shouts chosen yet. Pick some from All 27.</p></div>';
+      : '<div class="box"><p class="muted" style="margin:0">No shouts chosen yet. Pick some from All 29.</p></div>';
   }
   let gearFilter = 'all';
   const planned = skill => skill && perksIn(skill).some(p => state.picks[rankKey(p.id, 0)] != null);
@@ -2292,7 +2347,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
   $('creature').addEventListener('click', e => {
     const b = e.target.closest('[data-v]'); if (!b) return;
     state.creature = b.dataset.v ? { kind: b.dataset.v, m: state.creature?.m || (b.dataset.v === 'lich' ? 40 : 20), perks: state.creature?.kind === b.dataset.v ? state.creature.perks : {}, goal: state.creature?.kind === b.dataset.v ? state.creature.goal : 0 } : null;
-    touch(); renderCreature();
+    touch(); renderCreature(); renderStart();
   });
   $('creatureM').addEventListener('change', e => { if (state.creature) { state.creature.m = +e.target.value; touch(); renderCreature(); } });
   $('creatureRec').addEventListener('click', e => {
@@ -2325,14 +2380,14 @@ footer p { margin: 4px 0; max-width: 80ch; }
     const row = b => {
       const v = state.buffs[b.id], cur = !v ? '' : v.tier === 'selected' ? 'sel' : 'e' + v.m, issues = buffIssues(b);
       return `<div class="perk${v ? ' taken' : ''}"><div>
-        <div class="pn">${esc(b.name)}${sx(b.name)}<span class="tagd">${esc(b.kind)}</span>${b.dlc !== 'base' ? `<span class="tagd">${DLC[b.dlc] || b.dlc}</span>` : ''}${b.quests.length ? '<span class="tagd q">Quest</span>' : ''}</div>
+        <div class="pn">${esc(b.name)}${b.source === 'Wintersun shrines' ? '' : sx(b.name)}<span class="tagd">${esc(b.kind)}</span>${b.deity && b.deity === state.deity ? '<span class="tagd good">Your deity</span>' : ''}${b.dlc !== 'base' ? `<span class="tagd">${DLC[b.dlc] || b.dlc}</span>` : ''}${b.quests.length ? '<span class="tagd q">Quest</span>' : ''}</div>
         <div class="pe">${esc(b.effect)}</div>
         ${b.notes ? `<div class="pr">${esc(b.notes)}</div>` : ''}
         ${issues.map(t => `<div class="pw">${esc(t)}</div>`).join('')}</div>
         <div class="ranks"><label class="rank"><span class="rl">Want it</span><select class="${v ? 'on' : ''}" id="bf-${b.id}" data-buff="${b.id}" aria-label="${esc(b.name)}: plan">
           <option value="">Not chosen</option>${MS.map(m => `<option value="e${m}"${cur === 'e' + m ? ' selected' : ''}>Expedite by ${m}</option>`).join('')}<option value="sel"${cur === 'sel' ? ' selected' : ''}>Selected</option></select></label></div></div>`;
     };
-    const SOURCES = ['Black Books', 'All-Maker Stones', 'Quest rewards', 'Meditations on the Words of Power', 'Gear and items', 'Shrines', 'Sleep and family', 'Other blessings'];
+    const SOURCES = ['Black Books', 'All-Maker Stones', 'Quest rewards', 'Meditations on the Words of Power', 'Gear and items', 'Wintersun shrines', 'Sleep and family', 'Other blessings'];
     const force = !!q || buffFilter !== 'all';
     const gs = SOURCES.map(k => [k, list.filter(b => (b.source || 'Other blessings') === k)]).filter(([, l]) => l.length);
     // inside each source, the "pick one" sets come first under their own heading
@@ -2912,7 +2967,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
           const reasons = [...why].map(w => w.startsWith('Added') ? esc(w) : `For ${esc(w)}`).concat(leadsTo.size ? [`Leads to ${[...leadsTo].map(esc).join(', ')}`] : []);
           const mine = state.quests[id];
           return `<li class="qitem${state.done[id] ? ' done' : ''}"><input type="checkbox" id="qd-${id}" data-done="${id}" ${state.done[id] ? 'checked' : ''} aria-label="Done: ${esc(q.name)}"><div>
-            <div class="pn"><label for="qd-${id}">${esc(q.name)}</label><span class="tagd">${esc(q.line)}</span>${q.dlc !== 'base' && !q.line.includes(DLC[q.dlc] || '~') && q.line !== 'Volkihar Vampire Clan' ? `<span class="tagd">${DLC[q.dlc] || q.dlc}</span>` : ''}${need}${lv}${c ? '<span class="tagd warn">Alignment</span>' : ''}</div>
+            <div class="pn"><label for="qd-${id}">${esc(q.name)}</label><span class="tagd">${esc(q.line)}</span>${QAPP_PTS[q.id] ? `<span class="tagd good">QAPP +${QAPP_PTS[q.id]}</span>` : ''}${q.dlc !== 'base' && !q.line.includes(DLC[q.dlc] || '~') && q.line !== 'Volkihar Vampire Clan' ? `<span class="tagd">${DLC[q.dlc] || q.dlc}</span>` : ''}${need}${lv}${c ? '<span class="tagd warn">Alignment</span>' : ''}</div>
             ${reasons.length ? `<div class="why">${reasons.join(' · ')}</div>` : ''}
             ${q.description ? `<div class="pe">${esc(q.description)}</div>` : ''}
             <div class="pr">${[q.giver ? `Start: ${esc(q.giver)}` : '', q.loc ? esc(q.loc) : ''].filter(Boolean).concat(q.mod ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">Mod page</a>` : `<a href="https://en.uesp.net/wiki/${encodeURI(q.page.replace(/ /g, '_'))}" target="_blank" rel="noopener">UESP</a>`).join(' · ')}</div>
@@ -2969,7 +3024,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     const hits = all.slice(0, qbShown);
     $('qbCount').textContent = `${all.length} quest${all.length === 1 ? '' : 's'}${all.length > hits.length ? `, showing ${hits.length}` : ''}.`;
     $('qbMore').hidden = all.length <= hits.length;
-    $('questResults').innerHTML = hits.length ? hits.map(x => `<div class="perk${state.quests[x.id] != null ? ' taken' : ''}"><div><div class="pn">${esc(x.name)}${qlink(x)}<span class="tagd">${esc(x.line)}</span>${x.dlc !== 'base' && !x.line.includes(DLC[x.dlc] || '~') ? `<span class="tagd">${DLC[x.dlc] || x.dlc}</span>` : ''}${x.reqLevel ? `<span class="tagd">Level ${x.reqLevel}+</span>` : x.suggLevel ? `<span class="tagd">Suggested ${x.suggLevel}</span>` : ''}${plan[x.id] && !state.quests[x.id] ? '<span class="tagd need">In plan</span>' : ''}${state.done[x.id] ? '<span class="tagd good">Done</span>' : ''}${questConflict(x) ? '<span class="tagd warn">Alignment</span>' : ''}</div>
+    $('questResults').innerHTML = hits.length ? hits.map(x => `<div class="perk${state.quests[x.id] != null ? ' taken' : ''}"><div><div class="pn">${esc(x.name)}${qlink(x)}<span class="tagd">${esc(x.line)}</span>${QAPP_PTS[x.id] ? `<span class="tagd good">QAPP +${QAPP_PTS[x.id]}</span>` : ''}${x.dlc !== 'base' && !x.line.includes(DLC[x.dlc] || '~') ? `<span class="tagd">${DLC[x.dlc] || x.dlc}</span>` : ''}${x.reqLevel ? `<span class="tagd">Level ${x.reqLevel}+</span>` : x.suggLevel ? `<span class="tagd">Suggested ${x.suggLevel}</span>` : ''}${plan[x.id] && !state.quests[x.id] ? '<span class="tagd need">In plan</span>' : ''}${state.done[x.id] ? '<span class="tagd good">Done</span>' : ''}${questConflict(x) ? '<span class="tagd warn">Alignment</span>' : ''}</div>
         <div class="pe">${esc(x.description)}</div>
         <div class="pr">${[x.giver ? `Start: ${esc(x.giver)}` : '', x.loc ? esc(x.loc) : '', x.prev.length ? `After ${esc(x.prev.join(x.prevAny ? ' or ' : ', '))}` : '', x.reqLevel ? `Level ${x.reqLevel}+` : ''].filter(Boolean).join(' · ')}</div>
         ${qnote(x)}
@@ -3332,12 +3387,13 @@ footer p { margin: 4px 0; max-width: 80ch; }
   function pack(s) {
     const byM = obj => { const o = {}; for (const [k, m] of Object.entries(obj || {})) (o[m] ||= []).push(k); return o; };
     return strip({
-      n: s.name, r: s.race, a: s.alignment, st: s.style, b: s.bands, ra: s.ratios, gd: s.gender ? s.gender[0] : null, dy: s.deity || null, sv: s.survival ? 1 : null, cf: s.craft?.path || Object.keys(s.craft?.legendary || {}).length ? (s.craft.path ? s.craft.path[0] : '-') + Object.keys(s.craft.legendary || {}).map(k => k[0]).join('') : null,
+      n: s.name, r: s.race, a: s.alignment, st: s.style, b: s.bands, ra: s.ratios, gd: s.gender ? s.gender[0] : null, dy: s.deity || null, as: s.start || null, sv: s.survival ? 1 : null, cf: s.craft?.path || Object.keys(s.craft?.legendary || {}).length ? (s.craft.path ? s.craft.path[0] : '-') + Object.keys(s.craft.legendary || {}).map(k => k[0]).join('') : null,
       p: Object.fromEntries(Object.entries(byM(s.picks)).map(([m, ks]) => [m, ks.map(k => toI('perk', k)).filter(x => x != null).join(',')])),
       sn: Object.fromEntries(Object.entries(s.stones || {}).map(([m, id]) => [m, id && toI('stone', id)])),
       g: Object.fromEntries(Object.entries(byM(s.gear)).map(([t, ks]) => [String(t)[0], ks.map(k => toI('gear', k)).filter(x => x != null).join(',')])),
       md: mapKeys(s.mods, 'gear', md => strip({ h: md.how?.[0], e: (md.ench || []).map(e => e ? toI('ench', e) ?? '' : '') })),
       sh: mapKeys(s.shouts, 'shout', v => strip({ t: tierPack(v), w: v.words === 3 ? null : v.words, k: v.skip })),
+      dp: Object.keys(s.dbPerks || {}).length ? mapKeys(s.dbPerks, 'dbperk') : null,
       sp: mapKeys(s.spells, 'spell', v => ({ main: 'M', secondary: 'S', dabble: 'D' })[v.tier]), bf: mapKeys(s.buffs, 'buff', tierPack),
       po: (s.potions || []).map(x => [x.effects.map(e => toI('effect', e)).join('.'), x.ingredients.map(i => toI('ingredient', i)).join('.')].join('-')),
       fd: Object.keys(s.food || {}).map(k => toI('recipe', k)).filter(x => x != null).join(','),
@@ -3365,11 +3421,12 @@ footer p { margin: 4px 0; max-width: 80ch; }
     const fromM = (obj, kind) => { const out = {}; for (const [m, list] of Object.entries(obj || {})) String(list).split(',').filter(Boolean).forEach(t => { const id = fromI(kind, t); if (id) out[id] = +m; }); return out; };
     const list = (str, kind) => Object.fromEntries(String(str || '').split(',').filter(Boolean).map(t => [fromI(kind, t), 1]).filter(([k]) => k));
     return {
-      v: 2, name: o.n, race: o.r, alignment: o.a, style: o.st, bands: o.b, ratios: o.ra, gender: { m: 'male', f: 'female' }[o.gd] || '', deity: o.dy || '', survival: !!o.sv, craft: { path: { h: 'heavy', l: 'light', m: 'mage' }[String(o.cf || '')[0]] || '', legendary: Object.fromEntries([...String(o.cf || '').slice(1)].map(c => ({ a: 'alchemy', s: 'smithing', e: 'enchanting' })[c]).filter(Boolean).map(k => [k, 1])) },
+      v: 2, name: o.n, race: o.r, alignment: o.a, style: o.st, bands: o.b, ratios: o.ra, gender: { m: 'male', f: 'female' }[o.gd] || '', deity: o.dy || '', start: o.as || '', survival: !!o.sv, craft: { path: { h: 'heavy', l: 'light', m: 'mage' }[String(o.cf || '')[0]] || '', legendary: Object.fromEntries([...String(o.cf || '').slice(1)].map(c => ({ a: 'alchemy', s: 'smithing', e: 'enchanting' })[c]).filter(Boolean).map(k => [k, 1])) },
       picks: fromM(o.p, 'perk'), stones: Object.fromEntries(MS.map(m => [m, o.sn?.[m] != null ? fromI('stone', o.sn[m]) : null])),
       gear: (() => { const out = {}; for (const [k, l] of Object.entries(o.g || {})) String(l).split(',').filter(Boolean).forEach(t => { const id = fromI('gear', t); if (id) out[id] = { m: 'main', c: 'collect', i: 'incidental' }[k] || 'main'; }); return out; })(),
       mods: unKeys(o.md, 'gear', md => ({ how: md.h === 'c' ? 'crafted' : md.h === 'f' ? 'found' : undefined, ench: md.e ? md.e.map(t => t === '' ? '' : fromI('ench', t) || '') : undefined })),
       shouts: unKeys(o.sh, 'shout', v => ({ ...tierUnpack(v.t), words: v.w || 3, skip: v.k })),
+      dbPerks: unKeys(o.dp, 'dbperk'),
       spells: unKeys(o.sp, 'spell', t => ({ M: { tier: 'main' }, S: { tier: 'secondary' }, D: { tier: 'dabble' } })[t] || tierUnpack(t)), buffs: unKeys(o.bf, 'buff', tierUnpack),
       potions: (o.po || []).map(x => { const [e, i] = x.split('-'); return { effects: e.split('.').map(t => fromI('effect', t)), ingredients: i.split('.').map(t => fromI('ingredient', t)) }; }),
       food: list(o.fd, 'recipe'), scrolls: list(o.sc, 'scroll'), spiders: list(o.sd, 'spider'),

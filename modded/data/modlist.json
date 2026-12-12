@@ -40,5 +40,190 @@
   "Lich": "Undeath Remastered adds a necromancer questline across three new dungeons that ends in a choice: stop the ritual, or perform it yourself and become a lich. Classical Lichdom fixes its bugs and reworks the result: as a lich you resurrect at your phylactery when you die, use your full spell list in lich form and move freely between lich and mortal form. Lich form can't use weapons, so this is a caster's path, and NPCs React to Necromancy means it is best kept out of town. Best fits: Conjurer, Mage and Sorcerer.",
   "Crafter": "A maker who wins fights with what they built the night before, and pays for the next adventure by selling the rest. Smithing, Enchanting and Alchemy are the core skills, with Speech to sell well. Crafting is unusually rewarding in this build: Apothecary and Thaumaturgy make alchemy and enchanting deep but balanced, the new armor and weapon mods are earned at the forge rather than bought, and Trade and Barter and Trade Routes mean a good haggler in the right hold turns crafted goods into real money. One caution: Experience grants character levels for quests and exploration, not crafting, so a Crafter still has to go out into the world to level up, even though the skills themselves rise with use.",
   "Thalmor Loyalist": "A believer in the Dominion who works Skyrim from the inside, usually an Altmer, Bosmer or Khajiit who fights like an Agent or Nightblade with Illusion, Destruction and Speech. No mod makes the Thalmor a joinable faction, so this path is built from roleplay and quest choices. Wintersun lets you worship Auri-El and the other Elven gods, Children of the First and Morningstar give an Altmer a fitting look and race bonuses, and Season Unending lets you broker the treaty that keeps Talos worship banned. Immersive Dialogue Expansion – Thalmor gives the faction a story worth siding with: Ancano's agenda at the College, new paths and endings at Forelhost, and Thalmor officers who talk shop with each other and with Igmund and Tullius. More Thalmor Dossiers adds Thalmor files on Maven, Tullius, the Companions and others, including one on you. DOMINION's Ranger, Soldier and Justiciar sets and New Armory's Elven Steel weapons dress a loyalist in the Dominion's colors, and the Forsworn and Thalmor Lines Expansion gives your colleagues more to say. Environs – The Shrines of Talos shows what your side's victory costs, as Windhelm's priests flee under the Empire. An operative persuades and frightens rather than brawls, so the Agent's Speech and Illusion perks do most of the work, and Skyrim Reputation remembers a character who chose the unpopular side."
+ },
+ "qapp": {
+  "url": "https://www.nexusmods.com/skyrimspecialedition/mods/33081",
+  "note": "QAPP (Quests Award Perk Points) gives a perk point for finishing each of these quests. The planner adds them to a level's perk budget when the quest plan expedites that quest by that level.",
+  "groups": [
+   {
+    "name": "Main quest",
+    "quests": [
+     "bleak-falls-barrow",
+     "dragon-rising",
+     "diplomatic-immunity",
+     "the-horn-of-jurgen-windcaller",
+     "alduins-wall",
+     "elder-knowledge",
+     "the-fallen",
+     "dragonslayer"
+    ]
+   },
+   {
+    "name": "Dark Brotherhood",
+    "quests": [
+     "bound-until-death",
+     "hail-sithis"
+    ]
+   },
+   {
+    "name": "Daedric quests",
+    "quests": [
+     "the-black-star",
+     "boethiahs-calling",
+     "a-daedras-best-friend",
+     "discerning-the-transmundane",
+     "ill-met-by-moonlight",
+     "the-cursed-tribe",
+     "pieces-of-the-past",
+     "the-whispering-door",
+     "the-break-of-dawn",
+     "the-house-of-horrors",
+     "the-taste-of-death",
+     "the-only-cure",
+     "a-night-to-remember",
+     "the-mind-of-madness",
+     "waking-nightmare"
+    ],
+    "note": "On by default; can be turned off in the console."
+   },
+   {
+    "name": "Civil War",
+    "quests": [
+     "battle-for-whiterun-imperial",
+     "battle-for-whiterun-stormcloaks",
+     "liberation-of-skyrim",
+     "reunification-of-skyrim"
+    ]
+   },
+   {
+    "name": "Helgen Reborn (QAPP - Patches)",
+    "quests": [
+     "mod-helgen-reborn"
+    ],
+    "points": 3,
+    "note": "The patch gives points for three Helgen Reborn quests (Desperate Times, City on a Hill, Bitter Wounds); the planner lists Helgen Reborn as one quest, so it counts 3."
+   }
+  ],
+  "off": [
+   {
+    "name": "Destroy the Dark Brotherhood",
+    "quests": [
+     "destroy-the-dark-brotherhood"
+    ],
+    "note": "Off by default; the console can turn it on."
+   }
+  ],
+  "unconfirmed": [
+   "Companions",
+   "College of Winterhold",
+   "Thieves Guild",
+   "Bards College",
+   "Dawnguard",
+   "Dragonborn",
+   "Saints and Seducers (QAPP - Extended Cut Saints and Seducers)"
+  ],
+  "unconfirmedNote": "QAPP's page has headings for these questlines, but which quests give points didn't come through. They aren't counted yet."
+ },
+ "starts": {
+  "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50307",
+  "note": "Alternate Perspective rewrites the intro instead of skipping it. You make your character in a room modeled on Helgen's inn, the Resting Pilgrim, with chests of gear and supplies, then pick a start from the dragon perched on the lantern. You begin with 72 gold.",
+  "todo": "The mod page names these starts but doesn't describe most of them, and 'Alternate Perspective - Fixes and Patches' may add more. A screenshot of the dragon's menu and each start's description will fill this in.",
+  "options": [
+   {
+    "id": "vanilla",
+    "name": "Vanilla intro",
+    "desc": "The standard Helgen intro, played through Alternate Perspective's rebuilt Helgen.",
+    "main": "The main quest begins as usual."
+   },
+   {
+    "id": "dragonborn",
+    "name": "Dragonborn",
+    "desc": "Skips the execution and the escape from Helgen Keep.",
+    "main": "You start ready to head toward Riverwood; the main quest isn't lost."
+   },
+   {
+    "id": "helgen-imperial",
+    "name": "Helgen Keep, Imperial route",
+    "desc": "Escape Helgen Keep alongside the Imperials.",
+    "pending": "Details to confirm in game.",
+    "side": "imperial"
+   },
+   {
+    "id": "helgen-stormcloak",
+    "name": "Helgen Keep, Stormcloak route",
+    "desc": "Escape Helgen Keep alongside the Stormcloaks.",
+    "pending": "Details to confirm in game.",
+    "side": "stormcloak"
+   },
+   {
+    "id": "inn",
+    "name": "Rent a room at the inn",
+    "desc": "Ask the innkeeper for a room (10 gold); sleeping in it starts the intro.",
+    "pending": "Details to confirm in game."
+   },
+   {
+    "id": "vampire",
+    "name": "Vampire",
+    "desc": "Start as a vampire. Nearby vampires aren't hostile, but attacking or killing too many people marks you a traitor and turns your allies against you.",
+    "creature": "vampire",
+    "pending": "Details to confirm in game."
+   },
+   {
+    "id": "werewolf",
+    "name": "Werewolf",
+    "desc": "Start as a werewolf, waking in the woods with a short spell of invincibility.",
+    "creature": "werewolf",
+    "pending": "Details to confirm in game."
+   },
+   {
+    "id": "forsworn",
+    "name": "Forsworn",
+    "desc": "Start among the Forsworn.",
+    "pending": "The mod page gives no details."
+   },
+   {
+    "id": "dark-brotherhood",
+    "name": "Dark Brotherhood",
+    "desc": "A guild start with its own outfit.",
+    "line": "Dark Brotherhood",
+    "pending": "Details to confirm in game."
+   },
+   {
+    "id": "companions",
+    "name": "Companions",
+    "desc": "A guild start tied to a Companions quest, with its own outfit.",
+    "line": "Companions",
+    "pending": "Details to confirm in game."
+   },
+   {
+    "id": "house",
+    "name": "Homeowner",
+    "desc": "Start owning a house.",
+    "pending": "Which houses are offered isn't on the mod page."
+   },
+   {
+    "id": "skalei",
+    "name": "Skalei's quest",
+    "desc": "Starts with a quest from Skalei that completes after the intro.",
+    "pending": "Details to confirm in game."
+   },
+   {
+    "id": "vilod",
+    "name": "Vilod's quest",
+    "desc": "Starts with a quest from Vilod that completes after the intro.",
+    "pending": "Details to confirm in game."
+   },
+   {
+    "id": "random",
+    "name": "Random",
+    "desc": "Picks a category at random, then an option within it."
+   },
+   {
+    "id": "default",
+    "name": "Default",
+    "desc": "What you get if you ignore the dragon in the starting room.",
+    "pending": "Details to confirm in game."
+   }
+  ]
  }
 }
