@@ -114,7 +114,7 @@ It identifies itself to UESP with this repository's URL and waits between reques
 
 `modded/` is a second copy of the planner for the Steam Deck modlist. It opens at `…/skyrim-planner/modded/` and keeps its builds and build codes (which start with `M3`) separate from the vanilla planner. What's different so far:
 
-- **Perks:** Vokrii's 18 trees (276 perks). Vokrii's page doesn't say which perk leads to which, so only skill levels are checked, and the skill levels for second and third ranks are estimates.
+- **Perks:** Vokrii's 18 trees (276 perks). Prerequisites (which perk each one hangs from) were read from Vokrii's in-game perk map, so the planner flags a perk taken before the one it needs. The skill levels for second and third ranks are still estimates.
 - **Leveling:** Experience. Your level comes from quests and exploration, and each skill is capped at 18 plus 2 per level (58 at level 20, 98 at level 40, 100 from level 41).
 - **Races and stones:** Morningstar racial bonuses (Imperials get 2 extra perk points) and Evenstar standing stones.
 - **Faith:** a Wintersun deity on the Identity step, with each deity's shrine blessing and who can follow it.

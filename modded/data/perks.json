@@ -1,5 +1,5 @@
 {
- "license": "Perk names and skill requirements from Vokrii - Minimalistic Perks of Skyrim by Enai Siaion (https://www.nexusmods.com/skyrimspecialedition/mods/26176); effects summarized. Vokrii's page doesn't list where each perk sits in the tree, so prerequisites aren't checked, and the skill levels for second and third ranks are estimates.",
+ "license": "Perk names and skill requirements from Vokrii - Minimalistic Perks of Skyrim by Enai Siaion (https://www.nexusmods.com/skyrimspecialedition/mods/26176); effects summarized. Prerequisites were read from Vokrii's in-game perk constellations (a screenshot of the perk map), and the skill levels for second and third ranks are estimates.",
  "asOf": "2026-12-11",
  "overhaul": "vokrii",
  "trees": {
@@ -22,7 +22,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.one-handed-mastery"
+     ],
      "effect": "One-handed power attacks cost less Stamina."
     },
     {
@@ -32,7 +34,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.one-handed-mastery"
+     ],
      "effect": "Sword hits weaken the target's attacks by 10%, then 15% for a moment.",
      "ranksEstimated": true
     },
@@ -43,7 +47,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.one-handed-mastery"
+     ],
      "effect": "War axe hits cause bleeding and extra damage to wounded targets.",
      "ranksEstimated": true
     },
@@ -54,7 +60,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.one-handed-mastery"
+     ],
      "effect": "Mace hits lower the target's armor by 100, then 150 for a moment.",
      "ranksEstimated": true
     },
@@ -65,7 +73,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.one-handed-mastery"
+     ],
      "effect": "Daggers do 10%, then 20% more damage to poisoned or bleeding targets.",
      "ranksEstimated": true
     },
@@ -76,7 +86,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.one-handed-mastery"
+     ],
      "effect": "Dual wielding attacks are 20%, then 35% faster.",
      "ranksEstimated": true
     },
@@ -86,7 +98,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.disciplined-fighter"
+     ],
      "effect": "Power attacks do extra damage for each point of Stamina, and can decapitate."
     },
     {
@@ -95,7 +109,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.furious-strength"
+     ],
      "effect": "Sprinting power attacks do more damage to healthy foes."
     },
     {
@@ -104,7 +120,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.dual-flurry"
+     ],
      "effect": "Dual wielding power attacks hit harder and stagger more."
     },
     {
@@ -113,7 +131,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.furious-strength"
+     ],
      "effect": "Forward power attacks may knock targets down for a critical hit."
     },
     {
@@ -122,7 +142,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.overpowering-assault"
+     ],
      "effect": "Sword power attacks finish off low-Health targets with a critical hit."
     },
     {
@@ -131,7 +153,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.grievous-wounds"
+     ],
      "effect": "War axe power attacks smash through shields with a critical hit."
     },
     {
@@ -140,7 +164,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.denting-blows"
+     ],
      "effect": "Mace power attacks interrupt spellcasting and silence the target."
     },
     {
@@ -149,7 +175,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.fangs"
+     ],
      "effect": "Dagger power attacks cause long bleeding and a critical hit."
     },
     {
@@ -158,7 +186,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.crater-maker"
+     ],
      "effect": "Sideways power attacks may disarm with a critical hit."
     },
     {
@@ -167,7 +197,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.dual-savagery"
+     ],
      "effect": "Take less damage while power attacking with two weapons."
     },
     {
@@ -176,10 +208,16 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "oneHanded.execute",
+      "oneHanded.shieldbiter",
+      "oneHanded.disrupting-strike",
+      "oneHanded.spitting-cobra"
+     ],
      "effect": "One-handed kills restore Stamina."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "twoHanded": {
    "verified": false,
@@ -200,7 +238,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.two-handed-mastery"
+     ],
      "effect": "Two-handed power attacks cost 25% less Stamina."
     },
     {
@@ -210,7 +250,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.two-handed-mastery"
+     ],
      "effect": "Greatsword hits weaken the target's attacks by 15%, then 20%.",
      "ranksEstimated": true
     },
@@ -221,7 +263,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.two-handed-mastery"
+     ],
      "effect": "Battleaxe hits leave wounds that take 15%, then 20% more damage.",
      "ranksEstimated": true
     },
@@ -232,7 +276,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.two-handed-mastery"
+     ],
      "effect": "Warhammer hits lower the target's armor by 150, then 200 for a moment.",
      "ranksEstimated": true
     },
@@ -242,7 +288,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.two-handed-mastery"
+     ],
      "effect": "Power attacks are up to twice as strong while you're below half Health."
     },
     {
@@ -251,7 +299,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.brutal-fighter"
+     ],
      "effect": "Power attacks do extra damage for each point of Stamina, and can decapitate."
     },
     {
@@ -260,7 +310,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.ferocious-strength"
+     ],
      "effect": "Sprinting power attacks do up to 50% more damage."
     },
     {
@@ -269,7 +321,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.death-or-glory"
+     ],
      "effect": "30% chance to shrug off a stagger while power attacking."
     },
     {
@@ -278,7 +332,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.ferocious-strength"
+     ],
      "effect": "Forward power attacks may paralyze the target."
     },
     {
@@ -287,7 +343,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.overbearing-assault"
+     ],
      "effect": "Greatsword power attacks finish off targets below 30% Health with a critical hit."
     },
     {
@@ -296,7 +354,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.mortal-wounds"
+     ],
      "effect": "Battleaxe power attacks break through blocks and knock targets down."
     },
     {
@@ -305,7 +365,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.crushing-blows"
+     ],
      "effect": "Warhammer power attacks silence and pin the target in place."
     },
     {
@@ -314,7 +376,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.berserker"
+     ],
      "effect": "Take 30% less damage while power attacking."
     },
     {
@@ -323,7 +387,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.vicious-charge"
+     ],
      "effect": "Long sprinting power attacks can deal critical hits."
     },
     {
@@ -332,7 +398,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.warmaster"
+     ],
      "effect": "Sideways power attacks hit everyone in front of you."
     },
     {
@@ -341,10 +409,15 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "twoHanded.coup-de-grace",
+      "twoHanded.hook-blade",
+      "twoHanded.shattering-strike"
+     ],
      "effect": "Two-handed kills make you hit 20% harder for 20 seconds."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "archery": {
    "verified": false,
@@ -366,7 +439,9 @@
       20,
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.archery-mastery"
+     ],
      "effect": "20%, then 40% more damage to targets over 60 feet away.",
      "ranksEstimated": true
     },
@@ -377,7 +452,9 @@
       20,
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.archery-mastery"
+     ],
      "effect": "20%, then 40% more damage to targets within 20 feet.",
      "ranksEstimated": true
     },
@@ -387,7 +464,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.archery-mastery"
+     ],
      "effect": "Press Block while aiming to zoom in."
     },
     {
@@ -396,7 +475,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.far-shot"
+     ],
      "effect": "Ranged hits make living targets bleed."
     },
     {
@@ -405,7 +486,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.point-blank-shot"
+     ],
      "effect": "Ranged hits knock the shield out of a blocking opponent's hands."
     },
     {
@@ -415,7 +498,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.eagle-eye"
+     ],
      "effect": "Aiming zooms in and slows time by 25%, then 50%.",
      "ranksEstimated": true
     },
@@ -425,7 +510,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.eagle-eye"
+     ],
      "effect": "Recover twice as many arrows and bolts from bodies."
     },
     {
@@ -434,7 +521,10 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.impaling-shot",
+      "archery.breaching-shot"
+     ],
      "effect": "Ranged hits may stagger most targets."
     },
     {
@@ -444,7 +534,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.steady-aim"
+     ],
      "effect": "A spell you imprint fires a copy with fully drawn shots, at 25%, then 50% strength.",
      "ranksEstimated": true
     },
@@ -454,7 +546,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.power-shot"
+     ],
      "effect": "Move at full speed with a bow drawn."
     },
     {
@@ -463,7 +557,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.ranger"
+     ],
      "effect": "Draw bows and reload crossbows faster."
     },
     {
@@ -472,7 +568,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.impaling-shot"
+     ],
      "effect": "Ranged hits knock sprinting targets down for critical damage."
     },
     {
@@ -481,7 +579,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.breaching-shot"
+     ],
      "effect": "Ranged hits interrupt power attacks and deal critical damage."
     },
     {
@@ -490,7 +590,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.hunter-s-discipline"
+     ],
      "effect": "Power attacks and bashes can't stagger you while you aim."
     },
     {
@@ -499,10 +601,14 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "archery.arrow-to-the-knee",
+      "archery.gore"
+     ],
      "effect": "Ranged hits slow targets, more with each hit."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "block": {
    "verified": false,
@@ -523,7 +629,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "block.block-mastery"
+     ],
      "effect": "Arrows hurt less while you block, and none when they hit the shield."
     },
     {
@@ -532,7 +640,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "block.block-mastery"
+     ],
      "effect": "Hold Attack while blocking to power bash."
     },
     {
@@ -541,7 +651,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "block.block-mastery"
+     ],
      "effect": "Blocking drains the attacker's Stamina."
     },
     {
@@ -550,7 +662,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "block.block-mastery"
+     ],
      "effect": "Blocking with a weapon is more effective."
     },
     {
@@ -559,7 +673,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "block.block-mastery"
+     ],
      "effect": "Time slows when you block an enemy power attack."
     },
     {
@@ -568,7 +684,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "block.power-bash"
+     ],
      "effect": "Torch bashes do much more fire damage and frighten living foes."
     },
     {
@@ -578,7 +696,9 @@
       50,
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "block.power-bash"
+     ],
      "effect": "Bashes do 5 times, then 15 times as much damage.",
      "ranksEstimated": true
     },
@@ -588,7 +708,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "block.deflect-arrows"
+     ],
      "effect": "Blocking with a shield cuts elemental damage."
     },
     {
@@ -597,7 +719,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "block.unwavering-defense"
+     ],
      "effect": "Blocking may stagger the attacker, opening a critical counterattack."
     },
     {
@@ -606,7 +730,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "block.deflect-arrows"
+     ],
      "effect": "Move at full speed while blocking."
     },
     {
@@ -615,7 +741,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "block.deadly-bash"
+     ],
      "effect": "Power bashes weaken the target's attacks for a while."
     },
     {
@@ -624,7 +752,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "block.deadly-bash"
+     ],
      "effect": "Bashes that interrupt may knock the attacker down and disarm them."
     },
     {
@@ -633,7 +763,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "block.block-runner"
+     ],
      "effect": "Sprint with your shield raised to knock opponents down."
     },
     {
@@ -642,10 +774,15 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "block.poke-the-dragon",
+      "block.shield-charge",
+      "block.dragon-tail"
+     ],
      "effect": "Power attacks and bashes can't stagger you while you block."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "heavyArmor": {
    "verified": false,
@@ -667,7 +804,9 @@
       20,
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.heavy-armor-mastery"
+     ],
      "effect": "Less, then no falling damage in full heavy armor.",
      "ranksEstimated": true
     },
@@ -677,7 +816,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.heavy-armor-mastery"
+     ],
      "effect": "Foes low on Stamina do less damage to you in full heavy armor."
     },
     {
@@ -686,7 +827,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.heavy-armor-mastery"
+     ],
      "effect": "Higher armor rating in a full set of heavy armor."
     },
     {
@@ -695,7 +838,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.heavy-armor-fit"
+     ],
      "effect": "Your heavy armor perks no longer need a helmet, and going bareheaded adds armor."
     },
     {
@@ -704,7 +849,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.battle-fatigue"
+     ],
      "effect": "Incoming hits may stagger the attacker while you wear full heavy armor."
     },
     {
@@ -713,7 +860,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.heavy-armor-fit"
+     ],
      "effect": "Worn heavy armor weighs nothing and doesn't slow you."
     },
     {
@@ -722,7 +871,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.immovable-object"
+     ],
      "effect": "Getting hit in full heavy armor makes you hit back harder for a moment."
     },
     {
@@ -731,7 +882,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.heavy-armor-training"
+     ],
      "effect": "Less damage from power attacks and bashes in full heavy armor."
     },
     {
@@ -740,7 +893,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.heavy-armor-training"
+     ],
      "effect": "Higher armor rating with three or more matching heavy pieces."
     },
     {
@@ -749,7 +904,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.tower-of-strength"
+     ],
      "effect": "Less elemental damage in full heavy armor."
     },
     {
@@ -758,7 +915,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.elemental-defense"
+     ],
      "effect": "Weapon special effects can't touch you in full heavy armor."
     },
     {
@@ -767,10 +926,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "heavyArmor.reap-the-whirlwind"
+     ],
      "effect": "Attacks against you in heavy armor stagger, and sometimes knock down, the attacker."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "smithing": {
    "verified": false,
@@ -791,7 +953,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.steel-smithing"
+     ],
      "effect": "Make linen and leather padding for armor at a tanning rack."
     },
     {
@@ -800,7 +964,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.steel-smithing"
+     ],
      "effect": "Forge elven gear, and improve it twice as much."
     },
     {
@@ -809,7 +975,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.steel-smithing"
+     ],
      "effect": "Forge dwarven gear, and improve it twice as much."
     },
     {
@@ -818,7 +986,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.steel-smithing"
+     ],
      "effect": "Improve enchanted weapons and armor."
     },
     {
@@ -827,7 +997,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.dwarven-smithing"
+     ],
      "effect": "Forge orcish gear, and improve it twice as much."
     },
     {
@@ -836,7 +1008,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.elven-smithing"
+     ],
      "effect": "Forge scaled and plate armor, and improve it twice as much."
     },
     {
@@ -845,7 +1019,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.armor-padding"
+     ],
      "effect": "Make steel, dwarven and orichalcum plates for armor."
     },
     {
@@ -854,7 +1030,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.advanced-armors"
+     ],
      "effect": "Forge glass gear, and improve it twice as much."
     },
     {
@@ -863,7 +1041,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.orcish-smithing"
+     ],
      "effect": "Forge ebony gear, and improve it twice as much."
     },
     {
@@ -872,7 +1052,10 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.orcish-smithing",
+      "smithing.advanced-armors"
+     ],
      "effect": "Ore veins give twice as much ore."
     },
     {
@@ -881,7 +1064,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.layered-plates"
+     ],
      "effect": "Enchant padding and armor plates, at half strength."
     },
     {
@@ -890,7 +1075,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.ebony-smithing"
+     ],
      "effect": "Forge daedric gear, and improve it twice as much."
     },
     {
@@ -899,10 +1086,14 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "smithing.daedric-smithing",
+      "smithing.glass-smithing"
+     ],
      "effect": "Forge dragon armor and dragonbone weapons, and improve them twice as much."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "alteration": {
    "verified": false,
@@ -923,7 +1114,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.alteration-mastery"
+     ],
      "effect": "Dual casting an Alteration spell overcharges it for more power at more cost."
     },
     {
@@ -934,7 +1127,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.alteration-mastery"
+     ],
      "effect": "Protection spells are 100%, 150%, then 200% stronger with no armor on.",
      "ranksEstimated": true
     },
@@ -946,7 +1141,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.alteration-mastery"
+     ],
      "effect": "Resist 10%, 20%, then 30% of magic.",
      "ranksEstimated": true
     },
@@ -957,7 +1154,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.magic-resistance"
+     ],
      "effect": "Weapon hits make your spells against that target 15%, then 30% stronger for a moment.",
      "ranksEstimated": true
     },
@@ -967,7 +1166,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.mage-armor"
+     ],
      "effect": "Spells from every school are stronger while you wear no armor."
     },
     {
@@ -976,7 +1177,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.mage-armor"
+     ],
      "effect": "Alteration spells and effects last longer."
     },
     {
@@ -985,7 +1188,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.mage-armor"
+     ],
      "effect": "Entering combat casts your strongest armor spell for you."
     },
     {
@@ -995,7 +1200,9 @@
       50,
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.alteration-mastery"
+     ],
      "effect": "Objects thrown with Telekinesis do 250, then 500 extra damage.",
      "ranksEstimated": true
     },
@@ -1006,7 +1213,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.magic-resistance"
+     ],
      "effect": "Permanently raise one attribute and two resistances.",
      "ranksEstimated": true
     },
@@ -1016,7 +1225,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.stability"
+     ],
      "effect": "Novice spells of every school cost no Magicka."
     },
     {
@@ -1025,7 +1236,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.alter-self"
+     ],
      "effect": "Detection spells reach much farther."
     },
     {
@@ -1034,7 +1247,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.alter-self"
+     ],
      "effect": "Chance to absorb incoming spells as Magicka."
     },
     {
@@ -1043,7 +1258,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.sorcerer-s-robes"
+     ],
      "effect": "Take less attack damage while dual casting with no armor on."
     },
     {
@@ -1052,7 +1269,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.arcane-guidance"
+     ],
      "effect": "A melee attacker about to kill you is paralyzed instead, once every 10 minutes."
     },
     {
@@ -1061,7 +1280,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.telekinetic-force"
+     ],
      "effect": "Dual cast Telekinesis to pick up and throw opponents."
     },
     {
@@ -1070,10 +1291,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "alteration.stability"
+     ],
      "effect": "Cast two-handed spells while moving, at reduced strength."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "conjuration": {
    "verified": false,
@@ -1094,7 +1318,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.conjuration-mastery"
+     ],
      "effect": "Dual casting a Conjuration spell makes it last longer, at more cost."
     },
     {
@@ -1103,7 +1329,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.conjuration-mastery"
+     ],
      "effect": "Bound weapons become stronger Mystic weapons."
     },
     {
@@ -1112,7 +1340,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.conjuration-mastery"
+     ],
      "effect": "Summoned daedra and creatures last twice as long."
     },
     {
@@ -1121,7 +1351,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.conjuration-mastery"
+     ],
      "effect": "Summoned and raised undead last twice as long."
     },
     {
@@ -1130,7 +1362,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.mystic-binding"
+     ],
      "effect": "Bound weapon hits cast Soul Trap on the target."
     },
     {
@@ -1139,7 +1373,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.soul-stealer"
+     ],
      "effect": "Bound weapons can banish summoned daedra and hurt other daedra more."
     },
     {
@@ -1149,7 +1385,10 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.atromancy",
+      "conjuration.necromancy"
+     ],
      "effect": "Summon much farther away, then at any distance.",
      "ranksEstimated": true
     },
@@ -1159,7 +1398,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.necromancy"
+     ],
      "effect": "Freshly raised undead attack and move faster for a while."
     },
     {
@@ -1169,7 +1410,9 @@
       50,
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.atromancy"
+     ],
      "effect": "Summoned daedra and creatures gain 100, then 200 armor and some magic resistance.",
      "ranksEstimated": true
     },
@@ -1179,7 +1422,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.oblivion-binding"
+     ],
      "effect": "Bound weapon hits lower the target's magic resistance for a while."
     },
     {
@@ -1189,7 +1434,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.rift-summoner"
+     ],
      "effect": "Reanimate, banish or command targets of higher level, then any level.",
      "ranksEstimated": true
     },
@@ -1199,7 +1446,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.ghoul-frenzy"
+     ],
      "effect": "Your undead drain Health from opponents in melee range."
     },
     {
@@ -1208,7 +1457,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.oblivion-stone"
+     ],
      "effect": "Atronach spells summon stronger Potent atronachs."
     },
     {
@@ -1217,7 +1468,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.hollow-binding"
+     ],
      "effect": "Bound weapon hits drain Magicka and Stamina, then Health."
     },
     {
@@ -1226,7 +1479,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.elemental-potency"
+     ],
      "effect": "Standing near your atronach boosts your damage of its element."
     },
     {
@@ -1235,7 +1490,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.blood-zombie"
+     ],
      "effect": "Raised undead are stronger and take items you give them."
     },
     {
@@ -1244,10 +1501,14 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "conjuration.elemental-potency",
+      "conjuration.blood-zombie"
+     ],
      "effect": "Summon or reanimate one more minion."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "destruction": {
    "verified": false,
@@ -1268,7 +1529,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.destruction-mastery"
+     ],
      "effect": "Dual casting a Destruction spell overcharges it for more power at more cost."
     },
     {
@@ -1278,7 +1541,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.destruction-mastery"
+     ],
      "effect": "Fire spells and effects are 20%, then 40% stronger.",
      "ranksEstimated": true
     },
@@ -1289,7 +1554,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.destruction-mastery"
+     ],
      "effect": "Frost spells and effects are 20%, then 40% stronger.",
      "ranksEstimated": true
     },
@@ -1300,7 +1567,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.destruction-mastery"
+     ],
      "effect": "Shock spells and effects are 20%, then 40% stronger.",
      "ranksEstimated": true
     },
@@ -1312,7 +1581,9 @@
       50,
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.destruction-mastery"
+     ],
      "effect": "Non-elemental Destruction spells are 10%, 20%, then 30% stronger.",
      "ranksEstimated": true
     },
@@ -1323,7 +1594,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.destruction-mastery"
+     ],
      "effect": "Place runes farther away, and runes hit harder.",
      "ranksEstimated": true
     },
@@ -1333,7 +1606,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.augmented-flames"
+     ],
      "effect": "Fire sets low-Health targets alight for extra damage."
     },
     {
@@ -1342,7 +1617,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.augmented-frost"
+     ],
      "effect": "Frost slows attacks and adds frost weakness for a moment."
     },
     {
@@ -1351,7 +1628,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.augmented-shock"
+     ],
      "effect": "Shock spells may silence targets for a moment."
     },
     {
@@ -1360,7 +1639,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.rune-master"
+     ],
      "effect": "Opponents touched by a Destruction cloak become weak to its element."
     },
     {
@@ -1369,7 +1650,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.destruction-dual-casting"
+     ],
      "effect": "Dual cast projectile spells may stagger targets."
     },
     {
@@ -1378,7 +1661,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.devouring-flames"
+     ],
      "effect": "Targets killed by fire leave a pyre that sets nearby foes alight."
     },
     {
@@ -1387,7 +1672,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.chilling-frost"
+     ],
      "effect": "Frost encases low-Health targets in ice for a moment."
     },
     {
@@ -1396,7 +1683,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.deafening-shock"
+     ],
      "effect": "Shock spells may lift targets into the air for a moment."
     },
     {
@@ -1405,7 +1694,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.hethoth-s-disjunction"
+     ],
      "effect": "Walls and cloaks do more damage and linger after they end."
     },
     {
@@ -1414,7 +1705,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.hethoth-s-disjunction"
+     ],
      "effect": "Destruction cloaks also resist their own element."
     },
     {
@@ -1423,10 +1716,15 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "destruction.scorched-earth",
+      "destruction.winter-s-grasp",
+      "destruction.crackling-sphere"
+     ],
      "effect": "Extra elemental damage to targets already hit by your other Destruction perks."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "illusion": {
    "verified": false,
@@ -1447,7 +1745,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.illusion-mastery"
+     ],
      "effect": "Dual casting an Illusion spell overcharges it for more power at more cost."
     },
     {
@@ -1458,7 +1758,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.illusion-mastery"
+     ],
      "effect": "Mind spells work on creatures and people of higher level.",
      "ranksEstimated": true
     },
@@ -1468,7 +1770,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.illusion-mastery"
+     ],
      "effect": "A calm that breaks sometimes lasts a while longer."
     },
     {
@@ -1477,7 +1781,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.neverworld"
+     ],
      "effect": "Fear spells make opponents drop their weapon."
     },
     {
@@ -1486,7 +1792,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.terror"
+     ],
      "effect": "Targets of your Fury spells hurt themselves each time they attack."
     },
     {
@@ -1495,7 +1803,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.illusion-mastery"
+     ],
      "effect": "Your spells and shouts make no noise."
     },
     {
@@ -1504,7 +1814,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.neverworld"
+     ],
      "effect": "Calm spells strip armor and magic resistance from the target."
     },
     {
@@ -1513,7 +1825,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.iron-maiden"
+     ],
      "effect": "Rally spells give targets extra attribute points."
     },
     {
@@ -1523,7 +1837,9 @@
       70,
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.animage"
+     ],
      "effect": "Mind spells work on undead, daedra and automatons, at reduced then full duration.",
      "ranksEstimated": true
     },
@@ -1533,7 +1849,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.terror"
+     ],
      "effect": "Fear spells sometimes freeze targets in place."
     },
     {
@@ -1542,7 +1860,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.iron-maiden"
+     ],
      "effect": "Fury spells make targets hit others harder."
     },
     {
@@ -1551,7 +1871,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.splendor"
+     ],
      "effect": "Rally spells summon spectral allies for as long as the spell lasts."
     },
     {
@@ -1560,7 +1882,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.quiet-casting"
+     ],
      "effect": "Move faster while invisible."
     },
     {
@@ -1569,10 +1893,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "illusion.splendor"
+     ],
      "effect": "Take control of a person under one of your mind spells and make them fight for you."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "restoration": {
    "verified": false,
@@ -1593,7 +1920,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.restoration-mastery"
+     ],
      "effect": "Dual casting a Restoration spell overcharges it for more power at more cost."
     },
     {
@@ -1602,7 +1931,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.restoration-mastery"
+     ],
      "effect": "Restoration spells are up to 50% stronger on targets low on Health."
     },
     {
@@ -1612,7 +1943,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.restoration-mastery"
+     ],
      "effect": "Allies within 15 feet heal 5, then 10 Health a second.",
      "ranksEstimated": true
     },
@@ -1623,7 +1956,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.restoration-mastery"
+     ],
      "effect": "Regenerate 1%, then 2% extra Magicka a second.",
      "ranksEstimated": true
     },
@@ -1633,7 +1968,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.mercy"
+     ],
      "effect": "Healing spells also restore Stamina."
     },
     {
@@ -1643,7 +1980,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.restoration-mastery"
+     ],
      "effect": "Wards cost less Magicka and block more damage.",
      "ranksEstimated": true
     },
@@ -1653,7 +1992,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.mercy"
+     ],
      "effect": "Healing spells damage opponents instead."
     },
     {
@@ -1663,7 +2004,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.harm"
+     ],
      "effect": "Sun spells do more damage to the living, daedra and dragons.",
      "ranksEstimated": true
     },
@@ -1673,7 +2016,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.vigilant-ward"
+     ],
      "effect": "Spells blocked by a ward restore Magicka."
     },
     {
@@ -1682,7 +2027,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.inspire"
+     ],
      "effect": "Your spells are stronger and last longer on undead targets, including you if you're a vampire."
     },
     {
@@ -1691,7 +2038,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.sun-s-judgment"
+     ],
      "effect": "Turn Undead destroys undead below 35% Health."
     },
     {
@@ -1700,7 +2049,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.inner-light"
+     ],
      "effect": "Shrine blessings are 50% stronger and last twice as long."
     },
     {
@@ -1709,7 +2060,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.ward-absorb"
+     ],
      "effect": "Dual casting raises a ward that blocks spells."
     },
     {
@@ -1718,7 +2071,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.respite"
+     ],
      "effect": "Healing spells keep healing for 20 seconds afterward."
     },
     {
@@ -1727,10 +2082,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "restoration.blessed"
+     ],
      "effect": "Once every 30 minutes, dying brings you back at full Health instead."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "enchanting": {
    "verified": false,
@@ -1753,7 +2111,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.enchanting-mastery"
+     ],
      "effect": "Staves are 20%, 35%, then 50% stronger, and an equipped staff boosts other weapon enchantments.",
      "ranksEstimated": true
     },
@@ -1763,7 +2123,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.enchanting-mastery"
+     ],
      "effect": "Soul gems add 250 extra charge when recharging weapons."
     },
     {
@@ -1772,7 +2134,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.enchanting-mastery"
+     ],
      "effect": "Weapon enchantments you make are 25% stronger."
     },
     {
@@ -1781,7 +2145,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.enchanting-mastery"
+     ],
      "effect": "Armor and clothing enchantments you make are 25% stronger."
     },
     {
@@ -1792,7 +2158,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.enchanting-mastery"
+     ],
      "effect": "Scrolls are 100%, 150%, then 200% stronger.",
      "ranksEstimated": true
     },
@@ -1802,7 +2170,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.soul-squeezer"
+     ],
      "effect": "Killing blows with a weapon trap part of the soul to recharge it."
     },
     {
@@ -1811,7 +2181,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.power-stone"
+     ],
      "effect": "Staves use half the charge, and an equipped staff makes other enchantments cheaper."
     },
     {
@@ -1820,7 +2192,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.scroll-sage"
+     ],
      "effect": "Slain enemies may carry a random scroll."
     },
     {
@@ -1829,7 +2203,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.weapon-enchanter"
+     ],
      "effect": "Weapon enchantments you make get extra charge."
     },
     {
@@ -1838,7 +2214,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.soul-siphon"
+     ],
      "effect": "Weapon enchantments are stronger on power attacks."
     },
     {
@@ -1847,7 +2225,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.mana-stone"
+     ],
      "effect": "Take less attack damage with a staff equipped and no shield."
     },
     {
@@ -1856,7 +2236,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.armor-enchanter"
+     ],
      "effect": "Enchantments on necklaces, robes, hoods and circlets are stronger."
     },
     {
@@ -1865,7 +2247,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.mana-stone"
+     ],
      "effect": "Staves slowly regain spent charge."
     },
     {
@@ -1874,7 +2258,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.scroll-hunter"
+     ],
      "effect": "Slain enemies may carry a random imbued spider."
     },
     {
@@ -1883,10 +2269,14 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "enchanting.soul-enchanter",
+      "enchanting.regalia-enchanter"
+     ],
      "effect": "Put two enchantments on one item."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "lightArmor": {
    "verified": false,
@@ -1907,7 +2297,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.light-armor-mastery"
+     ],
      "effect": "Stamina regenerates faster in full light armor."
     },
     {
@@ -1918,7 +2310,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.light-armor-mastery"
+     ],
      "effect": "Unarmed attacks add 5%, 15%, then 30% of your current Stamina as damage.",
      "ranksEstimated": true
     },
@@ -1928,7 +2322,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.light-armor-mastery"
+     ],
      "effect": "Higher armor rating in a full set of light armor."
     },
     {
@@ -1937,7 +2333,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.light-armor-fit"
+     ],
      "effect": "Your light armor perks no longer need a helmet, and going bareheaded adds armor."
     },
     {
@@ -1946,7 +2344,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.agility"
+     ],
      "effect": "Move faster in full light armor."
     },
     {
@@ -1955,7 +2355,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.light-armor-fit"
+     ],
      "effect": "Worn light armor weighs nothing and doesn't slow you."
     },
     {
@@ -1965,7 +2367,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.iron-fist"
+     ],
      "effect": "Unarmed power attacks cost 25%, then 50% less Stamina and may stagger or disarm.",
      "ranksEstimated": true
     },
@@ -1975,7 +2379,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.windrunner"
+     ],
      "effect": "Hit harder in full light armor, until you take an unblocked hit."
     },
     {
@@ -1984,7 +2390,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.light-armor-training"
+     ],
      "effect": "Higher armor rating with three or more matching light pieces."
     },
     {
@@ -1993,7 +2401,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.wardancer"
+     ],
      "effect": "Take less damage while sprinting in full light armor."
     },
     {
@@ -2002,7 +2412,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.light-armor-training"
+     ],
      "effect": "Full light armor adds poison and disease resistance."
     },
     {
@@ -2011,7 +2423,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.flurry-of-blows"
+     ],
      "effect": "Unarmed power attacks add random elemental damage."
     },
     {
@@ -2020,10 +2434,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "lightArmor.wardancer"
+     ],
      "effect": "Move faster in combat in full light armor, until you take an unblocked hit."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "sneak": {
    "verified": false,
@@ -2044,7 +2461,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.sneak-mastery"
+     ],
      "effect": "One-handed sneak attacks do twice the damage."
     },
     {
@@ -2054,7 +2473,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.sneak-mastery"
+     ],
      "effect": "Moving makes 50%, then 100% less noise.",
      "ranksEstimated": true
     },
@@ -2065,7 +2486,9 @@
       30,
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.sneak-mastery"
+     ],
      "effect": "Sprint while sneaking to roll forward quietly.",
      "ranksEstimated": true
     },
@@ -2075,7 +2498,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.sneak-attack"
+     ],
      "effect": "Sneak attacks with bows do 50% more damage."
     },
     {
@@ -2084,7 +2509,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.sneak-mastery"
+     ],
      "effect": "Destruction spells do double damage to targets that haven't noticed you."
     },
     {
@@ -2093,7 +2520,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.sneak-attack"
+     ],
      "effect": "Dagger sneak attacks do 150% more damage."
     },
     {
@@ -2102,7 +2531,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.silent-movement"
+     ],
      "effect": "Harder to detect by people close to you while sneaking."
     },
     {
@@ -2111,7 +2542,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.silent-roll"
+     ],
      "effect": "For a moment after a silent roll, attacks miss you."
     },
     {
@@ -2120,7 +2553,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.silent-movement"
+     ],
      "effect": "You don't set off pressure plates."
     },
     {
@@ -2129,7 +2564,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.assassin-s-blade"
+     ],
      "effect": "Daggers do more damage and critical damage from behind."
     },
     {
@@ -2138,7 +2575,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.backstab"
+     ],
      "effect": "Dagger sneak attacks while invisible are six-times critical hits."
     },
     {
@@ -2147,7 +2586,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.blind-spot"
+     ],
      "effect": "Harder to detect for anyone already fighting."
     },
     {
@@ -2156,7 +2597,10 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.dodge-roll",
+      "sneak.cloak-and-dagger"
+     ],
      "effect": "Crouching or rolling in combat briefly turns you invisible."
     },
     {
@@ -2165,10 +2609,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "sneak.blind-spot"
+     ],
      "effect": "Crouching makes opponents who are searching for you give up."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "lockpicking": {
    "verified": false,
@@ -2189,7 +2636,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.lockpicking-mastery"
+     ],
      "effect": "Dungeon chests and containers hold extra gold."
     },
     {
@@ -2198,7 +2647,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.lockpicking-mastery"
+     ],
      "effect": "Pick locks without anyone noticing the crime."
     },
     {
@@ -2207,7 +2658,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.lockpicking-mastery"
+     ],
      "effect": "Pick the lock on a hostile automaton to shut it down."
     },
     {
@@ -2216,7 +2669,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.quick-hands"
+     ],
      "effect": "Picking a lock gives you a copy of its key."
     },
     {
@@ -2225,7 +2680,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.lockdown"
+     ],
      "effect": "Reprogram a shut-down automaton to fight for you."
     },
     {
@@ -2234,7 +2691,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.looter"
+     ],
      "effect": "Dungeon chests more often hold an extra weapon or piece of armor."
     },
     {
@@ -2243,7 +2702,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.quick-hands"
+     ],
      "effect": "Traps hurt you less and your enemies more."
     },
     {
@@ -2252,7 +2713,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.wax-key"
+     ],
      "effect": "Your lockpick starts closer to the sweet spot."
     },
     {
@@ -2261,7 +2724,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.treasure-hunter"
+     ],
      "effect": "Special dungeon chests hold several extra weapons or armor pieces."
     },
     {
@@ -2270,7 +2735,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.hotwire"
+     ],
      "effect": "Hotwired automatons hit harder, have more armor and move faster."
     },
     {
@@ -2279,10 +2746,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "lockpicking.lucky-guess"
+     ],
      "effect": "Adept and easier locks are very easy to pick."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "pickpocket": {
    "verified": false,
@@ -2303,7 +2773,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.pickpocket-mastery"
+     ],
      "effect": "50% better odds of stealing gold, keys, gems and jewelry."
     },
     {
@@ -2312,7 +2784,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.cutpurse"
+     ],
      "effect": "25% better odds when the target hasn't noticed you."
     },
     {
@@ -2321,7 +2795,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.pickpocket-mastery"
+     ],
      "effect": "Most people carry about 100 more gold."
     },
     {
@@ -2331,7 +2807,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.cutpurse"
+     ],
      "effect": "Plant a cursed septim that lowers armor and adds weakness to magic.",
      "ranksEstimated": true
     },
@@ -2341,7 +2819,10 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.oblivious",
+      "pickpocket.death-s-emperor"
+     ],
      "effect": "Slip poisons into a target's pocket."
     },
     {
@@ -2350,7 +2831,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.pickpocket-mastery"
+     ],
      "effect": "Carry 100 more."
     },
     {
@@ -2360,7 +2843,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.oblivious"
+     ],
      "effect": "Bounties for nonviolent crimes shrink by 50, then 200 gold a day.",
      "ranksEstimated": true
     },
@@ -2370,7 +2855,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.poisoned"
+     ],
      "effect": "Steal equipped weapons, necklaces and rings."
     },
     {
@@ -2379,7 +2866,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.payday"
+     ],
      "effect": "The richest people carry extra valuables like gems and spell tomes."
     },
     {
@@ -2388,7 +2877,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.conspicuous-wealth"
+     ],
      "effect": "Steal all of a person's gold with no chance of being caught."
     },
     {
@@ -2397,10 +2888,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "pickpocket.trickster"
+     ],
      "effect": "Steal any equipped item."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "speech": {
    "verified": false,
@@ -2421,7 +2915,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.speech-mastery"
+     ],
      "effect": "Shouting restores Health, Magicka and Stamina in line with the cooldown."
     },
     {
@@ -2430,7 +2926,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.speech-mastery"
+     ],
      "effect": "Bribe guards to overlook your crimes."
     },
     {
@@ -2439,7 +2937,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.speech-mastery"
+     ],
      "effect": "15% better prices with merchants of your own race."
     },
     {
@@ -2448,7 +2948,9 @@
      "ranks": [
       40
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.speech-mastery"
+     ],
      "effect": "Tame a wild animal as a companion."
     },
     {
@@ -2458,7 +2960,9 @@
       40,
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.tonal-harmony"
+     ],
      "effect": "Shouts are 25%, then 50% stronger.",
      "ranksEstimated": true
     },
@@ -2468,7 +2972,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.bribery"
+     ],
      "effect": "Persuade and intimidate more easily."
     },
     {
@@ -2477,7 +2983,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.kinship"
+     ],
      "effect": "Sell any kind of item to any merchant."
     },
     {
@@ -2486,7 +2994,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.salesman"
+     ],
      "effect": "Invest 500 gold in a shop to raise its gold for good."
     },
     {
@@ -2495,7 +3005,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.words-of-power"
+     ],
      "effect": "Power attacks shorten your shout cooldown."
     },
     {
@@ -2504,7 +3016,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.speak-with-animals"
+     ],
      "effect": "Tamed animals hit harder, have more Health and move faster."
     },
     {
@@ -2513,7 +3027,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.salesman"
+     ],
      "effect": "Sell stolen goods to any merchant."
     },
     {
@@ -2522,7 +3038,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.investor"
+     ],
      "effect": "Shops you've invested in sell extra enchanted and rare goods."
     },
     {
@@ -2531,7 +3049,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.private-stock"
+     ],
      "effect": "Every merchant has 1,000 more gold."
     },
     {
@@ -2540,10 +3060,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "speech.words-of-power"
+     ],
      "effect": "Shouting has a 25% chance to end its cooldown at once."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   },
   "alchemy": {
    "verified": false,
@@ -2564,7 +3087,9 @@
      "ranks": [
       20
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.alchemy-mastery"
+     ],
      "effect": "Health, Magicka and Stamina potions you make are 25% stronger."
     },
     {
@@ -2573,7 +3098,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.alchemy-mastery"
+     ],
      "effect": "Beneficial potions you make are 25% stronger."
     },
     {
@@ -2582,7 +3109,9 @@
      "ranks": [
       30
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.alchemy-mastery"
+     ],
      "effect": "Poisons you make are 25% stronger."
     },
     {
@@ -2593,7 +3122,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.poisoner"
+     ],
      "effect": "Poisons applied to weapons last for 2, 4, then 6 extra hits.",
      "ranksEstimated": true
     },
@@ -2603,7 +3134,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.benefactor"
+     ],
      "effect": "Eating an ingredient reveals all of its effects."
     },
     {
@@ -2612,7 +3145,9 @@
      "ranks": [
       50
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.benefactor"
+     ],
      "effect": "Regenerate extra Magicka and Stamina while a beneficial effect is on you."
     },
     {
@@ -2621,7 +3156,9 @@
      "ranks": [
       60
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.experimenter"
+     ],
      "effect": "Gathering plants yields twice as many ingredients."
     },
     {
@@ -2631,7 +3168,9 @@
       60,
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.benefactor"
+     ],
      "effect": "Beneficial potions and food last twice, then three times as long.",
      "ranksEstimated": true
     },
@@ -2641,7 +3180,9 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.concentrated-poison"
+     ],
      "effect": "Your attacks ignore half the armor of a poisoned target."
     },
     {
@@ -2650,7 +3191,10 @@
      "ranks": [
       70
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.green-thumb",
+      "alchemy.concentrated-poison"
+     ],
      "effect": "Potions you make lose their harmful effects, and poisons their helpful ones."
     },
     {
@@ -2659,7 +3203,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.stimulants"
+     ],
      "effect": "Move faster while a beneficial potion or food effect is on you."
     },
     {
@@ -2668,7 +3214,9 @@
      "ranks": [
       80
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.alkahest"
+     ],
      "effect": "Nearby enemies are more vulnerable to poison and disease."
     },
     {
@@ -2677,7 +3225,9 @@
      "ranks": [
       90
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.alkahest"
+     ],
      "effect": "Rare-ingredient merchants may sell Jarrin Root, at a steep price."
     },
     {
@@ -2686,10 +3236,13 @@
      "ranks": [
       100
      ],
-     "prereq": [],
+     "prereq": [
+      "alchemy.green-thumb"
+     ],
      "effect": "Each brew makes twice as many potions."
     }
-   ]
+   ],
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
   }
  }
 }
