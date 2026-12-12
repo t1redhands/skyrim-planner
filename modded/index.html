@@ -2368,6 +2368,8 @@ footer p { margin: 4px 0; max-width: 80ch; }
   // how the perk plan backs up each level of use
   function spellIssues(d) {
     const v = state.spells[d.id]; if (!v || v.tier === 'dabble') return [];
+    // Spellsongs run on their own skill and Stamina, not a school's perks
+    if (d.track) return v.tier === 'main' ? [`${d.name} rises with the ${d.track.skill}, not perks, and costs ${d.track.cost}; plan level-ups with that in mind.`] : [];
     const main = d.schools[0], n = treeCount(main), name = SK[main].name;
     const pt = d.perkTree, dp = k => Object.keys(state.picks).some(x => x.startsWith('destruction.' + k));
     const asc = ['ascension-raw-power', 'aspection', 'execution'].some(dp), vok = ['augmented-flames', 'augmented-frost', 'augmented-shock'].some(dp);
@@ -2413,15 +2415,16 @@ footer p { margin: 4px 0; max-width: 80ch; }
         + (packs.length ? `<h4 style="margin:.8rem 0 .2rem">Where the pack spells come from</h4><ul style="margin:0;padding-left:1.1rem">${packs.map(n => { const pk = PACK[n]; return `<li><strong>${esc(n)}</strong> (${esc(pk.author)}): ${pk.where ? esc(pk.where) : 'see the mod page.'}${pk.url ? ` <a href="${esc(pk.url)}" target="_blank" rel="noopener">Mod page</a>` : ''}</li>`; }).join('')}</ul>` : '')
         + (d.packs.includes('Odin') ? '<p class="pr" style="margin-top:.6rem">Odin\'s spells here (the ones without a pack tag) are sold by the usual court wizards and College vendors: Adept tomes appear once the school reaches about 40, Expert at 65, and Master spells come from the College ritual quests at 90.</p>' : '');
       return `<div class="perk${v ? ' taken' : ''}" style="display:block"><div style="display:flex;gap:1rem;justify-content:space-between;align-items:flex-start"><div>
-        <div class="pn">${esc(d.name)}${d.perkTree && d.perkTree.pick !== 'minor' ? `<span class="tagd">${esc(TREE_TAG[d.perkTree.pick])}</span>` : ''}${schools.map(([k]) => planned(k) ? `<span class="tagd fit">${esc(SK[k].name)} planned</span>` : '').join('')}</div>
+        <div class="pn">${esc(d.name)}${d.track ? `<span class="tagd">${esc(d.track.skill)} · ${esc(d.track.cost)}</span>` : ''}${d.perkTree && d.perkTree.pick !== 'minor' ? `<span class="tagd">${esc(TREE_TAG[d.perkTree.pick])}</span>` : ''}${schools.map(([k]) => planned(k) ? `<span class="tagd fit">${esc(SK[k].name)} planned</span>` : '').join('')}</div>
         <div class="pe">${esc(d.blurb)}</div>
-        <div class="pr">${schools.map(([, l]) => l).join(', ')} · ${sp.length} spell${sp.length === 1 ? '' : 's'}${packs.length ? ` · ${packs.length} pack${packs.length === 1 ? '' : 's'}` : ''}</div>
+        <div class="pr">${schools.map(([, l]) => l).join(', ')} · ${!sp.length && d.pending ? 'spell list to come' : `${sp.length} spell${sp.length === 1 ? '' : 's'}`}${packs.length ? ` · ${packs.length} pack${packs.length === 1 ? '' : 's'}` : ''}</div>
         ${d.also ? `<div class="pr">Also fits: ${esc(d.also)}</div>` : ''}
         ${d.perkTree ? `<div class="pr">Destruction perks: ${esc(d.perkTree.text)}</div>` : ''}
+        ${d.track ? `<div class="pr">How it scales: ${esc(d.track.text)}</div>` : ''}
         ${issues.map(t => `<div class="pw">${esc(t)}</div>`).join('')}</div>
         <div class="ranks"><label class="rank"><span class="rl">How much</span><select class="${v ? 'on' : ''}" id="sp-${d.id}" data-spell="${d.id}" aria-label="${esc(d.name)}: how much this character uses it">
           <option value="">Not used</option>${USE_LEVELS.map(t => `<option value="${t}"${cur === t ? ' selected' : ''}>${USE_LABEL[t]}</option>`).join('')}</select></label></div></div>
-        ${fold(`disc-${d.id}`, q && shown.length !== sp.length ? `Matching spells` : `Spells in ${d.name}`, inner, { count: shown.length, open: false, force: !!q && shown.length !== sp.length, cls: 'sub-fold' })}</div>`;
+        ${!sp.length && d.pending ? `<div class="pr" style="margin-top:.4rem">${esc(d.pending)}</div>` : fold(`disc-${d.id}`, q && shown.length !== sp.length ? `Matching spells` : `Spells in ${d.name}`, inner, { count: shown.length, open: false, force: !!q && shown.length !== sp.length, cls: 'sub-fold' })}</div>`;
     };
     const groups = [['Specialty', 'Specialties'], ['Utility', 'Utility']].map(([k, l]) => [k, l, list.filter(d => d.group === k)]).filter(([, , x]) => x.length);
     $('spellList').innerHTML = groups.length ? groups.map(([k, l, items]) => fold(`discgrp-${k}`, l, `<div class="perks">${items.map(card).join('')}</div>`,

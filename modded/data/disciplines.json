@@ -1684,6 +1684,27 @@
    }
   },
   {
+   "id": "spellsinger",
+   "name": "Spellsinger",
+   "group": "Specialty",
+   "blurb": "A bard's magic, played on the lute: Bards Reborn's Spellsongs, mostly Illusion effects with some from other schools. You stop to play, so it suits a character who opens fights or supports from the back.",
+   "also": "Become a Bard and Skyrim's Got Talent train the bard skill; Vokrii's Speech perks, Immersive Illusion Spells and Sonic Magic round out the Bard class.",
+   "track": {
+    "skill": "Become a Bard skill",
+    "cost": "Stamina",
+    "text": "Spellsongs follow their own track rather than a magic school's perks. New songs unlock as your Become a Bard skill rises (trained by playing instruments and the Bards College courses), and casting costs Stamina, so put some level-ups into Stamina. Whether Illusion still lowers the cost, as it did in the older Spellsinger mod, is untested."
+   },
+   "pending": "The Spellsong list isn't in the planner yet. It's crafted at the Spellsong scriptorium in the Bards College; a screenshot of its menu will fill this in.",
+   "spells": [],
+   "schools": [
+    "illusion"
+   ],
+   "packs": [
+    "Bards Reborn"
+   ],
+   "perkTree": null
+  },
+  {
    "id": "utility",
    "name": "Utility",
    "group": "Utility",

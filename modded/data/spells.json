@@ -194,6 +194,14 @@
    "desc": "Eight Alteration utility spells learned by witnessing shooting stars. Names are translated from a Japanese listing.",
    "where": "Witness a shooting star at one of 17 sighting spots across northern Skyrim; the easiest is near the exit of Bleak Falls Barrow.",
    "count": 8
+  },
+  {
+   "name": "Bards Reborn",
+   "author": "LumenMystic and Tcz",
+   "url": "https://www.nexusmods.com/skyrimspecialedition/mods/47994",
+   "desc": "Spellsongs: magic played on the lute and paid for with Stamina, built on blueboar's Spellsinger system. Mostly Illusion effects, with some from other schools.",
+   "where": "Craft the tome at the Spellsong scriptorium in the Bards College, using paper scroll recipes made at a tanning rack; new songs unlock as your Become a Bard skill rises",
+   "count": 0
   }
  ],
  "ascension": "Ascension 2 (Darenii) adds Destruction perk integration for the Darenii packs; it changes perks, not the spell list.",
