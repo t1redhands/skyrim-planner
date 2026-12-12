@@ -1,0 +1,2695 @@
+{
+ "license": "Perk names and skill requirements from Vokrii - Minimalistic Perks of Skyrim by Enai Siaion (https://www.nexusmods.com/skyrimspecialedition/mods/26176); effects summarized. Vokrii's page doesn't list where each perk sits in the tree, so prerequisites aren't checked, and the skill levels for second and third ranks are estimates.",
+ "asOf": "2026-12-11",
+ "overhaul": "vokrii",
+ "trees": {
+  "oneHanded": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "oneHanded.one-handed-mastery",
+     "name": "One-Handed Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "One-handed weapons do more damage as your One-Handed rises."
+    },
+    {
+     "id": "oneHanded.disciplined-fighter",
+     "name": "Disciplined Fighter",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "One-handed power attacks cost less Stamina."
+    },
+    {
+     "id": "oneHanded.overpowering-assault",
+     "name": "Overpowering Assault",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Sword hits weaken the target's attacks by 10%, then 15% for a moment.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "oneHanded.grievous-wounds",
+     "name": "Grievous Wounds",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "War axe hits cause bleeding and extra damage to wounded targets.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "oneHanded.denting-blows",
+     "name": "Denting Blows",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Mace hits lower the target's armor by 100, then 150 for a moment.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "oneHanded.fangs",
+     "name": "Fangs",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Daggers do 10%, then 20% more damage to poisoned or bleeding targets.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "oneHanded.dual-flurry",
+     "name": "Dual Flurry",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Dual wielding attacks are 20%, then 35% faster.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "oneHanded.furious-strength",
+     "name": "Furious Strength",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Power attacks do extra damage for each point of Stamina, and can decapitate."
+    },
+    {
+     "id": "oneHanded.valorous-charge",
+     "name": "Valorous Charge",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Sprinting power attacks do more damage to healthy foes."
+    },
+    {
+     "id": "oneHanded.dual-savagery",
+     "name": "Dual Savagery",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Dual wielding power attacks hit harder and stagger more."
+    },
+    {
+     "id": "oneHanded.crater-maker",
+     "name": "Crater Maker",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Forward power attacks may knock targets down for a critical hit."
+    },
+    {
+     "id": "oneHanded.execute",
+     "name": "Execute",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Sword power attacks finish off low-Health targets with a critical hit."
+    },
+    {
+     "id": "oneHanded.shieldbiter",
+     "name": "Shieldbiter",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "War axe power attacks smash through shields with a critical hit."
+    },
+    {
+     "id": "oneHanded.disrupting-strike",
+     "name": "Disrupting Strike",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Mace power attacks interrupt spellcasting and silence the target."
+    },
+    {
+     "id": "oneHanded.spitting-cobra",
+     "name": "Spitting Cobra",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Dagger power attacks cause long bleeding and a critical hit."
+    },
+    {
+     "id": "oneHanded.disarming-slash",
+     "name": "Disarming Slash",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Sideways power attacks may disarm with a critical hit."
+    },
+    {
+     "id": "oneHanded.bladedancer",
+     "name": "Bladedancer",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Take less damage while power attacking with two weapons."
+    },
+    {
+     "id": "oneHanded.victory-rush",
+     "name": "Victory Rush",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "One-handed kills restore Stamina."
+    }
+   ]
+  },
+  "twoHanded": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "twoHanded.two-handed-mastery",
+     "name": "Two-Handed Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Two-handed weapons do more damage as your Two-Handed rises."
+    },
+    {
+     "id": "twoHanded.brutal-fighter",
+     "name": "Brutal Fighter",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Two-handed power attacks cost 25% less Stamina."
+    },
+    {
+     "id": "twoHanded.overbearing-assault",
+     "name": "Overbearing Assault",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Greatsword hits weaken the target's attacks by 15%, then 20%.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "twoHanded.mortal-wounds",
+     "name": "Mortal Wounds",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Battleaxe hits leave wounds that take 15%, then 20% more damage.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "twoHanded.crushing-blows",
+     "name": "Crushing Blows",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Warhammer hits lower the target's armor by 150, then 200 for a moment.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "twoHanded.death-or-glory",
+     "name": "Death or Glory",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Power attacks are up to twice as strong while you're below half Health."
+    },
+    {
+     "id": "twoHanded.ferocious-strength",
+     "name": "Ferocious Strength",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Power attacks do extra damage for each point of Stamina, and can decapitate."
+    },
+    {
+     "id": "twoHanded.vicious-charge",
+     "name": "Vicious Charge",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Sprinting power attacks do up to 50% more damage."
+    },
+    {
+     "id": "twoHanded.berserker",
+     "name": "Berserker",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "30% chance to shrug off a stagger while power attacking."
+    },
+    {
+     "id": "twoHanded.warmaster",
+     "name": "Warmaster",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Forward power attacks may paralyze the target."
+    },
+    {
+     "id": "twoHanded.coup-de-grace",
+     "name": "Coup de Grace",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Greatsword power attacks finish off targets below 30% Health with a critical hit."
+    },
+    {
+     "id": "twoHanded.hook-blade",
+     "name": "Hook Blade",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Battleaxe power attacks break through blocks and knock targets down."
+    },
+    {
+     "id": "twoHanded.shattering-strike",
+     "name": "Shattering Strike",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Warhammer power attacks silence and pin the target in place."
+    },
+    {
+     "id": "twoHanded.bear-hide",
+     "name": "Bear Hide",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Take 30% less damage while power attacking."
+    },
+    {
+     "id": "twoHanded.rolling-charge",
+     "name": "Rolling Charge",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Long sprinting power attacks can deal critical hits."
+    },
+    {
+     "id": "twoHanded.sweep",
+     "name": "Sweep",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Sideways power attacks hit everyone in front of you."
+    },
+    {
+     "id": "twoHanded.crowd-pleaser",
+     "name": "Crowd Pleaser",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Two-handed kills make you hit 20% harder for 20 seconds."
+    }
+   ]
+  },
+  "archery": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "archery.archery-mastery",
+     "name": "Archery Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Bows and crossbows do more damage and critical damage as your Archery rises."
+    },
+    {
+     "id": "archery.far-shot",
+     "name": "Far Shot",
+     "ranks": [
+      20,
+      40
+     ],
+     "prereq": [],
+     "effect": "20%, then 40% more damage to targets over 60 feet away.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "archery.point-blank-shot",
+     "name": "Point Blank Shot",
+     "ranks": [
+      20,
+      40
+     ],
+     "prereq": [],
+     "effect": "20%, then 40% more damage to targets within 20 feet.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "archery.eagle-eye",
+     "name": "Eagle Eye",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Press Block while aiming to zoom in."
+    },
+    {
+     "id": "archery.impaling-shot",
+     "name": "Impaling Shot",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Ranged hits make living targets bleed."
+    },
+    {
+     "id": "archery.breaching-shot",
+     "name": "Breaching Shot",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Ranged hits knock the shield out of a blocking opponent's hands."
+    },
+    {
+     "id": "archery.steady-aim",
+     "name": "Steady Aim",
+     "ranks": [
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Aiming zooms in and slows time by 25%, then 50%.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "archery.hunter-s-discipline",
+     "name": "Hunter's Discipline",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Recover twice as many arrows and bolts from bodies."
+    },
+    {
+     "id": "archery.power-shot",
+     "name": "Power Shot",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Ranged hits may stagger most targets."
+    },
+    {
+     "id": "archery.lion-s-arrow",
+     "name": "Lion's Arrow",
+     "ranks": [
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "A spell you imprint fires a copy with fully drawn shots, at 25%, then 50% strength.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "archery.ranger",
+     "name": "Ranger",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Move at full speed with a bow drawn."
+    },
+    {
+     "id": "archery.quick-shot",
+     "name": "Quick Shot",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Draw bows and reload crossbows faster."
+    },
+    {
+     "id": "archery.arrow-to-the-knee",
+     "name": "Arrow to the Knee",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Ranged hits knock sprinting targets down for critical damage."
+    },
+    {
+     "id": "archery.gore",
+     "name": "Gore",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Ranged hits interrupt power attacks and deal critical damage."
+    },
+    {
+     "id": "archery.hunter-s-focus",
+     "name": "Hunter's Focus",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Power attacks and bashes can't stagger you while you aim."
+    },
+    {
+     "id": "archery.pinning-shot",
+     "name": "Pinning Shot",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Ranged hits slow targets, more with each hit."
+    }
+   ]
+  },
+  "block": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "block.block-mastery",
+     "name": "Block Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Blocking gets more effective as your Block rises."
+    },
+    {
+     "id": "block.deflect-arrows",
+     "name": "Deflect Arrows",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Arrows hurt less while you block, and none when they hit the shield."
+    },
+    {
+     "id": "block.power-bash",
+     "name": "Power Bash",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Hold Attack while blocking to power bash."
+    },
+    {
+     "id": "block.unwavering-defense",
+     "name": "Unwavering Defense",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Blocking drains the attacker's Stamina."
+    },
+    {
+     "id": "block.weapon-block",
+     "name": "Weapon Block",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Blocking with a weapon is more effective."
+    },
+    {
+     "id": "block.quick-reflexes",
+     "name": "Quick Reflexes",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Time slows when you block an enemy power attack."
+    },
+    {
+     "id": "block.torch-bash",
+     "name": "Torch Bash",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Torch bashes do much more fire damage and frighten living foes."
+    },
+    {
+     "id": "block.deadly-bash",
+     "name": "Deadly Bash",
+     "ranks": [
+      50,
+      70
+     ],
+     "prereq": [],
+     "effect": "Bashes do 5 times, then 15 times as much damage.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "block.elemental-protection",
+     "name": "Elemental Protection",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Blocking with a shield cuts elemental damage."
+    },
+    {
+     "id": "block.poke-the-dragon",
+     "name": "Poke the Dragon",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Blocking may stagger the attacker, opening a critical counterattack."
+    },
+    {
+     "id": "block.block-runner",
+     "name": "Block Runner",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Move at full speed while blocking."
+    },
+    {
+     "id": "block.mocking-blow",
+     "name": "Mocking Blow",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Power bashes weaken the target's attacks for a while."
+    },
+    {
+     "id": "block.dragon-tail",
+     "name": "Dragon Tail",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Bashes that interrupt may knock the attacker down and disarm them."
+    },
+    {
+     "id": "block.shield-charge",
+     "name": "Shield Charge",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Sprint with your shield raised to knock opponents down."
+    },
+    {
+     "id": "block.stoneheart",
+     "name": "Stoneheart",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Power attacks and bashes can't stagger you while you block."
+    }
+   ]
+  },
+  "heavyArmor": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "heavyArmor.heavy-armor-mastery",
+     "name": "Heavy Armor Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Heavy armor protects more as your Heavy Armor rises."
+    },
+    {
+     "id": "heavyArmor.cushioned",
+     "name": "Cushioned",
+     "ranks": [
+      20,
+      40
+     ],
+     "prereq": [],
+     "effect": "Less, then no falling damage in full heavy armor.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "heavyArmor.battle-fatigue",
+     "name": "Battle Fatigue",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Foes low on Stamina do less damage to you in full heavy armor."
+    },
+    {
+     "id": "heavyArmor.heavy-armor-fit",
+     "name": "Heavy Armor Fit",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Higher armor rating in a full set of heavy armor."
+    },
+    {
+     "id": "heavyArmor.face-of-death",
+     "name": "Face of Death",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Your heavy armor perks no longer need a helmet, and going bareheaded adds armor."
+    },
+    {
+     "id": "heavyArmor.immovable-object",
+     "name": "Immovable Object",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Incoming hits may stagger the attacker while you wear full heavy armor."
+    },
+    {
+     "id": "heavyArmor.heavy-armor-training",
+     "name": "Heavy Armor Training",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Worn heavy armor weighs nothing and doesn't slow you."
+    },
+    {
+     "id": "heavyArmor.reap-the-whirlwind",
+     "name": "Reap the Whirlwind",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Getting hit in full heavy armor makes you hit back harder for a moment."
+    },
+    {
+     "id": "heavyArmor.tower-of-strength",
+     "name": "Tower of Strength",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Less damage from power attacks and bashes in full heavy armor."
+    },
+    {
+     "id": "heavyArmor.matching-heavy-set",
+     "name": "Matching Heavy Set",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Higher armor rating with three or more matching heavy pieces."
+    },
+    {
+     "id": "heavyArmor.elemental-defense",
+     "name": "Elemental Defense",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Less elemental damage in full heavy armor."
+    },
+    {
+     "id": "heavyArmor.glancing-blows",
+     "name": "Glancing Blows",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Weapon special effects can't touch you in full heavy armor."
+    },
+    {
+     "id": "heavyArmor.face-of-the-mountain",
+     "name": "Face of the Mountain",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Attacks against you in heavy armor stagger, and sometimes knock down, the attacker."
+    }
+   ]
+  },
+  "smithing": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "smithing.steel-smithing",
+     "name": "Steel Smithing",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Forge steel gear, and improve it twice as much."
+    },
+    {
+     "id": "smithing.armor-padding",
+     "name": "Armor Padding",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Make linen and leather padding for armor at a tanning rack."
+    },
+    {
+     "id": "smithing.elven-smithing",
+     "name": "Elven Smithing",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Forge elven gear, and improve it twice as much."
+    },
+    {
+     "id": "smithing.dwarven-smithing",
+     "name": "Dwarven Smithing",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Forge dwarven gear, and improve it twice as much."
+    },
+    {
+     "id": "smithing.arcane-blacksmith",
+     "name": "Arcane Blacksmith",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Improve enchanted weapons and armor."
+    },
+    {
+     "id": "smithing.orcish-smithing",
+     "name": "Orcish Smithing",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Forge orcish gear, and improve it twice as much."
+    },
+    {
+     "id": "smithing.advanced-armors",
+     "name": "Advanced Armors",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Forge scaled and plate armor, and improve it twice as much."
+    },
+    {
+     "id": "smithing.layered-plates",
+     "name": "Layered Plates",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Make steel, dwarven and orichalcum plates for armor."
+    },
+    {
+     "id": "smithing.glass-smithing",
+     "name": "Glass Smithing",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Forge glass gear, and improve it twice as much."
+    },
+    {
+     "id": "smithing.ebony-smithing",
+     "name": "Ebony Smithing",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Forge ebony gear, and improve it twice as much."
+    },
+    {
+     "id": "smithing.high-yield-mining",
+     "name": "High Yield Mining",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Ore veins give twice as much ore."
+    },
+    {
+     "id": "smithing.concealed-enchantments",
+     "name": "Concealed Enchantments",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Enchant padding and armor plates, at half strength."
+    },
+    {
+     "id": "smithing.daedric-smithing",
+     "name": "Daedric Smithing",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Forge daedric gear, and improve it twice as much."
+    },
+    {
+     "id": "smithing.dragon-armor",
+     "name": "Dragon Armor",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Forge dragon armor and dragonbone weapons, and improve them twice as much."
+    }
+   ]
+  },
+  "alteration": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "alteration.alteration-mastery",
+     "name": "Alteration Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Alteration spells cost less Magicka as your Alteration rises."
+    },
+    {
+     "id": "alteration.alteration-dual-casting",
+     "name": "Alteration Dual Casting",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Dual casting an Alteration spell overcharges it for more power at more cost."
+    },
+    {
+     "id": "alteration.mage-armor",
+     "name": "Mage Armor",
+     "ranks": [
+      20,
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Protection spells are 100%, 150%, then 200% stronger with no armor on.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "alteration.magic-resistance",
+     "name": "Magic Resistance",
+     "ranks": [
+      20,
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Resist 10%, 20%, then 30% of magic.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "alteration.battlemage",
+     "name": "Battlemage",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Weapon hits make your spells against that target 15%, then 30% stronger for a moment.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "alteration.sorcerer-s-robes",
+     "name": "Sorcerer's Robes",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Spells from every school are stronger while you wear no armor."
+    },
+    {
+     "id": "alteration.stability",
+     "name": "Stability",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Alteration spells and effects last longer."
+    },
+    {
+     "id": "alteration.ocato-s-preparation",
+     "name": "Ocato's Preparation",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Entering combat casts your strongest armor spell for you."
+    },
+    {
+     "id": "alteration.telekinetic-force",
+     "name": "Telekinetic Force",
+     "ranks": [
+      50,
+      70
+     ],
+     "prereq": [],
+     "effect": "Objects thrown with Telekinesis do 250, then 500 extra damage.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "alteration.alter-self",
+     "name": "Alter Self",
+     "ranks": [
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "Permanently raise one attribute and two resistances.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "alteration.initiate",
+     "name": "Initiate",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Novice spells of every school cost no Magicka."
+    },
+    {
+     "id": "alteration.arcane-guidance",
+     "name": "Arcane Guidance",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Detection spells reach much farther."
+    },
+    {
+     "id": "alteration.atronach",
+     "name": "Atronach",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Chance to absorb incoming spells as Magicka."
+    },
+    {
+     "id": "alteration.force-of-will",
+     "name": "Force of Will",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Take less attack damage while dual casting with no armor on."
+    },
+    {
+     "id": "alteration.hethoth-s-escape",
+     "name": "Hethoth's Escape",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "A melee attacker about to kill you is paralyzed instead, once every 10 minutes."
+    },
+    {
+     "id": "alteration.telekinetic-prodigy",
+     "name": "Telekinetic Prodigy",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Dual cast Telekinesis to pick up and throw opponents."
+    },
+    {
+     "id": "alteration.ritualist",
+     "name": "Ritualist",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Cast two-handed spells while moving, at reduced strength."
+    }
+   ]
+  },
+  "conjuration": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "conjuration.conjuration-mastery",
+     "name": "Conjuration Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Conjuration spells cost less Magicka as your Conjuration rises."
+    },
+    {
+     "id": "conjuration.conjuration-dual-casting",
+     "name": "Conjuration Dual Casting",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Dual casting a Conjuration spell makes it last longer, at more cost."
+    },
+    {
+     "id": "conjuration.mystic-binding",
+     "name": "Mystic Binding",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Bound weapons become stronger Mystic weapons."
+    },
+    {
+     "id": "conjuration.atromancy",
+     "name": "Atromancy",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Summoned daedra and creatures last twice as long."
+    },
+    {
+     "id": "conjuration.necromancy",
+     "name": "Necromancy",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Summoned and raised undead last twice as long."
+    },
+    {
+     "id": "conjuration.soul-stealer",
+     "name": "Soul Stealer",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Bound weapon hits cast Soul Trap on the target."
+    },
+    {
+     "id": "conjuration.oblivion-binding",
+     "name": "Oblivion Binding",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Bound weapons can banish summoned daedra and hurt other daedra more."
+    },
+    {
+     "id": "conjuration.rift-summoner",
+     "name": "Rift Summoner",
+     "ranks": [
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Summon much farther away, then at any distance.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "conjuration.ghoul-frenzy",
+     "name": "Ghoul Frenzy",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Freshly raised undead attack and move faster for a while."
+    },
+    {
+     "id": "conjuration.oblivion-stone",
+     "name": "Oblivion Stone",
+     "ranks": [
+      50,
+      70
+     ],
+     "prereq": [],
+     "effect": "Summoned daedra and creatures gain 100, then 200 armor and some magic resistance.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "conjuration.hollow-binding",
+     "name": "Hollow Binding",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Bound weapon hits lower the target's magic resistance for a while."
+    },
+    {
+     "id": "conjuration.grand-conjurer",
+     "name": "Grand Conjurer",
+     "ranks": [
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "Reanimate, banish or command targets of higher level, then any level.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "conjuration.blood-zombie",
+     "name": "Blood Zombie",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Your undead drain Health from opponents in melee range."
+    },
+    {
+     "id": "conjuration.elemental-potency",
+     "name": "Elemental Potency",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Atronach spells summon stronger Potent atronachs."
+    },
+    {
+     "id": "conjuration.void-brand",
+     "name": "Void Brand",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Bound weapon hits drain Magicka and Stamina, then Health."
+    },
+    {
+     "id": "conjuration.elemental-conflux",
+     "name": "Elemental Conflux",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Standing near your atronach boosts your damage of its element."
+    },
+    {
+     "id": "conjuration.necromaster",
+     "name": "Necromaster",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Raised undead are stronger and take items you give them."
+    },
+    {
+     "id": "conjuration.twin-souls",
+     "name": "Twin Souls",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Summon or reanimate one more minion."
+    }
+   ]
+  },
+  "destruction": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "destruction.destruction-mastery",
+     "name": "Destruction Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Destruction spells cost less Magicka as your Destruction rises."
+    },
+    {
+     "id": "destruction.destruction-dual-casting",
+     "name": "Destruction Dual Casting",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Dual casting a Destruction spell overcharges it for more power at more cost."
+    },
+    {
+     "id": "destruction.augmented-flames",
+     "name": "Augmented Flames",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Fire spells and effects are 20%, then 40% stronger.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "destruction.augmented-frost",
+     "name": "Augmented Frost",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Frost spells and effects are 20%, then 40% stronger.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "destruction.augmented-shock",
+     "name": "Augmented Shock",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Shock spells and effects are 20%, then 40% stronger.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "destruction.raw-power",
+     "name": "Raw Power",
+     "ranks": [
+      30,
+      50,
+      70
+     ],
+     "prereq": [],
+     "effect": "Non-elemental Destruction spells are 10%, 20%, then 30% stronger.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "destruction.rune-master",
+     "name": "Rune Master",
+     "ranks": [
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Place runes farther away, and runes hit harder.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "destruction.devouring-flames",
+     "name": "Devouring Flames",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Fire sets low-Health targets alight for extra damage."
+    },
+    {
+     "id": "destruction.chilling-frost",
+     "name": "Chilling Frost",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Frost slows attacks and adds frost weakness for a moment."
+    },
+    {
+     "id": "destruction.deafening-shock",
+     "name": "Deafening Shock",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Shock spells may silence targets for a moment."
+    },
+    {
+     "id": "destruction.hethoth-s-disjunction",
+     "name": "Hethoth's Disjunction",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Opponents touched by a Destruction cloak become weak to its element."
+    },
+    {
+     "id": "destruction.impact",
+     "name": "Impact",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Dual cast projectile spells may stagger targets."
+    },
+    {
+     "id": "destruction.scorched-earth",
+     "name": "Scorched Earth",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Targets killed by fire leave a pyre that sets nearby foes alight."
+    },
+    {
+     "id": "destruction.winter-s-grasp",
+     "name": "Winter's Grasp",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Frost encases low-Health targets in ice for a moment."
+    },
+    {
+     "id": "destruction.crackling-sphere",
+     "name": "Crackling Sphere",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Shock spells may lift targets into the air for a moment."
+    },
+    {
+     "id": "destruction.elemental-barrier",
+     "name": "Elemental Barrier",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Walls and cloaks do more damage and linger after they end."
+    },
+    {
+     "id": "destruction.elemental-shield",
+     "name": "Elemental Shield",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Destruction cloaks also resist their own element."
+    },
+    {
+     "id": "destruction.hellstorm",
+     "name": "Hellstorm",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Extra elemental damage to targets already hit by your other Destruction perks."
+    }
+   ]
+  },
+  "illusion": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "illusion.illusion-mastery",
+     "name": "Illusion Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Illusion spells cost less Magicka as your Illusion rises."
+    },
+    {
+     "id": "illusion.illusion-dual-casting",
+     "name": "Illusion Dual Casting",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Dual casting an Illusion spell overcharges it for more power at more cost."
+    },
+    {
+     "id": "illusion.animage",
+     "name": "Animage",
+     "ranks": [
+      20,
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Mind spells work on creatures and people of higher level.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "illusion.neverworld",
+     "name": "Neverworld",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "A calm that breaks sometimes lasts a while longer."
+    },
+    {
+     "id": "illusion.terror",
+     "name": "Terror",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Fear spells make opponents drop their weapon."
+    },
+    {
+     "id": "illusion.iron-maiden",
+     "name": "Iron Maiden",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Targets of your Fury spells hurt themselves each time they attack."
+    },
+    {
+     "id": "illusion.quiet-casting",
+     "name": "Quiet Casting",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Your spells and shouts make no noise."
+    },
+    {
+     "id": "illusion.lamb-to-the-slaughter",
+     "name": "Lamb to the Slaughter",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Calm spells strip armor and magic resistance from the target."
+    },
+    {
+     "id": "illusion.splendor",
+     "name": "Splendor",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Rally spells give targets extra attribute points."
+    },
+    {
+     "id": "illusion.master-of-the-mind",
+     "name": "Master of the Mind",
+     "ranks": [
+      70,
+      90
+     ],
+     "prereq": [],
+     "effect": "Mind spells work on undead, daedra and automatons, at reduced then full duration.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "illusion.paralyzing-fear",
+     "name": "Paralyzing Fear",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Fear spells sometimes freeze targets in place."
+    },
+    {
+     "id": "illusion.enrage",
+     "name": "Enrage",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Fury spells make targets hit others harder."
+    },
+    {
+     "id": "illusion.spirit-of-war",
+     "name": "Spirit of War",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Rally spells summon spectral allies for as long as the spell lasts."
+    },
+    {
+     "id": "illusion.blur",
+     "name": "Blur",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Move faster while invisible."
+    },
+    {
+     "id": "illusion.mind-thrall",
+     "name": "Mind Thrall",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Take control of a person under one of your mind spells and make them fight for you."
+    }
+   ]
+  },
+  "restoration": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "restoration.restoration-mastery",
+     "name": "Restoration Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Restoration spells cost less Magicka as your Restoration rises."
+    },
+    {
+     "id": "restoration.restoration-dual-casting",
+     "name": "Restoration Dual Casting",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Dual casting a Restoration spell overcharges it for more power at more cost."
+    },
+    {
+     "id": "restoration.mercy",
+     "name": "Mercy",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Restoration spells are up to 50% stronger on targets low on Health."
+    },
+    {
+     "id": "restoration.inspire",
+     "name": "Inspire",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Allies within 15 feet heal 5, then 10 Health a second.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "restoration.inner-light",
+     "name": "Inner Light",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Regenerate 1%, then 2% extra Magicka a second.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "restoration.respite",
+     "name": "Respite",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Healing spells also restore Stamina."
+    },
+    {
+     "id": "restoration.vigilant-ward",
+     "name": "Vigilant Ward",
+     "ranks": [
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Wards cost less Magicka and block more damage.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "restoration.harm",
+     "name": "Harm",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Healing spells damage opponents instead."
+    },
+    {
+     "id": "restoration.sun-s-judgment",
+     "name": "Sun's Judgment",
+     "ranks": [
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "Sun spells do more damage to the living, daedra and dragons.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "restoration.ward-absorb",
+     "name": "Ward Absorb",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Spells blocked by a ward restore Magicka."
+    },
+    {
+     "id": "restoration.necromage",
+     "name": "Necromage",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Your spells are stronger and last longer on undead targets, including you if you're a vampire."
+    },
+    {
+     "id": "restoration.rebuke-undead",
+     "name": "Rebuke Undead",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Turn Undead destroys undead below 35% Health."
+    },
+    {
+     "id": "restoration.blessed",
+     "name": "Blessed",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Shrine blessings are 50% stronger and last twice as long."
+    },
+    {
+     "id": "restoration.mage-ward",
+     "name": "Mage Ward",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Dual casting raises a ward that blocks spells."
+    },
+    {
+     "id": "restoration.eternal-flame",
+     "name": "Eternal Flame",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Healing spells keep healing for 20 seconds afterward."
+    },
+    {
+     "id": "restoration.intervention",
+     "name": "Intervention",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Once every 30 minutes, dying brings you back at full Health instead."
+    }
+   ]
+  },
+  "enchanting": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "enchanting.enchanting-mastery",
+     "name": "Enchanting Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "New enchantments get stronger as your Enchanting rises."
+    },
+    {
+     "id": "enchanting.power-stone",
+     "name": "Power Stone",
+     "ranks": [
+      20,
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Staves are 20%, 35%, then 50% stronger, and an equipped staff boosts other weapon enchantments.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "enchanting.soul-squeezer",
+     "name": "Soul Squeezer",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Soul gems add 250 extra charge when recharging weapons."
+    },
+    {
+     "id": "enchanting.weapon-enchanter",
+     "name": "Weapon Enchanter",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Weapon enchantments you make are 25% stronger."
+    },
+    {
+     "id": "enchanting.armor-enchanter",
+     "name": "Armor Enchanter",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Armor and clothing enchantments you make are 25% stronger."
+    },
+    {
+     "id": "enchanting.scroll-sage",
+     "name": "Scroll Sage",
+     "ranks": [
+      40,
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "Scrolls are 100%, 150%, then 200% stronger.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "enchanting.soul-siphon",
+     "name": "Soul Siphon",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Killing blows with a weapon trap part of the soul to recharge it."
+    },
+    {
+     "id": "enchanting.mana-stone",
+     "name": "Mana Stone",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Staves use half the charge, and an equipped staff makes other enchantments cheaper."
+    },
+    {
+     "id": "enchanting.scroll-hunter",
+     "name": "Scroll Hunter",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Slain enemies may carry a random scroll."
+    },
+    {
+     "id": "enchanting.soul-enchanter",
+     "name": "Soul Enchanter",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Weapon enchantments you make get extra charge."
+    },
+    {
+     "id": "enchanting.thunderstruck",
+     "name": "Thunderstruck",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Weapon enchantments are stronger on power attacks."
+    },
+    {
+     "id": "enchanting.mana-shield",
+     "name": "Mana Shield",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Take less attack damage with a staff equipped and no shield."
+    },
+    {
+     "id": "enchanting.regalia-enchanter",
+     "name": "Regalia Enchanter",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Enchantments on necklaces, robes, hoods and circlets are stronger."
+    },
+    {
+     "id": "enchanting.staff-recharge",
+     "name": "Staff Recharge",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Staves slowly regain spent charge."
+    },
+    {
+     "id": "enchanting.spider-hunter",
+     "name": "Spider Hunter",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Slain enemies may carry a random imbued spider."
+    },
+    {
+     "id": "enchanting.extra-effect",
+     "name": "Extra Effect",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Put two enchantments on one item."
+    }
+   ]
+  },
+  "lightArmor": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "lightArmor.light-armor-mastery",
+     "name": "Light Armor Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Light armor protects more as your Light Armor rises."
+    },
+    {
+     "id": "lightArmor.agility",
+     "name": "Agility",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Stamina regenerates faster in full light armor."
+    },
+    {
+     "id": "lightArmor.iron-fist",
+     "name": "Iron Fist",
+     "ranks": [
+      20,
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Unarmed attacks add 5%, 15%, then 30% of your current Stamina as damage.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "lightArmor.light-armor-fit",
+     "name": "Light Armor Fit",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Higher armor rating in a full set of light armor."
+    },
+    {
+     "id": "lightArmor.keen-senses",
+     "name": "Keen Senses",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Your light armor perks no longer need a helmet, and going bareheaded adds armor."
+    },
+    {
+     "id": "lightArmor.windrunner",
+     "name": "Windrunner",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Move faster in full light armor."
+    },
+    {
+     "id": "lightArmor.light-armor-training",
+     "name": "Light Armor Training",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Worn light armor weighs nothing and doesn't slow you."
+    },
+    {
+     "id": "lightArmor.flurry-of-blows",
+     "name": "Flurry of Blows",
+     "ranks": [
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "Unarmed power attacks cost 25%, then 50% less Stamina and may stagger or disarm.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "lightArmor.wardancer",
+     "name": "Wardancer",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Hit harder in full light armor, until you take an unblocked hit."
+    },
+    {
+     "id": "lightArmor.matching-light-set",
+     "name": "Matching Light Set",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Higher armor rating with three or more matching light pieces."
+    },
+    {
+     "id": "lightArmor.evasive-sprint",
+     "name": "Evasive Sprint",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Take less damage while sprinting in full light armor."
+    },
+    {
+     "id": "lightArmor.tough-hide",
+     "name": "Tough Hide",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Full light armor adds poison and disease resistance."
+    },
+    {
+     "id": "lightArmor.ki-strike",
+     "name": "Ki Strike",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Unarmed power attacks add random elemental damage."
+    },
+    {
+     "id": "lightArmor.untouchable",
+     "name": "Untouchable",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Move faster in combat in full light armor, until you take an unblocked hit."
+    }
+   ]
+  },
+  "sneak": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "sneak.sneak-mastery",
+     "name": "Sneak Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Harder to detect while sneaking as your Sneak rises."
+    },
+    {
+     "id": "sneak.sneak-attack",
+     "name": "Sneak Attack",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "One-handed sneak attacks do twice the damage."
+    },
+    {
+     "id": "sneak.silent-movement",
+     "name": "Silent Movement",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Moving makes 50%, then 100% less noise.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "sneak.silent-roll",
+     "name": "Silent Roll",
+     "ranks": [
+      30,
+      50
+     ],
+     "prereq": [],
+     "effect": "Sprint while sneaking to roll forward quietly.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "sneak.deadly-aim",
+     "name": "Deadly Aim",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Sneak attacks with bows do 50% more damage."
+    },
+    {
+     "id": "sneak.shadowcaster",
+     "name": "Shadowcaster",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Destruction spells do double damage to targets that haven't noticed you."
+    },
+    {
+     "id": "sneak.assassin-s-blade",
+     "name": "Assassin's Blade",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Dagger sneak attacks do 150% more damage."
+    },
+    {
+     "id": "sneak.blind-spot",
+     "name": "Blind Spot",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Harder to detect by people close to you while sneaking."
+    },
+    {
+     "id": "sneak.dodge-roll",
+     "name": "Dodge Roll",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "For a moment after a silent roll, attacks miss you."
+    },
+    {
+     "id": "sneak.light-foot",
+     "name": "Light Foot",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "You don't set off pressure plates."
+    },
+    {
+     "id": "sneak.backstab",
+     "name": "Backstab",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Daggers do more damage and critical damage from behind."
+    },
+    {
+     "id": "sneak.cloak-and-dagger",
+     "name": "Cloak and Dagger",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Dagger sneak attacks while invisible are six-times critical hits."
+    },
+    {
+     "id": "sneak.fog-of-war",
+     "name": "Fog of War",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Harder to detect for anyone already fighting."
+    },
+    {
+     "id": "sneak.shadow-warrior",
+     "name": "Shadow Warrior",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Crouching or rolling in combat briefly turns you invisible."
+    },
+    {
+     "id": "sneak.escape-artist",
+     "name": "Escape Artist",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Crouching makes opponents who are searching for you give up."
+    }
+   ]
+  },
+  "lockpicking": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "lockpicking.lockpicking-mastery",
+     "name": "Lockpicking Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Locks get easier to pick as your Lockpicking rises."
+    },
+    {
+     "id": "lockpicking.looter",
+     "name": "Looter",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Dungeon chests and containers hold extra gold."
+    },
+    {
+     "id": "lockpicking.quick-hands",
+     "name": "Quick Hands",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Pick locks without anyone noticing the crime."
+    },
+    {
+     "id": "lockpicking.lockdown",
+     "name": "Lockdown",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Pick the lock on a hostile automaton to shut it down."
+    },
+    {
+     "id": "lockpicking.wax-key",
+     "name": "Wax Key",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Picking a lock gives you a copy of its key."
+    },
+    {
+     "id": "lockpicking.hotwire",
+     "name": "Hotwire",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Reprogram a shut-down automaton to fight for you."
+    },
+    {
+     "id": "lockpicking.treasure-hunter",
+     "name": "Treasure Hunter",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Dungeon chests more often hold an extra weapon or piece of armor."
+    },
+    {
+     "id": "lockpicking.dungeon-master",
+     "name": "Dungeon Master",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Traps hurt you less and your enemies more."
+    },
+    {
+     "id": "lockpicking.lucky-guess",
+     "name": "Lucky Guess",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Your lockpick starts closer to the sweet spot."
+    },
+    {
+     "id": "lockpicking.archaeologist",
+     "name": "Archaeologist",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Special dungeon chests hold several extra weapons or armor pieces."
+    },
+    {
+     "id": "lockpicking.overdrive",
+     "name": "Overdrive",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Hotwired automatons hit harder, have more armor and move faster."
+    },
+    {
+     "id": "lockpicking.lawyer",
+     "name": "Lawyer",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Adept and easier locks are very easy to pick."
+    }
+   ]
+  },
+  "pickpocket": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "pickpocket.pickpocket-mastery",
+     "name": "Pickpocket Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Pickpocketing gets easier as your Pickpocket rises."
+    },
+    {
+     "id": "pickpocket.cutpurse",
+     "name": "Cutpurse",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "50% better odds of stealing gold, keys, gems and jewelry."
+    },
+    {
+     "id": "pickpocket.oblivious",
+     "name": "Oblivious",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "25% better odds when the target hasn't noticed you."
+    },
+    {
+     "id": "pickpocket.payday",
+     "name": "Payday",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Most people carry about 100 more gold."
+    },
+    {
+     "id": "pickpocket.death-s-emperor",
+     "name": "Death's Emperor",
+     "ranks": [
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Plant a cursed septim that lowers armor and adds weakness to magic.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "pickpocket.poisoned",
+     "name": "Poisoned",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Slip poisons into a target's pocket."
+    },
+    {
+     "id": "pickpocket.extra-pockets",
+     "name": "Extra Pockets",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Carry 100 more."
+    },
+    {
+     "id": "pickpocket.lawless-times",
+     "name": "Lawless Times",
+     "ranks": [
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "Bounties for nonviolent crimes shrink by 50, then 200 gold a day.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "pickpocket.trickster",
+     "name": "Trickster",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Steal equipped weapons, necklaces and rings."
+    },
+    {
+     "id": "pickpocket.conspicuous-wealth",
+     "name": "Conspicuous Wealth",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "The richest people carry extra valuables like gems and spell tomes."
+    },
+    {
+     "id": "pickpocket.master-thief",
+     "name": "Master Thief",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Steal all of a person's gold with no chance of being caught."
+    },
+    {
+     "id": "pickpocket.perfect-touch",
+     "name": "Perfect Touch",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Steal any equipped item."
+    }
+   ]
+  },
+  "speech": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "speech.speech-mastery",
+     "name": "Speech Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Better prices as your Speech rises."
+    },
+    {
+     "id": "speech.tonal-harmony",
+     "name": "Tonal Harmony",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Shouting restores Health, Magicka and Stamina in line with the cooldown."
+    },
+    {
+     "id": "speech.bribery",
+     "name": "Bribery",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Bribe guards to overlook your crimes."
+    },
+    {
+     "id": "speech.kinship",
+     "name": "Kinship",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "15% better prices with merchants of your own race."
+    },
+    {
+     "id": "speech.speak-with-animals",
+     "name": "Speak With Animals",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Tame a wild animal as a companion."
+    },
+    {
+     "id": "speech.words-of-power",
+     "name": "Words of Power",
+     "ranks": [
+      40,
+      60
+     ],
+     "prereq": [],
+     "effect": "Shouts are 25%, then 50% stronger.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "speech.eloquent",
+     "name": "Eloquent",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Persuade and intimidate more easily."
+    },
+    {
+     "id": "speech.salesman",
+     "name": "Salesman",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Sell any kind of item to any merchant."
+    },
+    {
+     "id": "speech.investor",
+     "name": "Investor",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Invest 500 gold in a shop to raise its gold for good."
+    },
+    {
+     "id": "speech.skald",
+     "name": "Skald",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Power attacks shorten your shout cooldown."
+    },
+    {
+     "id": "speech.beastmaster",
+     "name": "Beastmaster",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Tamed animals hit harder, have more Health and move faster."
+    },
+    {
+     "id": "speech.fence",
+     "name": "Fence",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Sell stolen goods to any merchant."
+    },
+    {
+     "id": "speech.private-stock",
+     "name": "Private Stock",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Shops you've invested in sell extra enchanted and rare goods."
+    },
+    {
+     "id": "speech.master-trader",
+     "name": "Master Trader",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Every merchant has 1,000 more gold."
+    },
+    {
+     "id": "speech.dovahzulaan",
+     "name": "Dovahzulaan",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Shouting has a 25% chance to end its cooldown at once."
+    }
+   ]
+  },
+  "alchemy": {
+   "verified": false,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/26176",
+   "perks": [
+    {
+     "id": "alchemy.alchemy-mastery",
+     "name": "Alchemy Mastery",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Potions and poisons you make get stronger with each Alchemy level."
+    },
+    {
+     "id": "alchemy.physician",
+     "name": "Physician",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Health, Magicka and Stamina potions you make are 25% stronger."
+    },
+    {
+     "id": "alchemy.benefactor",
+     "name": "Benefactor",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Beneficial potions you make are 25% stronger."
+    },
+    {
+     "id": "alchemy.poisoner",
+     "name": "Poisoner",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Poisons you make are 25% stronger."
+    },
+    {
+     "id": "alchemy.concentrated-poison",
+     "name": "Concentrated Poison",
+     "ranks": [
+      40,
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "Poisons applied to weapons last for 2, 4, then 6 extra hits.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "alchemy.experimenter",
+     "name": "Experimenter",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Eating an ingredient reveals all of its effects."
+    },
+    {
+     "id": "alchemy.stimulants",
+     "name": "Stimulants",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Regenerate extra Magicka and Stamina while a beneficial effect is on you."
+    },
+    {
+     "id": "alchemy.green-thumb",
+     "name": "Green Thumb",
+     "ranks": [
+      60
+     ],
+     "prereq": [],
+     "effect": "Gathering plants yields twice as many ingredients."
+    },
+    {
+     "id": "alchemy.slow-metabolism",
+     "name": "Slow Metabolism",
+     "ranks": [
+      60,
+      80
+     ],
+     "prereq": [],
+     "effect": "Beneficial potions and food last twice, then three times as long.",
+     "ranksEstimated": true
+    },
+    {
+     "id": "alchemy.alkahest",
+     "name": "Alkahest",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Your attacks ignore half the armor of a poisoned target."
+    },
+    {
+     "id": "alchemy.purity",
+     "name": "Purity",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Potions you make lose their harmful effects, and poisons their helpful ones."
+    },
+    {
+     "id": "alchemy.adrenaline",
+     "name": "Adrenaline",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Move faster while a beneficial potion or food effect is on you."
+    },
+    {
+     "id": "alchemy.plague-doctor",
+     "name": "Plague Doctor",
+     "ranks": [
+      80
+     ],
+     "prereq": [],
+     "effect": "Nearby enemies are more vulnerable to poison and disease."
+    },
+    {
+     "id": "alchemy.gourmet",
+     "name": "Gourmet",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "Rare-ingredient merchants may sell Jarrin Root, at a steep price."
+    },
+    {
+     "id": "alchemy.double-toil-and-trouble",
+     "name": "Double Toil and Trouble",
+     "ranks": [
+      100
+     ],
+     "prereq": [],
+     "effect": "Each brew makes twice as many potions."
+    }
+   ]
+  }
+ }
+}

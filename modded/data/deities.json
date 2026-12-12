@@ -1,0 +1,806 @@
+{
+ "license": "Shrine blessings and who can follow from Wintersun - Faiths of Skyrim by Enai Siaion (https://www.nexusmods.com/skyrimspecialedition/mods/22506) and Wintersun - Tweaks and Enhancements, summarized.",
+ "asOf": "2026-12-11",
+ "facts": [
+  "Any shrine gives its blessing to anyone, and you hold one blessing at a time.",
+  "Following one deity gives a Follower gift; reaching 100% favor gives a stronger Devotee gift. Each deity has tenets: things that raise and lower favor.",
+  "After the intro (or at level 2) you choose a starting deity from your race's options. Your race decides which deities you can follow; some open up after a quest.",
+  "The Tribunal shrines from Ghosts of the Tribunal give blessings, but the Tribunal can't be followed."
+ ],
+ "deities": [
+  {
+   "id": "akatosh",
+   "name": "Akatosh",
+   "group": "Nine Divines",
+   "blessing": "Learn all skills 10% faster",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "imperial",
+    "khajiit",
+    "nord"
+   ]
+  },
+  {
+   "id": "arkay",
+   "name": "Arkay",
+   "group": "Nine Divines",
+   "blessing": "+25 Health",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "imperial",
+    "nord",
+    "woodElf"
+   ]
+  },
+  {
+   "id": "dibella",
+   "name": "Dibella",
+   "group": "Nine Divines",
+   "blessing": "Prices 10% better",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "imperial",
+    "nord"
+   ]
+  },
+  {
+   "id": "julianos",
+   "name": "Julianos",
+   "group": "Nine Divines",
+   "blessing": "+25 Magicka",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "imperial"
+   ]
+  },
+  {
+   "id": "kynareth",
+   "name": "Kynareth",
+   "group": "Nine Divines",
+   "blessing": "+25 Stamina",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "imperial",
+    "khajiit",
+    "nord"
+   ]
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "group": "Nine Divines",
+   "blessing": "Restoration spells cost 10% less",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "imperial",
+    "nord",
+    "woodElf"
+   ]
+  },
+  {
+   "id": "stendarr",
+   "name": "Stendarr",
+   "group": "Nine Divines",
+   "blessing": "Block 10% more damage",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "highElf",
+    "imperial",
+    "nord",
+    "woodElf"
+   ]
+  },
+  {
+   "id": "talos",
+   "name": "Talos",
+   "group": "Nine Divines",
+   "blessing": "Shout cooldowns 20% shorter",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "imperial",
+    "nord"
+   ]
+  },
+  {
+   "id": "zenithar",
+   "name": "Zenithar",
+   "group": "Nine Divines",
+   "blessing": "Improve items 10% better",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "imperial",
+    "nord"
+   ]
+  },
+  {
+   "id": "azura",
+   "name": "Azura",
+   "group": "Daedric Princes",
+   "blessing": "Resist 10% of magic",
+   "follow": [
+    "darkElf",
+    "khajiit"
+   ],
+   "starting": [
+    "darkElf",
+    "khajiit"
+   ],
+   "quest": "The Black Star"
+  },
+  {
+   "id": "boethiah",
+   "name": "Boethiah",
+   "group": "Daedric Princes",
+   "blessing": "One-handed 10% stronger",
+   "follow": [
+    "darkElf"
+   ],
+   "starting": [
+    "darkElf"
+   ],
+   "quest": "Boethiah's Calling"
+  },
+  {
+   "id": "clavicus-vile",
+   "name": "Clavicus Vile",
+   "group": "Daedric Princes",
+   "blessing": "Conjuration costs 10% less",
+   "follow": [
+    "darkElf"
+   ],
+   "starting": [],
+   "quest": "A Daedra's Best Friend"
+  },
+  {
+   "id": "hermaeus-mora",
+   "name": "Hermaeus Mora",
+   "group": "Daedric Princes",
+   "blessing": "Self-cast spells last 15% longer",
+   "follow": [
+    "woodElf"
+   ],
+   "starting": [],
+   "quest": "Discerning the Transmundane"
+  },
+  {
+   "id": "hircine",
+   "name": "Hircine",
+   "group": "Daedric Princes",
+   "blessing": "Regenerate 2% Stamina per second",
+   "follow": [
+    "breton",
+    "woodElf"
+   ],
+   "starting": [
+    "woodElf"
+   ],
+   "quest": "Ill Met by Moonlight",
+   "also": "werewolves"
+  },
+  {
+   "id": "jyggalag",
+   "name": "Jyggalag",
+   "group": "Daedric Princes",
+   "blessing": "+15% damage vs daedra",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": []
+  },
+  {
+   "id": "malacath",
+   "name": "Malacath",
+   "group": "Daedric Princes",
+   "blessing": "Power attacks cost 15% less Stamina",
+   "follow": [
+    "darkElf",
+    "orc"
+   ],
+   "starting": [
+    "darkElf",
+    "orc"
+   ],
+   "quest": "The Cursed Tribe"
+  },
+  {
+   "id": "mehrunes-dagon",
+   "name": "Mehrunes Dagon",
+   "group": "Daedric Princes",
+   "blessing": "Destruction 10% stronger",
+   "follow": [
+    "darkElf",
+    "khajiit"
+   ],
+   "starting": [
+    "darkElf",
+    "khajiit"
+   ],
+   "quest": "Pieces of the Past"
+  },
+  {
+   "id": "mephala",
+   "name": "Mephala",
+   "group": "Daedric Princes",
+   "blessing": "Poisons you make 15% stronger",
+   "follow": [
+    "darkElf",
+    "khajiit"
+   ],
+   "starting": [
+    "darkElf",
+    "khajiit"
+   ],
+   "quest": "The Whispering Door"
+  },
+  {
+   "id": "meridia",
+   "name": "Meridia",
+   "group": "Daedric Princes",
+   "blessing": "Restoration 10% stronger",
+   "follow": [
+    "highElf"
+   ],
+   "starting": [],
+   "quest": "The Break of Dawn"
+  },
+  {
+   "id": "molag-bal",
+   "name": "Molag Bal",
+   "group": "Daedric Princes",
+   "blessing": "Destruction costs 10% less",
+   "follow": [
+    "darkElf"
+   ],
+   "starting": [
+    "darkElf"
+   ],
+   "quest": "The House of Horrors",
+   "also": "vampires"
+  },
+  {
+   "id": "namira",
+   "name": "Namira",
+   "group": "Daedric Princes",
+   "blessing": "+50% poison resist",
+   "follow": [
+    "darkElf"
+   ],
+   "starting": [],
+   "quest": "The Taste of Death"
+  },
+  {
+   "id": "nocturnal",
+   "name": "Nocturnal",
+   "group": "Daedric Princes",
+   "blessing": "10% harder to detect",
+   "follow": [
+    "darkElf"
+   ],
+   "starting": [],
+   "quest": "Darkness Returns"
+  },
+  {
+   "id": "peryite",
+   "name": "Peryite",
+   "group": "Daedric Princes",
+   "blessing": "+25% disease resist",
+   "follow": [],
+   "starting": [],
+   "quest": "The Only Cure",
+   "also": "The diseased"
+  },
+  {
+   "id": "sanguine",
+   "name": "Sanguine",
+   "group": "Daedric Princes",
+   "blessing": "Potions and ingredients 15% stronger",
+   "follow": [
+    "darkElf"
+   ],
+   "starting": [],
+   "quest": "A Night to Remember"
+  },
+  {
+   "id": "sheogorath",
+   "name": "Sheogorath",
+   "group": "Daedric Princes",
+   "blessing": "A random blessing",
+   "follow": [
+    "darkElf",
+    "khajiit"
+   ],
+   "starting": [
+    "darkElf",
+    "khajiit"
+   ],
+   "quest": "The Mind of Madness"
+  },
+  {
+   "id": "vaermina",
+   "name": "Vaermina",
+   "group": "Daedric Princes",
+   "blessing": "Illusion costs 10% less",
+   "follow": [
+    "darkElf"
+   ],
+   "starting": [],
+   "quest": "Waking Nightmare"
+  },
+  {
+   "id": "auriel",
+   "name": "Auriel",
+   "group": "Elven ancestors",
+   "blessing": "Archery 10% stronger",
+   "follow": [
+    "breton",
+    "highElf",
+    "woodElf"
+   ],
+   "starting": [
+    "highElf",
+    "woodElf"
+   ]
+  },
+  {
+   "id": "jephre",
+   "name": "Jephre",
+   "group": "Elven ancestors",
+   "blessing": "+25 carry weight",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "highElf",
+    "woodElf"
+   ]
+  },
+  {
+   "id": "magnus",
+   "name": "Magnus",
+   "group": "Elven ancestors",
+   "blessing": "10% chance to absorb hostile spells",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "highElf",
+    "woodElf"
+   ]
+  },
+  {
+   "id": "phynaster",
+   "name": "Phynaster",
+   "group": "Elven ancestors",
+   "blessing": "Potions and poisons 10% stronger",
+   "follow": [
+    "breton",
+    "highElf",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "highElf",
+    "woodElf"
+   ]
+  },
+  {
+   "id": "syrabane",
+   "name": "Syrabane",
+   "group": "Elven ancestors",
+   "blessing": "Regenerate 2% Magicka per second",
+   "follow": [
+    "breton",
+    "highElf",
+    "woodElf"
+   ],
+   "starting": [
+    "highElf"
+   ]
+  },
+  {
+   "id": "trinimac",
+   "name": "Trinimac",
+   "group": "Elven ancestors",
+   "blessing": "Two-handed 10% stronger",
+   "follow": [
+    "highElf",
+    "orc",
+    "woodElf"
+   ],
+   "starting": [
+    "highElf",
+    "orc"
+   ]
+  },
+  {
+   "id": "xarxes",
+   "name": "Xarxes",
+   "group": "Elven ancestors",
+   "blessing": "Scrolls 25% stronger",
+   "follow": [
+    "breton",
+    "highElf",
+    "woodElf"
+   ],
+   "starting": [
+    "breton",
+    "highElf",
+    "woodElf"
+   ]
+  },
+  {
+   "id": "z-en",
+   "name": "Z'en",
+   "group": "Elven ancestors",
+   "blessing": "Alteration costs 10% less",
+   "follow": [
+    "woodElf"
+   ],
+   "starting": [
+    "woodElf"
+   ]
+  },
+  {
+   "id": "leki",
+   "name": "Leki",
+   "group": "Yokudan pantheon",
+   "blessing": "Light armor rating +10%",
+   "follow": [
+    "redguard"
+   ],
+   "starting": [
+    "redguard"
+   ]
+  },
+  {
+   "id": "morwha",
+   "name": "Morwha",
+   "group": "Yokudan pantheon",
+   "blessing": "Healing spells restore 15% more",
+   "follow": [
+    "redguard"
+   ],
+   "starting": [
+    "redguard"
+   ]
+  },
+  {
+   "id": "satakal",
+   "name": "Satakal",
+   "group": "Yokudan pantheon",
+   "blessing": "Regenerate 2% Health per second",
+   "follow": [
+    "redguard"
+   ],
+   "starting": [
+    "redguard"
+   ]
+  },
+  {
+   "id": "tall-papa",
+   "name": "Tall Papa",
+   "group": "Yokudan pantheon",
+   "blessing": "Enchanting 10% stronger",
+   "follow": [
+    "redguard"
+   ],
+   "starting": [
+    "redguard"
+   ]
+  },
+  {
+   "id": "the-hoonding",
+   "name": "The HoonDing",
+   "group": "Yokudan pantheon",
+   "blessing": "Stagger from attacks and bashes 50% stronger",
+   "follow": [
+    "redguard"
+   ],
+   "starting": [
+    "redguard"
+   ]
+  },
+  {
+   "id": "rajhin",
+   "name": "Rajhin",
+   "group": "Khajiiti pantheon",
+   "blessing": "Lockpicking 10% easier",
+   "follow": [
+    "khajiit"
+   ],
+   "starting": [
+    "khajiit"
+   ]
+  },
+  {
+   "id": "riddle-thar",
+   "name": "Riddle'Thar",
+   "group": "Khajiiti pantheon",
+   "blessing": "Unarmed strikes +10 damage",
+   "follow": [
+    "khajiit"
+   ],
+   "starting": [
+    "khajiit"
+   ]
+  },
+  {
+   "id": "baan-dar",
+   "name": "Baan Dar",
+   "group": "Other deities",
+   "blessing": "Pickpocketing 10% easier",
+   "follow": [
+    "khajiit",
+    "woodElf"
+   ],
+   "starting": []
+  },
+  {
+   "id": "ebonarm",
+   "name": "Ebonarm",
+   "group": "Other deities",
+   "blessing": "Heavy armor rating +10%",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": []
+  },
+  {
+   "id": "mannimarco",
+   "name": "Mannimarco",
+   "group": "Other deities",
+   "blessing": "Conjuration 10% stronger",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": []
+  },
+  {
+   "id": "shor",
+   "name": "Shor",
+   "group": "Other deities",
+   "blessing": "+15% damage vs elves",
+   "follow": [
+    "breton",
+    "imperial",
+    "nord",
+    "redguard"
+   ],
+   "starting": [
+    "nord"
+   ]
+  },
+  {
+   "id": "sithis",
+   "name": "Sithis",
+   "group": "Other deities",
+   "blessing": "Sneak attacks +15% damage",
+   "follow": [
+    "argonian"
+   ],
+   "starting": [
+    "argonian"
+   ],
+   "quest": "Innocence Lost"
+  },
+  {
+   "id": "st-alessia",
+   "name": "St. Alessia",
+   "group": "Other deities",
+   "blessing": "Followers within 20 ft get +50 armor and 10% magic resist",
+   "follow": [
+    "breton",
+    "imperial",
+    "nord",
+    "redguard"
+   ],
+   "starting": []
+  },
+  {
+   "id": "the-all-maker",
+   "name": "The All-Maker",
+   "group": "Other deities",
+   "blessing": "+15% damage vs animals",
+   "follow": [
+    "breton",
+    "imperial",
+    "nord",
+    "redguard"
+   ],
+   "starting": []
+  },
+  {
+   "id": "the-hist",
+   "name": "The Hist",
+   "group": "Other deities",
+   "blessing": "+50 armor",
+   "follow": [
+    "argonian"
+   ],
+   "starting": [
+    "argonian"
+   ]
+  },
+  {
+   "id": "the-magna-ge",
+   "name": "The Magna-Ge",
+   "group": "Other deities",
+   "blessing": "Alteration 10% stronger",
+   "follow": [
+    "argonian",
+    "breton",
+    "darkElf",
+    "highElf",
+    "imperial",
+    "khajiit",
+    "nord",
+    "orc",
+    "redguard",
+    "woodElf"
+   ],
+   "starting": []
+  },
+  {
+   "id": "the-old-ways",
+   "name": "The Old Ways",
+   "group": "Other deities",
+   "blessing": "+15% damage vs animals",
+   "follow": [
+    "breton",
+    "nord"
+   ],
+   "starting": []
+  }
+ ]
+}
