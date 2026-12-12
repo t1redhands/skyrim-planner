@@ -109,3 +109,16 @@ sudo apt install python3-requests python3-mwparserfromhell
 ```
 
 It identifies itself to UESP with this repository's URL and waits between requests, as UESP asks.
+
+## Modded planner
+
+`modded/` is a second copy of the planner for the Steam Deck modlist. It opens at `…/skyrim-planner/modded/` and keeps its builds and build codes (which start with `M3`) separate from the vanilla planner. What's different so far:
+
+- **Perks:** Vokrii's 18 trees (276 perks). Vokrii's page doesn't say which perk leads to which, so only skill levels are checked, and the skill levels for second and third ranks are estimates.
+- **Leveling:** Experience. Your level comes from quests and exploration, and each skill is capped at 18 plus 2 per level (58 at level 20, 98 at level 40, 100 from level 41).
+- **Races and stones:** Morningstar racial bonuses (Imperials get 2 extra perk points) and Evenstar standing stones.
+- **Faith:** a Wintersun deity on the Identity step, with each deity's shrine blessing and who can follow it.
+- **Classes:** each class has notes on how it plays in the modlist.
+- **Left out:** Survival Mode (the list uses Exhaustion, Sustenance and Exercise instead), the Craft Leveling preset and the Speed leveling checklist, which are built on vanilla perks.
+
+Spells, quests, gear and the rest still use the vanilla data for now.

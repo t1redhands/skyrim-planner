@@ -1,0 +1,128 @@
+{
+ "license": "Stone effects from Evenstar - Minimalistic Standing Stones by Enai Siaion (https://www.nexusmods.com/skyrimspecialedition/mods/41256), summarized; locations from UESP (CC BY-SA 2.5).",
+ "asOf": "2026-12-11",
+ "stones": [
+  {
+   "id": "apprentice",
+   "name": "The Apprentice Stone",
+   "kind": "ability",
+   "effect": "Magicka regenerates twice as fast, but you're 50% weaker to magic.",
+   "location": "Island in the Hjaalmarch marsh, north of Fort Snowhawk, west-northwest of Morthal"
+  },
+  {
+   "id": "atronach",
+   "name": "The Atronach Stone",
+   "kind": "ability",
+   "effect": "Spells are 30% stronger. Magicka doesn't regenerate at full Health, and comes back as your Health drops.",
+   "location": "Southern end of the Eastmarch hot springs, northwest of Mistwatch"
+  },
+  {
+   "id": "lady",
+   "name": "The Lady Stone",
+   "kind": "ability",
+   "effect": "Shield bashes do 40% more damage and blocking restores 25 Stamina, but Stamina doesn't regenerate in combat.",
+   "location": "Island in Lake Ilinalta, directly north of Falkreath"
+  },
+  {
+   "id": "lord",
+   "name": "The Lord Stone",
+   "kind": "ability",
+   "effect": "+75 armor and 25% magic resistance.",
+   "location": "Mountain east of Morthal, northeast of the Shrine of Mehrunes Dagon"
+  },
+  {
+   "id": "lover",
+   "name": "The Lover Stone",
+   "kind": "skills",
+   "effect": "All skills improve 15% faster.",
+   "location": "North of Kolskeggr Mine, on the road north from Markarth",
+   "skills": "all",
+   "skillRate": 0.15
+  },
+  {
+   "id": "mage",
+   "name": "The Mage Stone",
+   "kind": "skills",
+   "effect": "Magic skills are 10% more effective and improve 8% faster.",
+   "location": "Guardian Stones, by the road southwest of Riverwood",
+   "skills": [
+    "alteration",
+    "conjuration",
+    "destruction",
+    "illusion",
+    "restoration",
+    "enchanting"
+   ],
+   "skillRate": 0.08
+  },
+  {
+   "id": "ritual",
+   "name": "The Ritual Stone",
+   "kind": "ability",
+   "effect": "Conjure one more minion.",
+   "location": "Above the entrance to Graywinter Watch, east of Whiterun"
+  },
+  {
+   "id": "serpent",
+   "name": "The Serpent Stone",
+   "kind": "ability",
+   "effect": "Curses nearby enemies: −100 armor and 50% weakness to poison.",
+   "location": "Icy island in the Sea of Ghosts, east of the College of Winterhold"
+  },
+  {
+   "id": "shadow",
+   "name": "The Shadow Stone",
+   "kind": "ability",
+   "effect": "Sneak 40% faster, and sneak attacks do 15% more damage.",
+   "location": "South of Riften, near Nightingale Hall"
+  },
+  {
+   "id": "steed",
+   "name": "The Steed Stone",
+   "kind": "ability",
+   "effect": "Move 15% faster and carry 100 more.",
+   "location": "Near Ironback Hideout, northwest of Solitude",
+   "carryWeight": 100
+  },
+  {
+   "id": "thief",
+   "name": "The Thief Stone",
+   "kind": "skills",
+   "effect": "Thief skills are 10% more effective and improve 8% faster.",
+   "location": "Guardian Stones, by the road southwest of Riverwood",
+   "skills": [
+    "archery",
+    "lightArmor",
+    "sneak",
+    "lockpicking",
+    "pickpocket",
+    "speech",
+    "alchemy"
+   ],
+   "skillRate": 0.08
+  },
+  {
+   "id": "tower",
+   "name": "The Tower Stone",
+   "kind": "power",
+   "effect": "Once a day, unlock any lock up to Expert; chests opened this way hold extra gold.",
+   "location": "High cliff about halfway between Dawnstar and Winterhold"
+  },
+  {
+   "id": "warrior",
+   "name": "The Warrior Stone",
+   "kind": "skills",
+   "effect": "Warrior skills are 10% more effective and improve 8% faster.",
+   "location": "Guardian Stones, by the road southwest of Riverwood",
+   "skills": [
+    "oneHanded",
+    "twoHanded",
+    "block",
+    "heavyArmor",
+    "smithing"
+   ],
+   "skillRate": 0.08
+  }
+ ],
+ "note": "Evenstar makes every stone always on except the Tower. Sightseer hides a small buff gem near each stone."
+}
