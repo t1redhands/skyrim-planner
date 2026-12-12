@@ -1,0 +1,370 @@
+{
+ "license": "Werewolf perks from Growl, Vampire Lord perks from Sacrilege (both by EnaiSiaion), lich stages from Undeath - Classical Lichdom (ConnerRia); effects summarized from the mod pages.",
+ "werewolf": {
+  "mod": "Growl - Werebeasts of Skyrim",
+  "url": "https://www.nexusmods.com/skyrimspecialedition/mods/31245",
+  "points": "Feed on corpses in beast form. Each perk point needs one more feeding than the last, up to 27 points.",
+  "note": "Werebears (chosen when you first get beastblood outside the Companions) use the same tree; Howl of Brotherhood calls bears instead of wolves. The page doesn't say how the perks connect.",
+  "perks": [
+   {
+    "id": "bestial-strength",
+    "name": "Bestial Strength",
+    "ranks": 4,
+    "effect": "+10/15/20/25% attack and critical damage in beast form."
+   },
+   {
+    "id": "animal-vigor",
+    "name": "Animal Vigor",
+    "ranks": 1,
+    "effect": "+50 Health and Stamina in beast form."
+   },
+   {
+    "id": "rampage",
+    "name": "Rampage",
+    "ranks": 1,
+    "effect": "Beast form lasts 50% longer, and feeding extends it 50% more."
+   },
+   {
+    "id": "infinite-duress",
+    "name": "Infinite Duress",
+    "ranks": 1,
+    "effect": "One-handed frenzy attacks stun for their duration."
+   },
+   {
+    "id": "supernatural-strength",
+    "name": "Supernatural Strength",
+    "ranks": 1,
+    "effect": "Two-handed backhand attacks disarm."
+   },
+   {
+    "id": "roadkill",
+    "name": "Roadkill",
+    "ranks": 1,
+    "effect": "Leap attacks crit and throw targets."
+   },
+   {
+    "id": "feral-instincts",
+    "name": "Feral Instincts",
+    "ranks": 1,
+    "effect": "Power attacks cost 25% less Stamina and hit 25% harder."
+   },
+   {
+    "id": "improved-bloodthirst",
+    "name": "Improved Bloodthirst",
+    "ranks": 2,
+    "effect": "Extra bleed damage that heals you."
+   },
+   {
+    "id": "swipe",
+    "name": "Swipe",
+    "ranks": 1,
+    "effect": "Power attacks hit everything in front of you."
+   },
+   {
+    "id": "lycanthropic-speed",
+    "name": "Lycanthropic Speed",
+    "ranks": 1,
+    "effect": "+15% movement speed in and out of beast form."
+   },
+   {
+    "id": "lycanthropic-regen",
+    "name": "Lycanthropic Regeneration",
+    "ranks": 2,
+    "effect": "Extra Health and Stamina regeneration."
+   },
+   {
+    "id": "spread-the-beastblood",
+    "name": "Spread the Beastblood",
+    "ranks": 1,
+    "effect": "Give a follower beastblood with Werebeast Blood."
+   },
+   {
+    "id": "totem-of-ice-brothers",
+    "name": "Totem of Ice Brothers",
+    "ranks": 2,
+    "effect": "Howl of Brotherhood calls ice wolves (or snow bears)."
+   },
+   {
+    "id": "totem-of-the-hunt",
+    "name": "Totem of the Hunt",
+    "ranks": 2,
+    "effect": "Howl of the Hunt shatters nearby locks up to Adept, then Expert."
+   },
+   {
+    "id": "totem-of-terror",
+    "name": "Totem of Terror",
+    "ranks": 2,
+    "effect": "Howl of Terror forces dragons to land for 30, then 60 seconds."
+   },
+   {
+    "id": "gorging",
+    "name": "Gorging",
+    "ranks": 1,
+    "effect": "Feeding heals 100 more."
+   },
+   {
+    "id": "savage-feeding",
+    "name": "Savage Feeding",
+    "ranks": 1,
+    "effect": "Feed on and loot undead in beast form."
+   },
+   {
+    "id": "bury-the-beast",
+    "name": "Bury the Beast",
+    "ranks": 1,
+    "effect": "No forced transformations at night."
+   },
+   {
+    "id": "wolf-among-men",
+    "name": "Wolf Among Men",
+    "ranks": 1,
+    "effect": "Silver Hand hunters come after you far less often."
+   }
+  ]
+ },
+ "vampire": {
+  "mod": "Sacrilege - Minimalistic Vampires of Skyrim",
+  "url": "https://www.nexusmods.com/skyrimspecialedition/mods/42408",
+  "points": "Absorb lifeblood as a Vampire Lord: Raze or Gutwrench kills, power-attack bites, or Potions of Viscera. The first point takes 2, and each later point one more.",
+  "note": "Your vampire rank also rises with age, from Fledgeling to Nightmaster over about 180 days (faster as a Vampire Lord), and strengthens most abilities. The page doesn't say how the perks connect.",
+  "perks": [
+   {
+    "id": "scion",
+    "name": "Scion",
+    "ranks": 1,
+    "effect": "+50 Health, Magicka and Stamina as a Vampire Lord."
+   },
+   {
+    "id": "unearthly-will",
+    "name": "Unearthly Will",
+    "ranks": 1,
+    "effect": "Spells and powers cost 25% less."
+   },
+   {
+    "id": "night-cloak",
+    "name": "Night Cloak",
+    "ranks": 1,
+    "effect": "Your bats drain Health from nearby enemies."
+   },
+   {
+    "id": "energy-vampire",
+    "name": "Energy Vampire",
+    "ranks": 1,
+    "effect": "Attacks absorb Magicka; damaging spells absorb Stamina."
+   },
+   {
+    "id": "shapechanger",
+    "name": "Shapechanger",
+    "ranks": 1,
+    "effect": "Attacks and spells boost each other by 25% for 10 seconds."
+   },
+   {
+    "id": "fountain-of-blood",
+    "name": "Fountain of Blood",
+    "ranks": 1,
+    "effect": "Drain and bite kills restore far more."
+   },
+   {
+    "id": "slasher",
+    "name": "Slasher",
+    "ranks": 1,
+    "effect": "Power attacks are 25% stronger and hit everything in front."
+   },
+   {
+    "id": "hemomancer",
+    "name": "Hemomancer",
+    "ranks": 1,
+    "effect": "Blood spells scale with Destruction."
+   },
+   {
+    "id": "blood-storm",
+    "name": "Blood Storm",
+    "ranks": 1,
+    "effect": "Raze becomes a stronger rapid-fire spell."
+   },
+   {
+    "id": "auspex",
+    "name": "Auspex",
+    "ranks": 1,
+    "effect": "Briefly reveals enemies approaching nearby."
+   },
+   {
+    "id": "courts-chef",
+    "name": "Court's Chef",
+    "ranks": 1,
+    "effect": "Cook potions from human flesh or hearts."
+   },
+   {
+    "id": "wings-of-the-strix",
+    "name": "Wings of the Strix",
+    "ranks": 1,
+    "effect": "Glide and fall slowly while sprinting in caster stance."
+   },
+   {
+    "id": "gutwrench",
+    "name": "Gutwrench",
+    "ranks": 1,
+    "effect": "Blood Magic spell that tears enemies apart and absorbs Health."
+   },
+   {
+    "id": "vampiric-grip",
+    "name": "Vampiric Grip",
+    "ranks": 1,
+    "effect": "Blood Magic spell that pulls a target in."
+   },
+   {
+    "id": "maelstrom",
+    "name": "Maelstrom",
+    "ranks": 1,
+    "effect": "Blood Magic vortex that pulls targets in and weakens them to magic."
+   },
+   {
+    "id": "mist-form",
+    "name": "Mist Form",
+    "ranks": 1,
+    "effect": "Night Power: invisible, invulnerable and regenerating."
+   },
+   {
+    "id": "supernatural-reflexes",
+    "name": "Supernatural Reflexes",
+    "ranks": 1,
+    "effect": "Night Power: slow time; power attacks knock down."
+   },
+   {
+    "id": "tremor",
+    "name": "Tremor",
+    "ranks": 1,
+    "effect": "Night Power: stagger and throw nearby enemies."
+   },
+   {
+    "id": "vampiric-seed",
+    "name": "Vampiric Seed",
+    "ranks": 1,
+    "effect": "Mortal-form spell that pierces a target and absorbs Health."
+   },
+   {
+    "id": "vampiric-orb",
+    "name": "Vampiric Orb",
+    "ranks": 1,
+    "effect": "Mortal-form spell that impales everyone nearby."
+   },
+   {
+    "id": "vampiric-cloak",
+    "name": "Vampiric Cloak",
+    "ranks": 1,
+    "effect": "Mortal-form spell: bats attack nearby enemies."
+   },
+   {
+    "id": "blood-from-a-stone",
+    "name": "Blood From a Stone",
+    "ranks": 1,
+    "effect": "Blood spells work on nonliving targets."
+   },
+   {
+    "id": "starving-artist",
+    "name": "Starving Artist",
+    "ranks": 1,
+    "effect": "Blood spells also absorb Stamina."
+   },
+   {
+    "id": "make-them-beautiful",
+    "name": "Make Them Beautiful",
+    "ranks": 1,
+    "effect": "Blood spells kill targets under 25% Health outright."
+   }
+  ]
+ },
+ "lich": {
+  "mod": "Undeath Remastered with Undeath - Classical Lichdom",
+  "url": "https://nexusmods.com/skyrimspecialedition/mods/40802",
+  "points": "Feed filled black soul gems to your phylactery. Each stage unlocks automatically at its soul count; there are no choices to make.",
+  "note": "Undeath's questline starts around level 30 (a traveler's note at the Silver-Blood Inn in Markarth) and ends with the lich ritual. As a lich you come back at your phylactery when you die.",
+  "stages": [
+   {
+    "souls": 1,
+    "name": "Magicka Flood",
+    "effect": "+50 Magicka, +4 more per soul; spells last longer in lich form."
+   },
+   {
+    "souls": 2,
+    "name": "Sea of Souls",
+    "effect": "Armor and spell absorption grow with each soul."
+   },
+   {
+    "souls": 3,
+    "name": "Bane of Life",
+    "effect": "Learn Bane of Life."
+   },
+   {
+    "souls": 5,
+    "name": "Will to Necromancy",
+    "effect": "Necrotic Rejuvenation, Siphon Life and Death Grip are 50% stronger."
+   },
+   {
+    "souls": 8,
+    "name": "Conduit",
+    "effect": "With a staff in lich form, spells last longer and Magicka regenerates faster."
+   },
+   {
+    "souls": 10,
+    "name": "Undying Flesh I",
+    "effect": "Better resistance to weapons and arrows."
+   },
+   {
+    "souls": 12,
+    "name": "Undying Flesh II",
+    "effect": "Lich form is faster, stronger and tougher."
+   },
+   {
+    "souls": 15,
+    "name": "Inferno of the Living",
+    "effect": "Fire weakness halved."
+   },
+   {
+    "souls": 18,
+    "name": "Icepick Lobotomy",
+    "effect": "Ice Coffin silences living targets for 30 seconds."
+   },
+   {
+    "souls": 20,
+    "name": "Enslave Mind",
+    "effect": "Learn Enslave Mind."
+   },
+   {
+    "souls": 22,
+    "name": "Visions of Apocrypha",
+    "effect": "Faster progress, and skill books give an extra point."
+   },
+   {
+    "souls": 25,
+    "name": "A God Amongst Men",
+    "effect": "People no longer attack or flee your lich form."
+   },
+   {
+    "souls": 30,
+    "name": "Enslave Undead",
+    "effect": "Learn Enslave Undead."
+   },
+   {
+    "souls": 35,
+    "name": "Mannimarco's Will",
+    "effect": "Every 8 days, a scroll that raises your summon limit."
+   },
+   {
+    "souls": 40,
+    "name": "World of Corpses",
+    "effect": "Learn World of Corpses."
+   },
+   {
+    "souls": 45,
+    "name": "Dracolich",
+    "effect": "Learn Summon Diilonthur."
+   },
+   {
+    "souls": 50,
+    "name": "Eternity's Sunrise",
+    "effect": "Move your phylactery; no more souls can be fed."
+   }
+  ]
+ }
+}
