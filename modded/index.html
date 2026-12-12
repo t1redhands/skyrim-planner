@@ -761,7 +761,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     <div class="sub" data-sub="spells" hidden>
     <div class="intro">
       <h2>Spell disciplines</h2>
-      <p class="muted">Say how much this character leans on each kind of magic: a <strong>Main specialty</strong> is who they are and where most perks go, <strong>Secondary</strong> is magic used in most fights with a few perks behind it, and <strong>Dabbling</strong> means a handful of spells, like a healing spell or a Flames for emergencies, with no perks needed. The Core disciplines are Odin's version of each school; the specialties follow the class report and gather the Darenii and Kittytail packs by theme, so a spell can turn up in more than one. Open a discipline to see its spells and where their tomes come from.</p>
+      <p class="muted">Say how much this character leans on each kind of magic: a <strong>Main specialty</strong> is who they are and where most perks go, <strong>Secondary</strong> is magic used in most fights with a few perks behind it, and <strong>Dabbling</strong> means a handful of spells, like a healing spell or a Flames for emergencies, with no perks needed. The specialties follow the class report: each gathers Odin's spells and the Darenii and Kittytail packs by theme, so a spell can turn up in more than one. <strong>Utility</strong> holds the general-use spells (healing, wards, Flesh spells, light, detection) that almost anyone dabbles in. Each discipline with Destruction spells says which Destruction perks suit it: Vokrii's own tree boosts fire, frost and shock, while Ascension 2 boosts the other elements its page names. Open a discipline to see its spells and where their tomes come from.</p>
     </div>
     <div class="milestones" id="spellTally"></div>
     <div class="row" id="spellFilter" role="radiogroup" aria-label="Show disciplines"></div>
@@ -1550,8 +1550,11 @@ footer p { margin: 4px 0; max-width: 80ch; }
     }
     // spells: keyed by discipline, { tier: 'main' | 'secondary' | 'dabble' } (older expedite/selected picks become secondary)
     out.spells = {};
-    if (s.spells && typeof s.spells === 'object') for (const [k, v] of Object.entries(s.spells)) {
-      if (!SPL[k] || !v) continue;
+    // the five Core disciplines were folded into the specialties and Utility
+    const CORE_MOVED = { 'core-destruction': 'evoker', 'core-illusion': 'illusionist', 'core-restoration': 'utility', 'core-alteration': 'utility' };
+    if (s.spells && typeof s.spells === 'object') for (let [k, v] of Object.entries(s.spells)) {
+      k = CORE_MOVED[k] || k;
+      if (!SPL[k] || !v || out.spells[k]) continue;
       out.spells[k] = { tier: USE_LEVELS.includes(v.tier) ? v.tier : 'secondary' };
     }
     out.food = Object.fromEntries(Object.keys(s.food && typeof s.food === 'object' ? s.food : {}).filter(k => RC_[k] && s.food[k]).map(k => [k, 1]));   // favorites; older builds stored a milestone
@@ -2360,11 +2363,17 @@ footer p { margin: 4px 0; max-width: 80ch; }
   const USE_NOTE = { main: 'Who this character is: most perks and most fights.', secondary: 'Used in most fights, with a few perks behind it.', dabble: 'A few handy spells; no perks needed.' };
   const MAGIC = SCHOOLS.map(([k]) => k);
   const spellUse = t => DISCS.filter(d => state.spells[d.id]?.tier === t);
+  const TREE_TAG = { vokrii: "Vokrii's Destruction", ascension: 'Ascension 2', both: 'Vokrii + Ascension', unknown: 'Destruction tree unclear' };
   // how the perk plan backs up each level of use
   function spellIssues(d) {
     const v = state.spells[d.id]; if (!v || v.tier === 'dabble') return [];
     const main = d.schools[0], n = treeCount(main), name = SK[main].name;
-    if (v.tier === 'main' && n < 4) return [`A main specialty usually has several ${name} perks behind it; your plan has ${n} by level 60.`];
+    const pt = d.perkTree, dp = k => Object.keys(state.picks).some(x => x.startsWith('destruction.' + k));
+    const asc = ['ascension-raw-power', 'aspection', 'execution'].some(dp), vok = ['augmented-flames', 'augmented-frost', 'augmented-shock'].some(dp);
+    const treeWarn = pt && treeCount('destruction') > 0 ? (pt.pick === 'ascension' && !asc && vok ? `Your Destruction perks are Vokrii's elemental ones, but most of ${d.name}'s Destruction spells are Ascension elements; Raw Power (Ascension), Aspection and Execution would boost them.`
+      : pt.pick === 'vokrii' && !vok && asc ? `Your Destruction perks are in Ascension 2, but ${d.name}'s Destruction spells are mostly fire, frost and shock; Vokrii's Augmented perks would boost them.` : '') : '';
+    if (v.tier === 'main' && n < 4) return [`A main specialty usually has several ${name} perks behind it; your plan has ${n} by level 60.`, treeWarn].filter(Boolean);
+    if (treeWarn) return [treeWarn];
     if (v.tier === 'secondary' && n === 0) return [`No ${name} perks are planned, so these spells will stay at their base strength. That's fine for dabbling.`];
     return [];
   }
@@ -2376,7 +2385,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     return { label, note: `${magic} of ${all} planned perks by level 60 are in the five magic schools.`, warn };
   }
   function renderSpells() {
-    if (!$('spellFilter').children.length) $('spellFilter').innerHTML = [['all', `All ${DISCS.length}`], ['Core', 'Core schools'], ['Specialty', 'Specialties'], ['wanted', 'Chosen']].map(([k, l], i) => `<button class="chip" role="radio" data-f="${k}" aria-checked="${i === 0}">${l}</button>`).join('');
+    if (!$('spellFilter').children.length) $('spellFilter').innerHTML = [['all', `All ${DISCS.length}`], ['Specialty', 'Specialties'], ['Utility', 'Utility'], ['wanted', 'Chosen']].map(([k, l], i) => `<button class="chip" role="radio" data-f="${k}" aria-checked="${i === 0}">${l}</button>`).join('');
     const br = buildRead();
     $('spellTally').innerHTML = USE_LEVELS.map(t => {
       const ds = spellUse(t), bad = ds.filter(d => spellIssues(d).length).length;
@@ -2398,18 +2407,19 @@ footer p { margin: 4px 0; max-width: 80ch; }
       const inner = bySchool.map(([k, l, x]) => `<h4 style="margin:.6rem 0 .2rem">${l} <span class="muted" style="font-weight:400">· ${x.length}</span></h4>` +
           TIER_ORDER.map(t => [t, x.filter(s => s.tier === t)]).filter(([, y]) => y.length).map(([t, y]) => `<div class="pr" style="margin-top:.3rem">${TIER_LABEL[t] || t}</div><ul style="margin:.1rem 0 .3rem;padding-left:1.1rem">${y.map(spellRow).join('')}</ul>`).join('')).join('')
         + (packs.length ? `<h4 style="margin:.8rem 0 .2rem">Where the pack spells come from</h4><ul style="margin:0;padding-left:1.1rem">${packs.map(n => { const pk = PACK[n]; return `<li><strong>${esc(n)}</strong> (${esc(pk.author)}): ${pk.where ? esc(pk.where) : 'see the mod page.'}${pk.url ? ` <a href="${esc(pk.url)}" target="_blank" rel="noopener">Mod page</a>` : ''}</li>`; }).join('')}</ul>` : '')
-        + (d.group === 'Core' ? '<p class="pr" style="margin-top:.6rem">Odin sells these through the usual court wizards and College vendors: Adept tomes appear once the school reaches about 40, Expert at 65, and Master spells come from the College ritual quests at 90.</p>' : '');
+        + (d.packs.includes('Odin') ? '<p class="pr" style="margin-top:.6rem">Odin\'s spells here (the ones without a pack tag) are sold by the usual court wizards and College vendors: Adept tomes appear once the school reaches about 40, Expert at 65, and Master spells come from the College ritual quests at 90.</p>' : '');
       return `<div class="perk${v ? ' taken' : ''}" style="display:block"><div style="display:flex;gap:1rem;justify-content:space-between;align-items:flex-start"><div>
-        <div class="pn">${esc(d.name)}${d.group === 'Core' ? '<span class="tagd">Odin</span>' : ''}${schools.map(([k]) => planned(k) ? `<span class="tagd fit">${esc(SK[k].name)} planned</span>` : '').join('')}</div>
+        <div class="pn">${esc(d.name)}${d.perkTree && d.perkTree.pick !== 'minor' ? `<span class="tagd">${esc(TREE_TAG[d.perkTree.pick])}</span>` : ''}${schools.map(([k]) => planned(k) ? `<span class="tagd fit">${esc(SK[k].name)} planned</span>` : '').join('')}</div>
         <div class="pe">${esc(d.blurb)}</div>
         <div class="pr">${schools.map(([, l]) => l).join(', ')} · ${sp.length} spell${sp.length === 1 ? '' : 's'}${packs.length ? ` · ${packs.length} pack${packs.length === 1 ? '' : 's'}` : ''}</div>
         ${d.also ? `<div class="pr">Also fits: ${esc(d.also)}</div>` : ''}
+        ${d.perkTree ? `<div class="pr">Destruction perks: ${esc(d.perkTree.text)}</div>` : ''}
         ${issues.map(t => `<div class="pw">${esc(t)}</div>`).join('')}</div>
         <div class="ranks"><label class="rank"><span class="rl">How much</span><select class="${v ? 'on' : ''}" id="sp-${d.id}" data-spell="${d.id}" aria-label="${esc(d.name)}: how much this character uses it">
           <option value="">Not used</option>${USE_LEVELS.map(t => `<option value="${t}"${cur === t ? ' selected' : ''}>${USE_LABEL[t]}</option>`).join('')}</select></label></div></div>
         ${fold(`disc-${d.id}`, q && shown.length !== sp.length ? `Matching spells` : `Spells in ${d.name}`, inner, { count: shown.length, open: false, force: !!q && shown.length !== sp.length, cls: 'sub-fold' })}</div>`;
     };
-    const groups = [['Core', 'Core schools'], ['Specialty', 'Specialties']].map(([k, l]) => [k, l, list.filter(d => d.group === k)]).filter(([, , x]) => x.length);
+    const groups = [['Specialty', 'Specialties'], ['Utility', 'Utility']].map(([k, l]) => [k, l, list.filter(d => d.group === k)]).filter(([, , x]) => x.length);
     $('spellList').innerHTML = groups.length ? groups.map(([k, l, items]) => fold(`discgrp-${k}`, l, `<div class="perks">${items.map(card).join('')}</div>`,
         { count: items.length, chosen: items.filter(d => state.spells[d.id]).length, open: true, force: !!q || spellFilter !== 'all' })).join('')
       : `<div class="box"><p class="muted" style="margin:0">${q ? `Nothing matches "${esc(q)}".` : 'No disciplines in use yet. Pick some from All.'}</p></div>`;

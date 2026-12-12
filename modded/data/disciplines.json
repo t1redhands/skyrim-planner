@@ -1,378 +1,11 @@
 {
- "note": "Disciplines follow the magic specialties in the modlist class report. A spell can belong to more than one.",
+ "note": "Disciplines follow the magic specialties in the modlist class report, with Odin's spells spread across them and a Utility discipline for general-use spells. A spell can belong to more than one.",
  "disciplines": [
-  {
-   "id": "core-destruction",
-   "name": "Core Destruction",
-   "group": "Core",
-   "blurb": "Odin's rebalanced fire, frost and shock, with its cloaks, runes, walls and elemental strikes.",
-   "also": "",
-   "spells": [
-    "flames",
-    "frostbite",
-    "sparks",
-    "firebolt",
-    "ice-spike",
-    "lightning-bolt",
-    "odin-taldam-s-scorcher",
-    "odin-arctic-blast",
-    "odin-lightning-grasp",
-    "fire-rune",
-    "frost-rune",
-    "lightning-rune",
-    "fireball",
-    "ice-storm",
-    "chain-lightning",
-    "odin-firehand",
-    "odin-frosthand",
-    "odin-stormhand",
-    "odin-flame-darts",
-    "odin-ice-shards",
-    "odin-charged-storm",
-    "odin-blazing-strikes",
-    "odin-freezing-strikes",
-    "odin-shocking-strikes",
-    "flame-cloak",
-    "frost-cloak",
-    "lightning-cloak",
-    "whirlwind-cloak",
-    "incinerate",
-    "icy-spear",
-    "thunderbolt",
-    "odin-wildfire",
-    "odin-arctic-frost",
-    "odin-thundering-grasp",
-    "wall-of-flames",
-    "wall-of-frost",
-    "wall-of-storms",
-    "odin-firebloom",
-    "odin-frostbloom",
-    "odin-shockbloom",
-    "odin-flame-tempest",
-    "odin-black-winter",
-    "lightning-storm",
-    "fire-storm",
-    "blizzard",
-    "odin-lightning-fury",
-    "choking-grasp",
-    "elemental-flare",
-    "elemental-bolt",
-    "freeze",
-    "ignite",
-    "strangulation",
-    "elemental-burst",
-    "hangmans-noose",
-    "elemental-blast",
-    "maras-wrath",
-    "touch-of-death",
-    "unbounded-flames",
-    "unbounded-freezing",
-    "unbounded-storms",
-    "arniels-convection",
-    "vampiric-drain"
-   ],
-   "schools": [
-    "destruction"
-   ],
-   "packs": [
-    "Odin",
-    "Vanilla"
-   ]
-  },
-  {
-   "id": "core-restoration",
-   "name": "Core Restoration",
-   "group": "Core",
-   "blurb": "Odin's healing, wards, sun and anti-undead spells, plus its poison and life-drain additions.",
-   "also": "",
-   "spells": [
-    "healing",
-    "lesser-ward",
-    "odin-spider-touch",
-    "fast-healing",
-    "healing-hands",
-    "steadfast-ward",
-    "sun-fire",
-    "turn-lesser-undead",
-    "odin-viperbolt",
-    "odin-shield-of-daybreak",
-    "odin-slay-living",
-    "odin-troll-s-blood",
-    "odin-blood-gift",
-    "odin-balyna-s-balm",
-    "heal-other",
-    "greater-ward",
-    "vampires-bane",
-    "turn-undead",
-    "odin-black-hand",
-    "odin-poison-strikes",
-    "odin-hallowed-strikes",
-    "odin-rilm-s-cure",
-    "odin-blood-transfer",
-    "stendarrs-aura",
-    "odin-viperblast",
-    "poison-rune",
-    "grand-healing",
-    "odin-sun-storm",
-    "turn-greater-undead",
-    "odin-toxic-cloud",
-    "odin-accelerated-decay",
-    "circle-of-protection",
-    "odin-circle-of-death",
-    "odin-shield-of-sanctuary",
-    "odin-energy-leech",
-    "odin-strength-leech",
-    "odin-radiate-energies",
-    "odin-enervate",
-    "odin-mara-s-embrace",
-    "odin-purifying-dawn",
-    "bane-of-the-undead",
-    "odin-poison-nova",
-    "odin-splendor",
-    "necromantic-healing",
-    "close-wounds",
-    "heal-undead",
-    "repel-lesser-undead",
-    "repel-undead",
-    "guardian-circle"
-   ],
-   "schools": [
-    "restoration"
-   ],
-   "packs": [
-    "Odin",
-    "Vanilla"
-   ]
-  },
-  {
-   "id": "core-alteration",
-   "name": "Core Alteration",
-   "group": "Core",
-   "blurb": "Odin's armor spells, paralysis, telekinesis, detection and utility magic.",
-   "also": "",
-   "spells": [
-    "oakflesh",
-    "odin-feet-of-notorgo",
-    "odin-alarm",
-    "candlelight",
-    "stoneflesh",
-    "odin-reynos-fins",
-    "odin-ease-burden",
-    "odin-slowfall",
-    "odin-haste-mount",
-    "odin-latch-crack",
-    "magelight",
-    "odin-alter-body",
-    "odin-gonar-s-greed",
-    "ironflesh",
-    "odin-web",
-    "odin-corrosion",
-    "odin-vulnerability",
-    "odin-resist-elements",
-    "waterbreathing",
-    "odin-orc-strength",
-    "odin-barricade",
-    "detect-life",
-    "telekinesis",
-    "odin-force-bolt",
-    "ash-shell",
-    "odin-enfeeble",
-    "transmute",
-    "equilibrium",
-    "ebonyflesh",
-    "paralyze",
-    "odin-leaguestep",
-    "odin-ekash-s-locksplitter",
-    "odin-deep-storage",
-    "odin-fabricate-object",
-    "detect-dead",
-    "odin-ocato-s-spell-trigger",
-    "odin-dire-corrosion",
-    "odin-dire-vulnerability",
-    "odin-dazzling-flash",
-    "ash-rune",
-    "dragonhide",
-    "mass-paralysis",
-    "odin-control-weather",
-    "odin-milestones",
-    "teleport-pet-arachnia",
-    "teleport-pet-bone-wolf",
-    "teleport-pet-demented-elytra-nymph",
-    "teleport-pet-dwarven-mudcrab",
-    "teleport-pet-hilda",
-    "teleport-pet-manic-elytra-nymph",
-    "teleport-pet-nix-hound",
-    "teleport-pet-skritch",
-    "teleport-pet-sweet-roll",
-    "teleport-pet-thistle",
-    "master-transmute",
-    "paralysis-rune",
-    "telekinesis-arrows"
-   ],
-   "schools": [
-    "alteration"
-   ],
-   "packs": [
-    "Odin",
-    "Vanilla"
-   ]
-  },
-  {
-   "id": "core-illusion",
-   "name": "Core Illusion",
-   "group": "Core",
-   "blurb": "Odin's calm, fear, frenzy and rally spells, invisibility, and mind runes.",
-   "also": "",
-   "spells": [
-    "fury",
-    "courage",
-    "odin-crying-eye",
-    "clairvoyance",
-    "calm",
-    "fear",
-    "odin-command",
-    "odin-simulacrum",
-    "odin-hush",
-    "muffle",
-    "odin-tevral-s-sensor",
-    "frenzy",
-    "rally",
-    "odin-greater-simulacrum",
-    "odin-mute",
-    "odin-discordant-wail",
-    "odin-captivate",
-    "odin-expose-weakness",
-    "odin-calming-rune",
-    "odin-fear-rune",
-    "frenzy-rune",
-    "odin-command-rune",
-    "pacify",
-    "rout",
-    "odin-dominate",
-    "odin-shadow-legion",
-    "odin-wizard-rend",
-    "odin-purge-magic",
-    "odin-dirge",
-    "invisibility",
-    "odin-cloak-other",
-    "odin-expose-spirit",
-    "harmony",
-    "mayhem",
-    "hysteria",
-    "odin-propaganda",
-    "call-to-arms",
-    "odin-death-howl",
-    "odin-shadow-weave",
-    "odin-vanish",
-    "orums-aquatic-escape",
-    "fenriks-welcome",
-    "vision-of-the-tenth-eye"
-   ],
-   "schools": [
-    "illusion"
-   ],
-   "packs": [
-    "Odin",
-    "Vanilla"
-   ]
-  },
-  {
-   "id": "core-conjuration",
-   "name": "Core Conjuration",
-   "group": "Core",
-   "blurb": "Odin's atronachs, daedra, undead, familiars and bound weapons, with summons that scale with your level.",
-   "also": "",
-   "spells": [
-    "bound-sword",
-    "bound-dagger",
-    "conjure-familiar",
-    "odin-reanimate-lesser-corpse",
-    "bound-battleaxe",
-    "conjure-flame-atronach",
-    "odin-conjure-clannfear",
-    "reanimate-corpse",
-    "soul-trap",
-    "odin-entropic-life",
-    "odin-power-of-the-master",
-    "conjure-boneman",
-    "flaming-familiar",
-    "odin-exhume-wolf",
-    "bound-bow",
-    "conjure-frost-atronach",
-    "odin-conjure-daedroth",
-    "odin-conjure-feline-familiar",
-    "odin-conjure-gloom-wraith",
-    "banish-daedra",
-    "odin-reanimate-greater-corpse",
-    "odin-soul-harvest",
-    "odin-entropic-armor",
-    "conjure-mistman",
-    "conjure-seeker",
-    "odin-conjure-sanctified-wraith",
-    "conjure-ash-spawn",
-    "conjure-storm-atronach",
-    "conjure-dremora-lord",
-    "odin-conjure-houndmaster",
-    "odin-conjure-ursine-familiar",
-    "odin-conjure-dread-shade",
-    "command-daedra",
-    "expel-daedra",
-    "dread-zombie",
-    "odin-soul-cloak",
-    "odin-entropic-power",
-    "conjure-wrathman",
-    "conjure-ash-guardian",
-    "flame-thrall",
-    "frost-thrall",
-    "storm-thrall",
-    "odin-daedric-thrall",
-    "odin-conjure-kyrkrim",
-    "dead-thrall",
-    "conjure-skeleton-minion",
-    "conjure-undying-ghost",
-    "conjure-zombie",
-    "raise-zombie",
-    "conjure-foul-zombie",
-    "conjure-haunting-spirit",
-    "conjure-skeleton-marksman",
-    "soul-split",
-    "summon-arvak",
-    "summon-daedric-horse",
-    "banish-undead",
-    "bound-quiver",
-    "conjure-dark-seducer-archer",
-    "conjure-dark-seducer-warrior",
-    "conjure-golden-saint-archer",
-    "conjure-golden-saint-warrior",
-    "conjure-putrid-zombie",
-    "conjure-skeleton-champion",
-    "conjure-tomb-guardian",
-    "necromancers-ritual",
-    "revenant",
-    "conjure-ayleid-lich",
-    "conjure-cursed-spectre",
-    "conjure-malignant-zombie",
-    "conjure-skeleton-warlock",
-    "pride-of-hirstaang",
-    "conjure-ancient-deathpriest",
-    "conjure-bone-colossus",
-    "conjure-staada",
-    "summon-arniels-shade",
-    "summon-unbound-dremora"
-   ],
-   "schools": [
-    "conjuration"
-   ],
-   "packs": [
-    "Odin",
-    "Vanilla"
-   ]
-  },
   {
    "id": "evoker",
    "name": "Evoker",
    "group": "Specialty",
-   "blurb": "Commands the raw elements from robes: fire that slows attacks, cosmic fire, frost spirits, Molag Bal's cold fire, lingering shock, and Natura's stone, water and wind.",
+   "blurb": "Commands the raw elements: Odin's fire, frost and shock (streams, bolts, runes, cloaks, walls and blooms), plus fire that slows attacks, cosmic fire, frost spirits, Molag Bal's cold fire, lingering shock, and Natura's stone, water and wind.",
    "also": "Vokrii's Sorcerer's Robes makes spells 25% stronger without armor, and Wade In Water rewards fighting on ground that suits your element.",
    "spells": [
     "arclight-arclight-sparks",
@@ -500,26 +133,92 @@
     "frostbitten-dreams-colors-of-nightmare",
     "frostbitten-dreams-aura-of-dark-dreams",
     "frostbitten-dreams-midnight-globe",
-    "frostbitten-dreams-mind-terror"
+    "frostbitten-dreams-mind-terror",
+    "flames",
+    "frostbite",
+    "sparks",
+    "firebolt",
+    "ice-spike",
+    "lightning-bolt",
+    "odin-taldam-s-scorcher",
+    "odin-arctic-blast",
+    "odin-lightning-grasp",
+    "fire-rune",
+    "frost-rune",
+    "lightning-rune",
+    "fireball",
+    "ice-storm",
+    "chain-lightning",
+    "odin-firehand",
+    "odin-frosthand",
+    "odin-stormhand",
+    "odin-flame-darts",
+    "odin-ice-shards",
+    "odin-charged-storm",
+    "flame-cloak",
+    "frost-cloak",
+    "lightning-cloak",
+    "whirlwind-cloak",
+    "incinerate",
+    "icy-spear",
+    "thunderbolt",
+    "odin-wildfire",
+    "odin-arctic-frost",
+    "odin-thundering-grasp",
+    "wall-of-flames",
+    "wall-of-frost",
+    "wall-of-storms",
+    "odin-firebloom",
+    "odin-frostbloom",
+    "odin-shockbloom",
+    "odin-flame-tempest",
+    "odin-black-winter",
+    "lightning-storm",
+    "fire-storm",
+    "blizzard",
+    "odin-lightning-fury",
+    "elemental-flare",
+    "elemental-bolt",
+    "freeze",
+    "ignite",
+    "elemental-burst",
+    "elemental-blast",
+    "maras-wrath",
+    "unbounded-flames",
+    "unbounded-freezing",
+    "unbounded-storms",
+    "arniels-convection",
+    "odin-vulnerability",
+    "odin-dire-vulnerability"
    ],
    "schools": [
     "destruction",
-    "illusion"
+    "illusion",
+    "alteration"
    ],
    "packs": [
     "Natura",
+    "Odin",
     "Vulcano",
     "Arclight",
     "Flames of Coldharbour",
+    "Vanilla",
     "Frostbitten Dreams Magic",
     "Winter Wonderland Magic"
-   ]
+   ],
+   "perkTree": {
+    "pick": "both",
+    "vokrii": 92,
+    "ascension": 48,
+    "unknown": 17,
+    "text": "Both trees, split by element. Its Destruction spells: 92 fire, frost or shock spells (Arclight, Odin, Vulcano and Winter Wonderland) that Vokrii's Augmented perks and their branches boost; 48 Natura spells that Ascension's Raw Power, Aspection and Execution boost; 17 from Flames of Coldharbour and Odin that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
+   }
   },
   {
    "id": "entropist",
    "name": "Entropist",
    "group": "Specialty",
-   "blurb": "Wins slowly with poison, decay and crippling effects: Apocrypha poisons that slow, poison wind, bleeding stone, necrotic fire that weakens weapons, shadow drains and sound that disarms.",
+   "blurb": "Wins slowly with poison, decay and crippling effects: Odin's poisons, leeches and armor-melting curses, Apocrypha poisons that slow, poison wind, bleeding stone, necrotic fire that weakens weapons, shadow drains and sound that disarms.",
    "also": "Immersive Illusion Spells (Brain Fog, Weariness), Ascension 2's Aspection perk, Apothecary poisons and Toxic Toss carry the theme; Wintersun's Peryite and Namira bring disease.",
    "spells": [
     "abyss-shadow-drain",
@@ -612,27 +311,57 @@
     "sonic-resona",
     "sonic-reverbra",
     "sonic-novasphere",
-    "sonic-mega-reverbra"
+    "sonic-mega-reverbra",
+    "odin-spider-touch",
+    "odin-viperbolt",
+    "odin-black-hand",
+    "odin-viperblast",
+    "poison-rune",
+    "odin-toxic-cloud",
+    "odin-poison-nova",
+    "odin-accelerated-decay",
+    "odin-slay-living",
+    "odin-circle-of-death",
+    "odin-enervate",
+    "odin-energy-leech",
+    "odin-strength-leech",
+    "odin-corrosion",
+    "odin-dire-corrosion",
+    "odin-enfeeble",
+    "odin-vulnerability",
+    "odin-dire-vulnerability",
+    "odin-discordant-wail",
+    "odin-dirge",
+    "odin-death-howl"
    ],
    "schools": [
     "destruction",
     "restoration",
-    "alteration"
+    "alteration",
+    "illusion"
    ],
    "packs": [
     "Abyss",
+    "Odin",
     "Necrom",
     "Desecration",
     "Natura",
     "Abyssal Wind Magic",
     "Sonic Magic"
-   ]
+   ],
+   "perkTree": {
+    "pick": "ascension",
+    "vokrii": 0,
+    "ascension": 51,
+    "unknown": 15,
+    "text": "Ascension 2. Its Destruction spells: 51 Abyss, Desecration and Natura spells that Ascension's Raw Power, Aspection and Execution boost; 15 from Abyssal Wind and Sonic that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
+   }
   },
   {
    "id": "warlock",
    "name": "Warlock",
    "group": "Specialty",
-   "blurb": "Power from blood, bargains and forbidden sources: Bloodmoon's bleeding wounds and Blood Anomalies, Molag Bal's cold fire, Hermaeus Mora's Apocrypha and Vaermina's nightmares.",
+   "blurb": "Power from blood, bargains and forbidden sources: Odin's life-draining grasps and leeches, Bloodmoon's bleeding wounds and Blood Anomalies, Molag Bal's cold fire, Hermaeus Mora's Apocrypha and Vaermina's nightmares.",
    "also": "Sacrilege gives vampires blood spells, Ascension 2's Forbidden Power trades Health for Destruction damage, and Wintersun lets you serve a Prince. Extended Encounters' Vigilants hunt Daedra worshippers.",
    "spells": [
     "vampiric-drain",
@@ -701,7 +430,14 @@
     "frostbitten-dreams-colors-of-nightmare",
     "frostbitten-dreams-aura-of-dark-dreams",
     "frostbitten-dreams-midnight-globe",
-    "frostbitten-dreams-mind-terror"
+    "frostbitten-dreams-mind-terror",
+    "choking-grasp",
+    "hangmans-noose",
+    "strangulation",
+    "touch-of-death",
+    "odin-energy-leech",
+    "odin-strength-leech",
+    "odin-enervate"
    ],
    "schools": [
     "destruction",
@@ -714,14 +450,22 @@
     "Necrom",
     "Flames of Coldharbour",
     "Frostbitten Dreams Magic",
-    "Vanilla"
-   ]
+    "Vanilla",
+    "Odin"
+   ],
+   "perkTree": {
+    "pick": "ascension",
+    "vokrii": 0,
+    "ascension": 17,
+    "unknown": 21,
+    "text": "Ascension 2. Its Destruction spells: 17 Bloodmoon spells that Ascension's Raw Power, Aspection and Execution boost; 21 from Flames of Coldharbour and Odin that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
+   }
   },
   {
    "id": "shadowmancer",
    "name": "Shadowmancer",
    "group": "Specialty",
-   "blurb": "Dark magic from the shadows: Abyss's shadow spells strip magic resistance and call a Shadow Wolf and atronachs, Desecration's necrotic fire saps strength, and Necrotic blows up the fallen.",
+   "blurb": "Dark magic from the shadows: Odin's invisibility, muffling and sneak-attack curses, Abyss's shadow spells that strip magic resistance and call a Shadow Wolf and atronachs, Desecration's necrotic fire, and Necrotic's corpse explosions.",
    "also": "Vokrii's Shadowcaster and Quiet Casting, Magic Sneak Attacks and Goetia's sneak-casting animations.",
    "spells": [
     "abyss-shadow-drain",
@@ -780,7 +524,21 @@
     "desecration-necrotic-fire-body",
     "necrotic-corpse-explosion",
     "necrotic-vile-corpse-explosion",
-    "necrotic-devastating-corpse-explosion"
+    "necrotic-devastating-corpse-explosion",
+    "odin-crying-eye",
+    "muffle",
+    "odin-expose-weakness",
+    "odin-expose-spirit",
+    "invisibility",
+    "odin-cloak-other",
+    "odin-shadow-weave",
+    "odin-vanish",
+    "orums-aquatic-escape",
+    "fenriks-welcome",
+    "odin-shadow-legion",
+    "odin-hush",
+    "odin-mute",
+    "odin-wizard-rend"
    ],
    "schools": [
     "destruction",
@@ -790,14 +548,23 @@
    "packs": [
     "Abyss",
     "Desecration",
-    "Necrotic"
-   ]
+    "Odin",
+    "Necrotic",
+    "Vanilla"
+   ],
+   "perkTree": {
+    "pick": "ascension",
+    "vokrii": 0,
+    "ascension": 35,
+    "unknown": 0,
+    "text": "Ascension 2. Its Destruction spells: 35 Abyss and Desecration spells that Ascension's Raw Power, Aspection and Execution boost."
+   }
   },
   {
    "id": "lightbringer",
    "name": "Lightbringer",
    "group": "Specialty",
-   "blurb": "Turns sun and moon against the undead and the Daedra: Inquisition's holy weapons, Odin's sun spells, Lunaris's moonlight and Stellaris's cosmic healing.",
+   "blurb": "Turns sun and moon against the undead and the Daedra, and keeps allies standing: Odin's sun spells, turn-undead circles and great heals, Inquisition's holy weapons, Lunaris's moonlight and Stellaris's cosmic healing.",
    "also": "Vokrii's Sun's Judgment, Rebuke Undead and Necromage; Wintersun's Divines.",
    "spells": [
     "sun-fire",
@@ -869,25 +636,45 @@
     "inquisition-holy-warhammer",
     "inquisition-holy-bow",
     "inquisition-retaliation",
-    "inquisition-lay-on-hands"
+    "inquisition-lay-on-hands",
+    "maras-wrath",
+    "grand-healing",
+    "odin-mara-s-embrace",
+    "circle-of-protection",
+    "guardian-circle",
+    "odin-shield-of-sanctuary",
+    "odin-radiate-energies",
+    "courage",
+    "rally",
+    "call-to-arms",
+    "odin-purge-magic"
    ],
    "schools": [
     "restoration",
-    "conjuration"
+    "conjuration",
+    "illusion",
+    "destruction"
    ],
    "packs": [
     "Stellaris",
-    "Lunaris",
     "Odin",
+    "Lunaris",
     "Inquisition",
     "Vanilla"
-   ]
+   ],
+   "perkTree": {
+    "pick": "minor",
+    "vokrii": 1,
+    "ascension": 0,
+    "unknown": 0,
+    "text": "Either; only a few Destruction spells here, so Destruction perks are optional. Its Destruction spells: 1 fire, frost or shock spell (Odin) that Vokrii's Augmented perks and their branches boost."
+   }
   },
   {
    "id": "illusionist",
    "name": "Illusionist",
    "group": "Specialty",
-   "blurb": "Fights with the mind: sound that disarms and stuns, Vaermina's nightmares, and Natura's evasion and wild-hunt auras, on top of core Illusion.",
+   "blurb": "Fights with the mind and holds foes in place: Odin's calm, fear, frenzy and command spells, illusions and their runes, Alteration's paralysis, ash and force spells, sound that disarms and stuns, Vaermina's nightmares, and Natura's evasion and wild-hunt auras.",
    "also": "Immersive Illusion Spells adds 15+ trickery and control spells (not listed here); Vokrii's Animage, Terror, Mind Thrall and Quiet Casting push it further.",
    "spells": [
     "natura-elusive",
@@ -910,18 +697,74 @@
     "sonic-resona",
     "sonic-reverbra",
     "sonic-novasphere",
-    "sonic-mega-reverbra"
+    "sonic-mega-reverbra",
+    "fury",
+    "courage",
+    "odin-crying-eye",
+    "calm",
+    "fear",
+    "odin-command",
+    "odin-simulacrum",
+    "odin-hush",
+    "frenzy",
+    "rally",
+    "odin-greater-simulacrum",
+    "odin-mute",
+    "odin-discordant-wail",
+    "odin-expose-weakness",
+    "odin-calming-rune",
+    "odin-fear-rune",
+    "frenzy-rune",
+    "odin-command-rune",
+    "pacify",
+    "rout",
+    "odin-dominate",
+    "odin-shadow-legion",
+    "odin-wizard-rend",
+    "odin-purge-magic",
+    "odin-dirge",
+    "invisibility",
+    "odin-cloak-other",
+    "odin-expose-spirit",
+    "harmony",
+    "mayhem",
+    "hysteria",
+    "odin-propaganda",
+    "call-to-arms",
+    "odin-death-howl",
+    "odin-shadow-weave",
+    "odin-vanish",
+    "orums-aquatic-escape",
+    "fenriks-welcome",
+    "paralyze",
+    "mass-paralysis",
+    "paralysis-rune",
+    "odin-force-bolt",
+    "ash-shell",
+    "ash-rune",
+    "odin-web",
+    "odin-barricade",
+    "odin-dazzling-flash"
    ],
    "schools": [
     "illusion",
-    "destruction",
-    "alteration"
+    "alteration",
+    "destruction"
    ],
    "packs": [
+    "Odin",
     "Natura",
     "Frostbitten Dreams Magic",
-    "Sonic Magic"
-   ]
+    "Sonic Magic",
+    "Vanilla"
+   ],
+   "perkTree": {
+    "pick": "minor",
+    "vokrii": 0,
+    "ascension": 0,
+    "unknown": 4,
+    "text": "Either; only a few Destruction spells here, so Destruction perks are optional. Its Destruction spells: 4 from Sonic that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
+   }
   },
   {
    "id": "astromancer",
@@ -1018,7 +861,14 @@
     "Astral Magic 2",
     "Wish Magic",
     "Constellation Magic"
-   ]
+   ],
+   "perkTree": {
+    "pick": "ascension",
+    "vokrii": 0,
+    "ascension": 17,
+    "unknown": 12,
+    "text": "Ascension 2. Its Destruction spells: 17 Arcane spells that Ascension's Raw Power, Aspection and Execution boost; 12 from Astral and Constellation that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
+   }
   },
   {
    "id": "druid",
@@ -1174,13 +1024,20 @@
    "packs": [
     "Natura",
     "Odin"
-   ]
+   ],
+   "perkTree": {
+    "pick": "ascension",
+    "vokrii": 0,
+    "ascension": 48,
+    "unknown": 0,
+    "text": "Ascension 2. Its Destruction spells: 48 Natura spells that Ascension's Raw Power, Aspection and Execution boost."
+   }
   },
   {
    "id": "necromancer",
    "name": "Necromancer",
    "group": "Specialty",
-   "blurb": "Raises and commands the dead: Odin's long-lasting reanimation and skeletons, and Necrotic's corpse explosions, sacrifices and undead-empowering shards.",
+   "blurb": "Raises and commands the dead: Odin's long-lasting reanimation, skeletons and soul trapping, and Necrotic's corpse explosions, sacrifices and undead-empowering shards.",
    "also": "Bonebound, Flesh Colossus, Vokrii's Necromancy perk, Gallows Hall and Undeath Remastered's lich path. NPCs React to Necromancy means raising the dead in town has consequences.",
    "spells": [
     "odin-reanimate-lesser-corpse",
@@ -1235,7 +1092,14 @@
     "necrotic-conjure-necrotic-spirit-deathlord",
     "necrotic-convocation",
     "necrotic-necrofication",
-    "necrotic-necropolis"
+    "necrotic-necropolis",
+    "odin-blood-gift",
+    "odin-blood-transfer",
+    "soul-trap",
+    "odin-soul-harvest",
+    "odin-soul-cloak",
+    "soul-split",
+    "summon-arvak"
    ],
    "schools": [
     "conjuration",
@@ -1245,7 +1109,8 @@
     "Necrotic",
     "Vanilla",
     "Odin"
-   ]
+   ],
+   "perkTree": null
   },
   {
    "id": "elementalist",
@@ -1277,7 +1142,8 @@
     "natura-call-water-monarch",
     "natura-call-wind-monarch",
     "arcane-conjure-arcane-atronach",
-    "arcane-conjure-arcane-monarch"
+    "arcane-conjure-arcane-monarch",
+    "flaming-familiar"
    ],
    "schools": [
     "conjuration"
@@ -1291,7 +1157,8 @@
     "Flames of Coldharbour",
     "Vulcano",
     "Arcane"
-   ]
+   ],
+   "perkTree": null
   },
   {
    "id": "spiritcaller",
@@ -1324,7 +1191,8 @@
     "necrotic-conjure-necrotic-spirit-soldier",
     "necrotic-grand-corpse-sacrifice",
     "necrotic-conjure-necrotic-spirit-deathlord",
-    "necrotic-necropolis"
+    "necrotic-necropolis",
+    "odin-power-of-the-master"
    ],
    "schools": [
     "conjuration"
@@ -1334,7 +1202,8 @@
     "Odin",
     "Vanilla",
     "Natura"
-   ]
+   ],
+   "perkTree": null
   },
   {
    "id": "daedric",
@@ -1369,7 +1238,8 @@
    "packs": [
     "Odin",
     "Vanilla"
-   ]
+   ],
+   "perkTree": null
   },
   {
    "id": "beastcaller",
@@ -1407,7 +1277,8 @@
     "natura-aspect-of-the-frost-wyrm",
     "natura-aspect-of-the-shock-wyrm",
     "winter-wonderland-ice-fox-spirit",
-    "abyssal-wind-summon-falling-star-thresher"
+    "abyssal-wind-summon-falling-star-thresher",
+    "pride-of-hirstaang"
    ],
    "schools": [
     "conjuration",
@@ -1420,8 +1291,10 @@
     "Stellaris",
     "Vulcano",
     "Winter Wonderland Magic",
-    "Abyssal Wind Magic"
-   ]
+    "Abyssal Wind Magic",
+    "Vanilla"
+   ],
+   "perkTree": null
   },
   {
    "id": "binder",
@@ -1462,7 +1335,8 @@
     "Inquisition",
     "Odin",
     "Vanilla"
-   ]
+   ],
+   "perkTree": null
   },
   {
    "id": "runeblade",
@@ -1494,11 +1368,16 @@
     "runemaster-stunning-strike",
     "runemaster-spectral-slash",
     "runemaster-baleful-glow",
-    "runemaster-havoc"
+    "runemaster-havoc",
+    "odin-shield-of-daybreak",
+    "odin-shield-of-sanctuary",
+    "telekinesis-arrows",
+    "odin-ocato-s-spell-trigger"
    ],
    "schools": [
     "destruction",
-    "restoration"
+    "restoration",
+    "alteration"
    ],
    "packs": [
     "Runemaster Magic",
@@ -1512,8 +1391,109 @@
     "Vulcano",
     "Necrom",
     "Bloodmoon",
-    "Arcane"
-   ]
+    "Arcane",
+    "Vanilla"
+   ],
+   "perkTree": {
+    "pick": "unknown",
+    "vokrii": 3,
+    "ascension": 0,
+    "unknown": 9,
+    "text": "Unclear: neither tree is confirmed for most of these spells. Its Destruction spells: 3 fire, frost or shock spells (Odin) that Vokrii's Augmented perks and their branches boost; 9 from Runemaster that neither tree is confirmed to boost (Vokrii's Raw Power covers non-elemental Destruction, which may include them)."
+   }
+  },
+  {
+   "id": "utility",
+   "name": "Utility",
+   "group": "Utility",
+   "blurb": "The general-use spells nearly every character picks up: basic healing and wards, the Flesh armor spells, light, detection, locks, carrying and travel, plus a starter attack in each element. Odin's versions throughout.",
+   "also": "Mostly Restoration and Alteration, the schools most characters dabble in; no perks are needed to get good use out of these.",
+   "spells": [
+    "flames",
+    "frostbite",
+    "sparks",
+    "healing",
+    "fast-healing",
+    "healing-hands",
+    "close-wounds",
+    "heal-other",
+    "odin-balyna-s-balm",
+    "odin-troll-s-blood",
+    "odin-rilm-s-cure",
+    "lesser-ward",
+    "steadfast-ward",
+    "greater-ward",
+    "grand-healing",
+    "odin-splendor",
+    "odin-captivate",
+    "clairvoyance",
+    "muffle",
+    "odin-tevral-s-sensor",
+    "vision-of-the-tenth-eye",
+    "soul-trap",
+    "summon-daedric-horse",
+    "summon-arvak",
+    "oakflesh",
+    "odin-feet-of-notorgo",
+    "odin-alarm",
+    "candlelight",
+    "stoneflesh",
+    "odin-reynos-fins",
+    "odin-ease-burden",
+    "odin-slowfall",
+    "odin-haste-mount",
+    "odin-latch-crack",
+    "magelight",
+    "odin-alter-body",
+    "odin-gonar-s-greed",
+    "ironflesh",
+    "odin-resist-elements",
+    "waterbreathing",
+    "odin-orc-strength",
+    "detect-life",
+    "telekinesis",
+    "transmute",
+    "equilibrium",
+    "ebonyflesh",
+    "odin-leaguestep",
+    "odin-ekash-s-locksplitter",
+    "odin-deep-storage",
+    "odin-fabricate-object",
+    "detect-dead",
+    "odin-ocato-s-spell-trigger",
+    "dragonhide",
+    "odin-control-weather",
+    "odin-milestones",
+    "teleport-pet-arachnia",
+    "teleport-pet-bone-wolf",
+    "teleport-pet-demented-elytra-nymph",
+    "teleport-pet-dwarven-mudcrab",
+    "teleport-pet-hilda",
+    "teleport-pet-manic-elytra-nymph",
+    "teleport-pet-nix-hound",
+    "teleport-pet-skritch",
+    "teleport-pet-sweet-roll",
+    "teleport-pet-thistle",
+    "master-transmute"
+   ],
+   "schools": [
+    "alteration",
+    "restoration",
+    "illusion",
+    "destruction",
+    "conjuration"
+   ],
+   "packs": [
+    "Odin",
+    "Vanilla"
+   ],
+   "perkTree": {
+    "pick": "minor",
+    "vokrii": 3,
+    "ascension": 0,
+    "unknown": 0,
+    "text": "Either; only a few Destruction spells here, so Destruction perks are optional. Its Destruction spells: 3 fire, frost or shock spells (Odin) that Vokrii's Augmented perks and their branches boost."
+   }
   }
  ]
 }
