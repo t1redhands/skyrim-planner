@@ -9,10 +9,9 @@
    "Spell merchants sell a random selection. Many more are fixed loot, often tucked among rolls of paper."
   ],
   "spiders": [
-   "Dragonborn only. Spider scrolls are thrown, not cast, use no Magicka, and work once each.",
-   "Made at the Imbuing Chamber in White Ridge Barrow on Solstheim, from albino spider pods.",
-   "Albino spider pods come from a respawning albino spider egg just south of Bloodskal Barrow, near a shrine to Kynareth.",
-   "Elemental spider recipes that include a flawless gem make six scrolls instead of three. Up to nine spiders can be out at once."
+   "Arachnomancy reworks spider scrolls: thrown, no Magicka needed, and their strength scales with your Alchemy skill. Crafting them gives a little Alchemy experience.",
+   "The Imbuing Chamber is in Harmugstahl (level 15 or higher), so there's no need to go to Solstheim. Albino spider pods come from apothecaries, from spiders and from respawning eggs in Harmugstahl; a Damaged Albino Spider Pod plus Ectoplasm makes a whole one.",
+   "Flawless gems no longer make extra spiders; any recipe has a small chance to. Up to five spiders can be out at once, and the book The Winds of Change (Companion's Insight) keeps them from being hurt."
   ]
  },
  "scrolls": [
@@ -292,87 +291,190 @@
  "spiders": [
   {
    "id": "exploding-flame-spider",
-   "name": "Exploding Flame Spider",
-   "element": "Flame",
-   "effect": "Explodes when an enemy gets too close."
-  },
-  {
-   "id": "flame-cloaked-spider",
-   "name": "Flame Cloaked Spider",
-   "element": "Flame",
-   "effect": "Burns enemies that get too close."
+   "name": "Exploding Fire Spider",
+   "element": "Fire",
+   "recipe": "Damaged Albino Spider Pod + Ruby",
+   "effect": "Explodes near enemies for 80 fire damage. Burning targets take extra damage over time."
   },
   {
    "id": "jumping-flame-spider",
-   "name": "Jumping Flame Spider",
-   "element": "Flame",
-   "effect": "Leaps at nearby enemies and explodes if it lands near them."
+   "name": "Jumping Fire Spider",
+   "element": "Fire",
+   "recipe": "Albino Spider Pod + Ruby",
+   "effect": "Leaps at enemies and explodes for 120 fire damage. Burning targets take extra damage over time."
+  },
+  {
+   "id": "flame-cloaked-spider",
+   "name": "Fire Cloaked Spider",
+   "element": "Fire",
+   "recipe": "Albino Spider Pod + Nirnroot + Flawless Ruby",
+   "effect": "Deals 16 fire damage a second to enemies nearby. Burning targets take extra damage over time."
   },
   {
    "id": "exploding-frost-spider",
    "name": "Exploding Frost Spider",
    "element": "Frost",
-   "effect": "Explodes when an enemy gets too close."
-  },
-  {
-   "id": "frost-cloaked-spider",
-   "name": "Frost Cloaked Spider",
-   "element": "Frost",
-   "effect": "Freezes enemies that get too close."
+   "recipe": "Damaged Albino Spider Pod + Sapphire",
+   "effect": "Explodes near enemies for 80 frost (Health and Stamina) damage."
   },
   {
    "id": "jumping-frost-spider",
    "name": "Jumping Frost Spider",
    "element": "Frost",
-   "effect": "Leaps at nearby enemies and explodes if it lands near them."
+   "recipe": "Albino Spider Pod + Sapphire",
+   "effect": "Leaps at enemies and explodes for 120 frost (Health and Stamina) damage."
   },
   {
-   "id": "exploding-poison-spider",
-   "name": "Exploding Poison Spider",
-   "element": "Poison",
-   "effect": "Explodes when an enemy gets too close."
-  },
-  {
-   "id": "poison-cloaked-spider",
-   "name": "Poison Cloaked Spider",
-   "element": "Poison",
-   "effect": "Poisons enemies that get too close."
-  },
-  {
-   "id": "jumping-poison-spider",
-   "name": "Jumping Poison Spider",
-   "element": "Poison",
-   "effect": "Leaps at nearby enemies and explodes if it lands near them."
+   "id": "frost-cloaked-spider",
+   "name": "Frost Cloaked Spider",
+   "element": "Frost",
+   "recipe": "Albino Spider Pod + Nirnroot + Flawless Sapphire",
+   "effect": "Deals 16 frost damage a second to enemies nearby."
   },
   {
    "id": "exploding-shock-spider",
    "name": "Exploding Shock Spider",
    "element": "Shock",
-   "effect": "Explodes when an enemy gets too close."
-  },
-  {
-   "id": "shock-cloaked-spider",
-   "name": "Shock Cloaked Spider",
-   "element": "Shock",
-   "effect": "Shocks enemies that get too close."
+   "recipe": "Damaged Albino Spider Pod + Amethyst",
+   "effect": "Explodes near enemies for 80 shock (Health and Magicka) damage."
   },
   {
    "id": "jumping-shock-spider",
    "name": "Jumping Shock Spider",
    "element": "Shock",
-   "effect": "Leaps at enemies and explodes if it lands near them."
+   "recipe": "Albino Spider Pod + Amethyst",
+   "effect": "Leaps at enemies and explodes for 120 shock (Health and Magicka) damage."
+  },
+  {
+   "id": "shock-cloaked-spider",
+   "name": "Shock Cloaked Spider",
+   "element": "Shock",
+   "recipe": "Albino Spider Pod + Nirnroot + Flawless Amethyst",
+   "effect": "Deals 16 shock damage a second to enemies nearby."
+  },
+  {
+   "id": "exploding-poison-spider",
+   "name": "Exploding Poison Spider",
+   "element": "Poison",
+   "recipe": "Damaged Albino Spider Pod + Emerald",
+   "effect": "Explodes into poison: about 12 damage a second for 10 seconds."
+  },
+  {
+   "id": "jumping-poison-spider",
+   "name": "Jumping Poison Spider",
+   "element": "Poison",
+   "recipe": "Albino Spider Pod + Emerald",
+   "effect": "Leaps and poisons: about 18 damage a second for 10 seconds."
+  },
+  {
+   "id": "poison-cloaked-spider",
+   "name": "Poison Cloaked Spider",
+   "element": "Poison",
+   "recipe": "Albino Spider Pod + Nirnroot + Flawless Emerald",
+   "effect": "Deals 16 poison damage a second to enemies nearby."
+  },
+  {
+   "id": "exploding-chaos-spider",
+   "name": "Exploding Chaos Spider",
+   "element": "Chaos",
+   "recipe": "Damaged Albino Spider Pod + Chaurus Eggs + Diamond",
+   "effect": "Explodes for 60 damage; each hit has a 50% chance of fire, frost or shock.",
+   "new": true
+  },
+  {
+   "id": "jumping-chaos-spider",
+   "name": "Jumping Chaos Spider",
+   "element": "Chaos",
+   "recipe": "Albino Spider Pod + Chaurus Eggs + Diamond",
+   "effect": "Leaps and explodes for 100 random-element damage.",
+   "new": true
+  },
+  {
+   "id": "chaos-cloaked-spider",
+   "name": "Chaos Cloaked Spider",
+   "element": "Chaos",
+   "recipe": "Albino Spider Pod + Chaurus Eggs + Nirnroot + Flawless Diamond",
+   "effect": "Deals 12 random-element damage a second nearby.",
+   "new": true
+  },
+  {
+   "id": "calm-spider",
+   "name": "Calm Spider",
+   "element": "Control",
+   "recipe": "Albino Spider Pod + Giant Lichen",
+   "effect": "The target (up to level 40) stops fighting for 30 seconds.",
+   "new": true
   },
   {
    "id": "mind-control-spider",
-   "name": "Mind Control Spider",
-   "element": "Other",
-   "effect": "People and creatures it attaches to fight for you for 30 seconds. Thrown farther than other spiders."
+   "name": "Command Spider",
+   "element": "Control",
+   "recipe": "Albino Spider Pod + Briar Heart",
+   "effect": "The target (up to level 40) fights for you for 30 seconds.",
+   "new": true
+  },
+  {
+   "id": "fear-spider",
+   "name": "Fear Spider",
+   "element": "Control",
+   "recipe": "Albino Spider Pod + Namira's Rot",
+   "effect": "The target (up to level 40) flees for 30 seconds.",
+   "new": true
+  },
+  {
+   "id": "frenzy-spider",
+   "name": "Frenzy Spider",
+   "element": "Control",
+   "recipe": "Albino Spider Pod + Bone Meal",
+   "effect": "The target (up to level 40) attacks anyone nearby for 30 seconds.",
+   "new": true
+  },
+  {
+   "id": "paralysis-spider",
+   "name": "Paralysis Spider",
+   "element": "Control",
+   "recipe": "Albino Spider Pod + Canis Root",
+   "effect": "Paralyzes the target (up to level 40) for 10 seconds.",
+   "new": true
+  },
+  {
+   "id": "silence-spider",
+   "name": "Silence Spider",
+   "element": "Control",
+   "recipe": "Albino Spider Pod + Frost Mirriam",
+   "effect": "Silences the target (up to level 40) for 30 seconds.",
+   "new": true
+  },
+  {
+   "id": "glowing-spider",
+   "name": "Glowing Spider",
+   "element": "Utility",
+   "recipe": "Albino Spider Pod + Glowing Mushroom",
+   "effect": "Follows you and lights the way. One at a time."
+  },
+  {
+   "id": "pack-mule-spider",
+   "name": "Pack Mule Spider",
+   "element": "Utility",
+   "recipe": "Albino Spider Pod + Giant's Toe",
+   "effect": "Follows you and carries your things. One at a time."
   },
   {
    "id": "oil-spider",
    "name": "Oil Spider",
-   "element": "Other",
-   "effect": "Leaves a flammable oil slick when threatened."
+   "element": "Utility",
+   "recipe": "Recipe not on the mod page",
+   "effect": "Secretes flammable oil when threatened; fire makes it explode for 40 damage.",
+   "todo": "Recipe to confirm in game."
+  },
+  {
+   "id": "soul-harvest-spider",
+   "name": "Soul Harvest Spider",
+   "element": "Utility",
+   "recipe": "Albino Spider Pod + Soul Husk + Grand or Black Soul Gem (the recipe is found as loot)",
+   "effect": "Carries your things and traps the souls of enemies dying nearby.",
+   "new": true
   }
- ]
+ ],
+ "arachnomancy": "https://www.nexusmods.com/skyrimspecialedition/mods/67272"
 }

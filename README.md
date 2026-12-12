@@ -128,6 +128,11 @@ It identifies itself to UESP with this repository's URL and waits between reques
 - **Blessings (Wintersun):** the Buffs list's shrine blessings are Wintersun's, one per deity plus the three Tribunal shrines, and the Identity step shows each deity's Follower and Devotee gifts.
 - **QAPP perk points:** quests that give a perk point carry a "QAPP +1" tag, and each level's perk budget counts the ones your quest plan expedites by that level. The Companions, College, Thieves Guild, Bards College, Dawnguard and Dragonborn quests QAPP rewards aren't confirmed yet, so they aren't counted.
 - **Start (Alternate Perspective):** the Identity step has a start picker with the 15 starts the mod page names. Most still need their in-game descriptions.
+- **Werewolf and vampire routes:** under Werewolf or Vampire you choose how you become one: the questline, catching the disease (Canis Hysteria for werewolves) or an Alternate Perspective start. Only the questline route adds its quest to the plan.
+- **Potions (Apothecary):** a card explains Apothecary's rules and new effects, and the potion maker hides the effects Apothecary removes. Ingredient effects are still vanilla until Apothecary's changes are confirmed.
+- **Food (Gourmet):** dishes are grouped by Gourmet's three regeneration buffs with their +25% or +50% tier, sorted from each dish's name; uncertain ones are marked "Tier to confirm". Hot soups are gone. A card covers recipes, cookbooks, alcohol and drugs.
+- **Enchanting (Thaumaturgy):** the Weapons and Apparel steps note Thaumaturgy's changes; which two slots each skill enchantment allows is still to confirm, so slots are vanilla.
+- **Spider scrolls (Arachnomancy):** all 25 spiders with recipes, grouped by element, including the new Chaos, Control and Soul Harvest spiders; the advice reports your planned Alchemy, since spiders scale with it.
 - **Left out:** Survival Mode (the list uses Exhaustion, Sustenance and Exercise instead), the Craft Leveling preset and the Speed leveling checklist, which are built on vanilla perks.
 
 Gear and the rest still use the vanilla data for now.

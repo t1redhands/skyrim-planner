@@ -809,6 +809,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
         <h2>Potions and poisons</h2>
         <p class="muted">Pick up to three effects and the planner finds the ingredient combinations that brew them. Once you pick an effect or an ingredient you must use, the effect lists narrow to what can be brewed with it. Combinations come with the fewest unwanted side effects first. Mark the ones you like as favorites.</p>
       </div>
+      <div class="box" id="apothBox"></div>
       <div class="box">
         <h3>Potion maker</h3>
         <div class="pm-row">
@@ -838,13 +839,14 @@ footer p { margin: 4px 0; max-width: 80ch; }
     <div class="sub" data-sub="food" hidden>
       <div class="intro">
         <h2>Food</h2>
-        <p class="muted">Cooked food is made at a cooking pot or spit, baked food at a Hearthfire oven, and hot soups only matter in Survival mode, where they also warm you. Mark the ones this character likes as favorites.</p>
+        <p class="muted">Gourmet reworks cooking. Cooked food is made at a cooking pot or spit, baked food at an oven. Mark the dishes this character likes as favorites.</p>
       </div>
+      <div class="box" id="gourmetBox"></div>
       <div class="row" id="foodFilter" role="radiogroup" aria-label="Show food">
         <button class="chip" data-f="all" aria-checked="true">All</button>
-        <button class="chip" data-f="cook" aria-checked="false">Cooking</button>
-        <button class="chip" data-f="bake" aria-checked="false">Baking (Hearthfire)</button>
-        <button class="chip" data-f="soup" aria-checked="false">Hot soups (Survival)</button>
+        <button class="chip" data-f="health" aria-checked="false">Health regeneration</button>
+        <button class="chip" data-f="stamina" aria-checked="false">Stamina regeneration</button>
+        <button class="chip" data-f="magicka" aria-checked="false">Magicka regeneration</button>
         <button class="chip" data-f="wanted" aria-checked="false">Favorites</button>
       </div>
       <div class="field"><label class="label" for="foodSearch">Search food</label><input type="search" id="foodSearch" class="search" placeholder="Dish, effect or ingredient, such as stamina or leek" autocomplete="off"></div>
@@ -865,7 +867,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
           <ul class="facts" id="scrollFacts"></ul>
         </div>
         <div class="box">
-          <h3>Spider scrolls <span class="tagd">Dragonborn</span></h3>
+          <h3>Spider scrolls <span class="tagd">Arachnomancy</span></h3>
           <div class="styles" id="spiderUse" role="radiogroup" aria-label="Spider scroll use">
             <button class="chip" data-v="none">Not at all</button><button class="chip" data-v="some">Now and then</button><button class="chip" data-v="main">A main tactic</button>
           </div>
@@ -2099,6 +2101,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
       $('gearIntro').textContent = slot === 'weapon'
         ? 'Every weapon in the game, unique and standard: swords, axes, maces, daggers, bows, crossbows and staves. Mark each one you want as Main build (your end-game gear), Collect (pieces to collect, printed as a checklist) or Incidental (used along the way). Weapons marked "Fits your build" use a skill you have perks in, and standard weapons show the Smithing perk that forges them. Once you choose a standard weapon, you can say whether you\'ll find or forge it and which enchantments it should carry.'
         : 'Every piece of armor, shield, jewelry and clothing, unique and standard. Artifacts you carry rather than wear, such as Azura\'s Star and the White Phial, are on the Collections step. Mark each piece you want as Main build (your end-game gear), Collect (pieces to collect, printed as a checklist) or Incidental (used along the way). Pieces marked "Fits your build" use a skill you have perks in, and standard armor shows the Smithing perk that forges it. Once you choose a piece with no enchantment of its own, you can say whether you\'ll find or craft it and which enchantments it should carry.';
+      $('gearIntro').textContent += ' ' + GEARDATA.enchantments.thaumaturgy.note + ' ' + GEARDATA.enchantments.thaumaturgy.todo;
       $('gearSearchLabel').textContent = slot === 'weapon' ? 'Search weapons' : 'Search apparel';
       $('gearSearch').placeholder = slot === 'weapon' ? 'Name, type, place or effect, such as Chillrend, bow or frost damage' : 'Name, type, place or effect, such as Nightingale, ring or Fortify Destruction';
       const groups = GEARDATA.groups[slot].filter(x => x !== 'Other artifacts');
@@ -2594,6 +2597,10 @@ footer p { margin: 4px 0; max-width: 80ch; }
   const ingName = id => `${esc(ING[id].name)}${ING[id].plant ? ' <span class="plant" title="Can be planted in a Hearthfire garden" aria-label="can be planted">✿</span>' : ''}${ING[id].dlc !== 'base' ? `<span class="tagd">${DLC[ING[id].dlc] || ING[id].dlc}</span>` : ''}`;
   let pmWant = ['', '', ''], pmIng = '', pmAll = false;
   function renderPotions() {
+    const AP = ALCHDATA.apothecary;
+    $('apothBox').innerHTML = `<h3>How potions work (Apothecary)</h3><ul class="facts">${AP.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      <p class="pr" style="margin:.3rem 0">New effects: ${AP.newEffects.map(e => `<strong>${esc(e.name)}</strong> <span class="muted">(${e.kind.toLowerCase()}${e.effect ? `: ${esc(e.effect)}` : ''})</span>`).join(', ')}.</p>
+      <div class="pw">${esc(AP.todo)}</div><p class="pr" style="margin:.4rem 0 0"><a href="${esc(AP.url)}" target="_blank" rel="noopener">Apothecary on Nexus</a></p>`;
     // each list only offers effects that can still be brewed together with the other chosen effects
     const pmPool = INGR.filter(i => ($('pmCC').checked || i.dlc !== 'cc') && (!$('pmPlant').checked || i.plant));
     if (pmIng && !pmPool.some(i => i.id === pmIng)) pmIng = '';
@@ -2614,7 +2621,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     [0, 1, 2].forEach(i => {
       const others = [...new Set(pmWant.filter((w, k) => k !== i && w))];
       const fits = e => e.id === pmWant[i] || (!others.length && !pmIng) || (!others.includes(e.id) && brewable([...others, e.id]));
-      const grp = (label, pos) => { const l = ALCHDATA.effects.filter(e => e.positive === pos && fits(e)); return l.length ? `<optgroup label="${label}">${l.map(e => `<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>` : ''; };
+      const grp = (label, pos) => { const l = ALCHDATA.effects.filter(e => e.positive === pos && !e.removed && fits(e)); return l.length ? `<optgroup label="${label}">${l.map(e => `<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>` : ''; };
       const body = grp('Beneficial (potions)', true) + grp('Harmful (poisons)', false);
       const narrowed = others.length || pmIng;
       $('pe-' + i).innerHTML = `<option value="">${narrowed && !body ? 'Nothing else combines' : others.length ? 'Choose an effect that combines' : pmIng ? `Choose an effect ${esc(ING[pmIng].name)} can make` : 'Choose an effect'}</option>${body}`;
@@ -2696,16 +2703,18 @@ footer p { margin: 4px 0; max-width: 80ch; }
   const METHOD = { cook: 'Cooking pot', bake: 'Oven (Hearthfire)', soup: 'Hot soup (Survival mode)' };
   function renderFood() {
     const q = ($('foodSearch').value || '').trim().toLowerCase();
-    const list = RECIPES.filter(r => (!$('foodPlant').checked || r.ingredients.some(canPlant)) && (foodFilter === 'all' || (foodFilter === 'wanted' ? state.food[r.id] != null : r.method === foodFilter))
+    const GM = ALCHDATA.gourmet;
+    $('gourmetBox').innerHTML = `<h3>How food works (Gourmet)</h3><ul class="facts">${GM.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul><div class="pw">${esc(GM.todo)}</div><p class="pr" style="margin:.4rem 0 0"><a href="${esc(GM.url)}" target="_blank" rel="noopener">Gourmet on Nexus</a></p>`;
+    const list = RECIPES.filter(r => !r.gourmet?.removed && (!$('foodPlant').checked || r.ingredients.some(canPlant)) && (foodFilter === 'all' || (foodFilter === 'wanted' ? state.food[r.id] != null : r.gourmet?.line === foodFilter))
       && (!q || [r.name, ...r.effects, ...r.ingredients].some(t => t.toLowerCase().includes(q))));
     const foodRow = r => `<div class="perk${state.food[r.id] != null ? ' taken' : ''}"><div>
-        <div class="pn">${esc(r.name)}${sx(r.name)}${r.method !== 'cook' ? `<span class="tagd">${r.method === 'bake' ? 'Hearthfire' : 'Survival'}</span>` : ''}</div>
-        <div class="pe">${esc(r.effects.join('; '))}</div>
+        <div class="pn">${esc(r.name)}${sx(r.name)}${r.method === 'bake' ? '<span class="tagd">Baked</span>' : ''}${r.gourmet.tier ? `<span class="tagd">+${r.gourmet.tier}%</span>` : ''}${r.gourmet.line !== 'poison' && (!r.gourmet.tier || !r.gourmet.sure) ? '<span class="tagd warn">Tier to confirm</span>' : ''}</div>
+        <div class="pe">${r.gourmet.line === 'poison' ? esc(r.effects.join('; ')) : `${esc({ health: 'Health', stamina: 'Stamina', magicka: 'Magicka' }[r.gourmet.line])} regenerates ${r.gourmet.tier ? `${r.gourmet.tier}%` : 'more'} faster for 20 minutes${r.gourmet.sure ? '' : ' (group sorted by name)'}.`}</div>
         <div class="pr">${esc(METHOD[r.method])} · ${r.ingredients.map(n => esc(n) + (canPlant(n) ? ' <span class="plant" aria-label="can be planted">✿</span>' : '')).join(', ')}</div></div>
         <div class="ranks"><label class="check fav"><input type="checkbox" id="fd-${r.id}" data-food="${r.id}" ${state.food[r.id] ? 'checked' : ''}> Favorite</label></div></div>`;
-    const FG = { cook: 'Cooking', bake: 'Baking (Hearthfire)', soup: 'Hot soups (Survival)' };
-    const fg = Object.keys(FG).map(k => [k, list.filter(r => r.method === k)]).filter(([, l]) => l.length);
-    $('foodList').innerHTML = fg.length ? (fg.length > 1 ? foldBar('foodList') : '') + fg.map(([k, l]) => fold(`food-${k}`, FG[k], `<div class="perks">${l.map(foodRow).join('')}</div>`, { count: l.length, chosen: l.filter(r => state.food[r.id] != null).length, open: k === 'cook', force: !!q || foodFilter !== 'all' })).join('')
+    const FG = GM.lines;
+    const fg = Object.keys(FG).map(k => [k, list.filter(r => r.gourmet.line === k)]).filter(([, l]) => l.length);
+    $('foodList').innerHTML = fg.length ? (fg.length > 1 ? foldBar('foodList') : '') + fg.map(([k, l]) => fold(`food-${k}`, FG[k], `<div class="perks">${l.map(foodRow).join('')}</div>`, { count: l.length, chosen: l.filter(r => state.food[r.id] != null).length, open: k === 'health', force: !!q || foodFilter !== 'all' })).join('')
       : `<div class="box"><p class="muted" style="margin:0">${q ? `Nothing matches "${esc(q)}".` : 'No favorite food yet. Mark some from All.'}</p></div>`;
   }
   $('foodList').addEventListener('change', e => {
@@ -2733,7 +2742,8 @@ footer p { margin: 4px 0; max-width: 80ch; }
     if (state.scrollUse === 'main') advice = magicPerks
       ? `Scrolls won't raise your magic skills, so they won't move you toward your milestones. Your perk plan still puts ${magicPerks} perk${magicPerks === 1 ? '' : 's'} into magic trees by level 60; keep them if you'll also cast spells, or move them to the skills you'll actually use.`
       : `Scrolls won't raise any skills, so your levels will come from the skills in your perk plan. That suits a build with no magic perks, like this one.`;
-    if (state.spiderUse !== 'none') advice += `${advice ? ' ' : ''}Spider scrolls need the Dragonborn content and a trip to White Ridge Barrow on Solstheim.`;
+    if (state.spiderUse !== 'none') { const al = skillLevels(state.picks, state.race, 60).alchemy, ap = treeCount('alchemy');
+      advice += `${advice ? ' ' : ''}Spider scrolls get stronger with Alchemy: your plan reaches Alchemy ${al} by level 60, with ${ap} Alchemy perk${ap === 1 ? '' : 's'}.${state.spiderUse === 'main' && al < 50 ? ' For a main tactic, plan to raise Alchemy further.' : ''} The Imbuing Chamber is in Harmugstahl (level 15+).`; }
     $('scrollAdvice').textContent = advice;
     let html = '';
     if (state.scrollUse !== 'none') {
@@ -2741,8 +2751,8 @@ footer p { margin: 4px 0; max-width: 80ch; }
         `<div class="perk${state.scrolls[s.id] != null ? ' taken' : ''}"><div><div class="pn">Scroll of ${esc(s.name)}</div>${s.note ? `<div class="pe">${esc(s.note)}</div>` : ''}</div><div class="ranks"><label class="check fav"><input type="checkbox" id="sc-${s.id}" data-scroll="${s.id}" ${state.scrolls[s.id] ? 'checked' : ''}> Favorite</label></div></div>`).join('')}</div>`, { count: SCROLLS.filter(s => s.school === sch).length, chosen: SCROLLS.filter(s => s.school === sch && state.scrolls[s.id] != null).length, open: false })).join('');
     }
     if (state.spiderUse !== 'none') {
-      html += fold('scroll-spiders', 'Spider scrolls', `<div class="perks">${SPIDERS.map(s =>
-        `<div class="perk${state.spiders[s.id] != null ? ' taken' : ''}"><div><div class="pn">${esc(s.name)}</div><div class="pe">${esc(s.effect)}</div></div><div class="ranks"><label class="check fav"><input type="checkbox" id="spd-${s.id}" data-spider="${s.id}" ${state.spiders[s.id] ? 'checked' : ''}> Favorite</label></div></div>`).join('')}</div>`, { count: SPIDERS.length, chosen: SPIDERS.filter(s => state.spiders[s.id] != null).length });
+      html += ['Fire', 'Frost', 'Shock', 'Poison', 'Chaos', 'Control', 'Utility'].map(el => fold(`scroll-spiders-${el}`, `${el} spiders`, `<div class="perks">${SPIDERS.filter(s => s.element === el).map(s =>
+        `<div class="perk${state.spiders[s.id] != null ? ' taken' : ''}"><div><div class="pn">${esc(s.name)}${s.new ? '<span class="tagd good">New</span>' : ''}</div><div class="pe">${esc(s.effect)}</div><div class="pr">${esc(s.recipe)}</div>${s.todo ? `<div class="pw">${esc(s.todo)}</div>` : ''}</div><div class="ranks"><label class="check fav"><input type="checkbox" id="spd-${s.id}" data-spider="${s.id}" ${state.spiders[s.id] ? 'checked' : ''}> Favorite</label></div></div>`).join('')}</div>`, { count: SPIDERS.filter(s => s.element === el).length, chosen: SPIDERS.filter(s => s.element === el && state.spiders[s.id] != null).length })).join('');
     }
     $('scrollLists').innerHTML = html || '<p class="muted" style="margin:0">Choose "Now and then" or more above to pick favorite scrolls.</p>';
   }
