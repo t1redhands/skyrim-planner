@@ -625,6 +625,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
       <div class="row">
         <div class="styles" id="creature" role="radiogroup" aria-label="Werewolf or vampire"><button class="chip" data-v="">Neither</button><button class="chip" data-v="werewolf">Werewolf</button><button class="chip" data-v="vampire">Vampire</button><button class="chip" data-v="lich">Lich</button></div>
         <label class="rank" id="creatureWhen"><span class="rl">From level</span><select id="creatureM" aria-label="Become one by level"></select></label>
+        <label class="rank" id="creatureViaW"><span class="rl">How</span><select id="creatureVia" aria-label="How you become one"></select></label>
       </div>
       <div id="creatureRec"></div>
       <div id="creaturePerks"></div>
@@ -1553,6 +1554,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     out.craft.legendary = Object.fromEntries(LEGEND_SKILLS.filter(k => s.craft?.legendary?.[k] && !(k === 'smithing' && out.craft.path === 'mage')).map(k => [k, 1]));
     out.creature = s.creature && ['werewolf', 'vampire', 'lich'].includes(s.creature.kind) && MS.includes(s.creature.m) ? { kind: s.creature.kind, m: s.creature.m, perks: {}, goal: 0 } : null;
     if (out.creature) {
+      out.creature.via = ['disease', 'start'].includes(s.creature.via) && out.creature.kind !== 'lich' ? s.creature.via : 'quest';
       const T = CREDATA[out.creature.kind];
       if (T.perks && s.creature.perks && typeof s.creature.perks === 'object') for (const pk of T.perks) { const n = +s.creature.perks[pk.id]; if (n >= 1) out.creature.perks[pk.id] = Math.min(n, pk.ranks); }
       if (T.stages) { const g = +s.creature.goal; out.creature.goal = T.stages.some(x => x.souls === g) ? g : 0; }
@@ -1726,7 +1728,11 @@ footer p { margin: 4px 0; max-width: 80ch; }
       : o.line ? `<div>Starts you toward the ${esc(o.line)} questline.</div>` : '';
     $('startDetail').innerHTML = `<div>${esc(o.desc)}</div>${o.main ? `<div><span class="label">Main quest</span> ${esc(o.main)}</div>` : ''}${tie}${o.pending ? `<div class="pw">To confirm: ${esc(o.pending)}</div>` : ''}`;
   }
-  $('startSel').addEventListener('change', e => { state.start = e.target.value; touch(); renderStart(); });
+  $('startSel').addEventListener('change', e => {
+    state.start = e.target.value;
+    if (state.creature && STO[state.start]?.creature === state.creature.kind) state.creature.via = 'start';   // that start already makes you one
+    touch(); renderStart(); renderCreature();
+  });
   $('gender').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; state.gender = b.dataset.v; touch(); renderIdentity(); $('gender').querySelector(`[data-v="${b.dataset.v}"]`)?.focus(); });
   $('buildName').addEventListener('input', e => { state.name = e.target.value.trim() || 'Unnamed build'; touch(); });
   $('rpNotes').addEventListener('input', e => { state.notes = e.target.value.slice(0, 6000); touch(); $('rpCount').textContent = state.notes.length > 5000 ? `${6000 - state.notes.length} characters left` : ''; });
@@ -2290,7 +2296,14 @@ footer p { margin: 4px 0; max-width: 80ch; }
   // in the modded planner, each form's facts come from the modlist report rather than vanilla
   const MOD_PATH = { werewolf: 'Werewolf and werebear', vampire: 'Vampire', lich: 'Lich' };
   // the quest that turns you, which depends on the Dawnguard side for vampires
-  const becomeQuest = kind => kind === 'lich' ? (findQuest('Undeath') ? 'Undeath' : null) : kind === 'werewolf' ? 'The Silver Hand' : state.dgSide === 'volkihar' ? 'Bloodline' : state.dgSide === 'dawnguard' ? 'Kindred Judgment' : null;
+  // how the curse is taken: through its questline, by catching the disease, or as an Alternate Perspective start
+  const CR_VIA = { werewolf: [['quest', 'The Companions (The Silver Hand)'], ['disease', 'Catch Canis Hysteria in the wild'], ['start', 'Alternate Perspective Werewolf start']],
+    vampire: [['quest', 'The Dawnguard questline'], ['disease', 'Catch Sanguinare Vampiris'], ['start', 'Alternate Perspective Vampire start']] };
+  const CR_VIA_NOTE = { werewolf: { disease: "Canis Hysteria - The Werewolf Disease lets werecreatures in the wild pass on the disease, which becomes lycanthropy if left uncured, with no Companions quest needed. The mod also adds a quest to cure lycanthropy. How likely you are to catch it and how long it takes to turn are still to confirm in game.",
+      start: 'You begin as a werewolf, so no quest is needed to turn.' },
+    vampire: { disease: 'Catch Sanguinare Vampiris from a vampire and leave it uncured for three days. No quest is needed; without the Dawnguard questline there is no Vampire Lord form.', start: 'You begin as a vampire, so no quest is needed to turn.' } };
+  const crVia = () => state.creature?.via || 'quest';
+  const becomeQuest = kind => crVia() !== 'quest' && kind !== 'lich' ? null : kind === 'lich' ? (findQuest('Undeath') ? 'Undeath' : null) : kind === 'werewolf' ? 'The Silver Hand' : state.dgSide === 'volkihar' ? 'Bloodline' : state.dgSide === 'dawnguard' ? 'Kindred Judgment' : null;
   function creatureNotes() {
     const c = state.creature; if (!c) return [];
     const out = [];
@@ -2306,11 +2319,14 @@ footer p { margin: 4px 0; max-width: 80ch; }
     $('creature').querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === kind)));
     $('creatureM').innerHTML = MS.map(m => `<option value="${m}"${c?.m === m ? ' selected' : ''}>By ${m}</option>`).join('');
     $('creatureWhen').hidden = !c;
+    $('creatureViaW').hidden = !c || !CR_VIA[kind];
+    if (CR_VIA[kind]) $('creatureVia').innerHTML = CR_VIA[kind].map(([v, l]) => `<option value="${v}"${crVia() === v ? ' selected' : ''}>${esc(l)}</option>`).join('');
     if (!c) { $('creatureRec').innerHTML = ''; $('creaturePerks').innerHTML = ''; return; }
     renderCreaturePerks();
     const C = CREATURE[kind], has = (bag, id) => bag[id] != null;
     const item = (label, added, btn) => `<li>${label}${added ? ' <span class="tagd fit">In your plan</span>' : btn}</li>`;
-    $('creatureRec').innerHTML = `<p style="margin:8px 0 0">${esc(C.how)}${becomeQuest(kind) && pickAlt([becomeQuest(kind)]) ? ` <strong>${esc(becomeQuest(kind))}</strong> goes into your quest plan, needed by level ${c.m}.` : kind === 'vampire' ? ' Choose a Dawnguard side on the Quest plan step to plan the quest route; otherwise it comes from catching the disease.' : ''}</p>
+    const viaNote = crVia() !== 'quest' && CR_VIA_NOTE[kind] ? CR_VIA_NOTE[kind][crVia()] + (crVia() === 'start' && state.start !== kind ? ` Pick the ${C.name} start in the Start box above.` : '') : '';
+    $('creatureRec').innerHTML = (viaNote ? `<p style="margin:8px 0 0">${esc(viaNote)}</p>` : '') + `<p style="margin:8px 0 0${viaNote ? ';display:none' : ''}">${esc(C.how)}${becomeQuest(kind) && pickAlt([becomeQuest(kind)]) ? ` <strong>${esc(becomeQuest(kind))}</strong> goes into your quest plan, needed by level ${c.m}.` : kind === 'vampire' ? ' Choose a Dawnguard side on the Quest plan step to plan the quest route; otherwise it comes from catching the disease.' : ''}</p>
       ${MODDATA.paths && MODDATA.paths[MOD_PATH[kind]] ? `<p class="muted" style="margin:6px 0 0">${esc(MODDATA.paths[MOD_PATH[kind]])}</p>` : `<ul class="cr-facts">${C.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`}
       ${creatureNotes().map(t => `<div class="pw">${esc(t)}</div>`).join('')}${svn(SURV.creature[kind])}
       <div class="cr-grid">
@@ -2346,10 +2362,11 @@ footer p { margin: 4px 0; max-width: 80ch; }
   });
   $('creature').addEventListener('click', e => {
     const b = e.target.closest('[data-v]'); if (!b) return;
-    state.creature = b.dataset.v ? { kind: b.dataset.v, m: state.creature?.m || (b.dataset.v === 'lich' ? 40 : 20), perks: state.creature?.kind === b.dataset.v ? state.creature.perks : {}, goal: state.creature?.kind === b.dataset.v ? state.creature.goal : 0 } : null;
+    state.creature = b.dataset.v ? { kind: b.dataset.v, m: state.creature?.m || (b.dataset.v === 'lich' ? 40 : 20), perks: state.creature?.kind === b.dataset.v ? state.creature.perks : {}, goal: state.creature?.kind === b.dataset.v ? state.creature.goal : 0 , via: state.creature?.kind === b.dataset.v ? state.creature.via : (state.start === b.dataset.v ? 'start' : 'quest') } : null;
     touch(); renderCreature(); renderStart();
   });
   $('creatureM').addEventListener('change', e => { if (state.creature) { state.creature.m = +e.target.value; touch(); renderCreature(); } });
+  $('creatureVia').addEventListener('change', e => { if (state.creature) { state.creature.via = e.target.value; touch(); renderCreature(); renderStart(); $('creatureVia').focus(); } });
   $('creatureRec').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !state.creature) return;
     const m = state.creature.m, d = b.dataset;
@@ -3404,7 +3421,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
       q: mapKeys(s.quests, 'quest', v => v === 'priority' ? 'p' : v === 'selected' ? 's' : v),
       dn: Object.keys(s.done || {}).map(k => toI('quest', k)).filter(x => x != null).join(','),
       f: mapKeys(s.followers, 'follower'), hm: mapKeys(s.homes, 'home'), sw: s.spouse ? [toI('spouse', s.spouse.id), s.spouse.m] : null,
-      cr: s.creature ? [s.creature.kind[0], s.creature.m, ...(CREDATA[s.creature.kind].perks ? [CREDATA[s.creature.kind].perks.map(pk => s.creature.perks[pk.id] || 0)] : [s.creature.goal || 0])] : null,
+      cr: s.creature ? [s.creature.kind[0], s.creature.m, ...(CREDATA[s.creature.kind].perks ? [CREDATA[s.creature.kind].perks.map(pk => s.creature.perks[pk.id] || 0)] : [s.creature.goal || 0]), (s.creature.via || 'quest')[0]] : null,
       co: s.collections ? mapKeys(s.collections, 'collection', v => strip({ t: tierPack(v.tier === 'expedite' || v.tier === 'selected' ? v : null) })) : null,
       cg: s.got ? Object.keys(s.got).map(k => toI('citem', k)).filter(x => x != null).join(',') : null,
       cx: s.want ? Object.keys(s.want).map(k => toI('citem', k)).filter(x => x != null).join(',') : null,
@@ -3435,7 +3452,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
       quests: unKeys(o.q, 'quest', v => v === 'p' ? 'priority' : v === 's' ? 'selected' : v),
       done: Object.fromEntries(Object.keys(list(o.dn, 'quest')).map(k => [k, true])),
       followers: unKeys(o.f, 'follower'), homes: unKeys(o.hm, 'home'), spouse: o.sw ? { id: fromI('spouse', o.sw[0]), m: o.sw[1] } : null,
-      creature: o.cr ? (() => { const kind = { w: 'werewolf', v: 'vampire', l: 'lich' }[o.cr[0]], T = CREDATA[kind]; return { kind, m: o.cr[1], perks: T.perks && Array.isArray(o.cr[2]) ? Object.fromEntries(T.perks.map((pk, i) => [pk.id, o.cr[2][i]]).filter(([, n]) => n)) : {}, goal: T.stages ? o.cr[2] || 0 : 0 }; })() : null,
+      creature: o.cr ? (() => { const kind = { w: 'werewolf', v: 'vampire', l: 'lich' }[o.cr[0]], T = CREDATA[kind]; return { kind, m: o.cr[1], perks: T.perks && Array.isArray(o.cr[2]) ? Object.fromEntries(T.perks.map((pk, i) => [pk.id, o.cr[2][i]]).filter(([, n]) => n)) : {}, goal: T.stages ? o.cr[2] || 0 : 0, via: { d: 'disease', s: 'start' }[o.cr[3]] || 'quest' }; })() : null,
       collections: o.co ? unKeys(o.co, 'collection', v => tierUnpack(v.t) || { tier: 'selected' }) : {},
       got: Object.fromEntries(Object.keys(list(o.cg, 'citem')).map(k => [k, true])),
       want: o.cx != null || !o.co ? Object.fromEntries(Object.keys(list(o.cx, 'citem')).map(k => [k, true])) : undefined,
