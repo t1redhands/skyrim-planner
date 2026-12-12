@@ -1722,9 +1722,101 @@
       "destruction.crackling-sphere"
      ],
      "effect": "Extra elemental damage to targets already hit by your other Destruction perks."
+    },
+    {
+     "id": "destruction.path-to-ascension",
+     "name": "Path to Ascension",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Magicka regenerates 25% faster. Opens the Ascension tree.",
+     "addon": "Ascension 2"
+    },
+    {
+     "id": "destruction.ascension-raw-power",
+     "name": "Raw Power (Ascension)",
+     "ranks": [
+      30,
+      70
+     ],
+     "prereq": [
+      "destruction.path-to-ascension"
+     ],
+     "effect": "Unaspected spells (the non-vanilla elements) deal 25%, then 50% more damage.",
+     "addon": "Ascension 2"
+    },
+    {
+     "id": "destruction.aspection",
+     "name": "Aspection",
+     "ranks": [
+      60
+     ],
+     "prereq": [
+      "destruction.path-to-ascension"
+     ],
+     "effect": "Unaspected spells add an extra effect based on their element.",
+     "addon": "Ascension 2"
+    },
+    {
+     "id": "destruction.execution",
+     "name": "Execution",
+     "ranks": [
+      80,
+      100
+     ],
+     "prereq": [
+      "destruction.path-to-ascension"
+     ],
+     "effect": "Unaspected spells deal 50%, then 100% extra damage to targets under half Health.",
+     "addon": "Ascension 2"
+    },
+    {
+     "id": "destruction.forbidden-power",
+     "name": "Forbidden Power",
+     "ranks": [
+      40,
+      90
+     ],
+     "prereq": [
+      "destruction.path-to-ascension"
+     ],
+     "effect": "Destruction spells deal 25%, then 50% more damage, but max Health drops by 50, then 100.",
+     "addon": "Ascension 2"
+    },
+    {
+     "id": "destruction.magic-mantle",
+     "name": "Magic Mantle",
+     "ranks": [
+      40,
+      90
+     ],
+     "prereq": [
+      "destruction.path-to-ascension"
+     ],
+     "effect": "10%, then 20% magic resistance while a cloak spell is active.",
+     "addon": "Ascension 2"
+    },
+    {
+     "id": "destruction.destructive-barrier",
+     "name": "Destructive Barrier",
+     "ranks": [
+      60
+     ],
+     "prereq": [
+      "destruction.path-to-ascension"
+     ],
+     "effect": "Dual-cast cloak spells last twice as long.",
+     "addon": "Ascension 2"
     }
    ],
-   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
+   "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12",
+   "addons": {
+    "Ascension 2": {
+     "url": "https://www.nexusmods.com/skyrimspecialedition/mods/92000",
+     "note": "A second Destruction tree from Custom Skills Framework, built for the Darenii spell packs. It uses your Destruction level and normal perk points. The mod page doesn't say how its perks connect, so this planner treats Path to Ascension as the way in."
+    }
+   }
   },
   "illusion": {
    "verified": false,
@@ -3243,6 +3335,210 @@
     }
    ],
    "prereqSource": "Vokrii perk constellation map (user-supplied screenshot), read 2026-12-12"
+  },
+  "acrobatics": {
+   "verified": false,
+   "custom": true,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/165960",
+   "note": "Skyrim Acrobatics Skill (Custom Skills Framework). Acrobatics rises as you jump and fall. The mod page lists skill levels but not how perks connect or whether they cost normal perk points; this planner counts them against your perk points.",
+   "perks": [
+    {
+     "id": "acrobatics.high-jump",
+     "name": "High Jump",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Jump 2% higher for each level of Acrobatics.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.safe-fall",
+     "name": "Safe Fall",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Fall farther before taking damage; better with skill.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.graceful-fall",
+     "name": "Graceful Fall",
+     "ranks": [
+      15
+     ],
+     "prereq": [],
+     "effect": "No fall damage from any height; deadly heights only stagger you.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.double-jump",
+     "name": "Double Jump",
+     "ranks": [
+      20
+     ],
+     "prereq": [],
+     "effect": "Jump once more in midair for 20 Stamina.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.continuous-jump",
+     "name": "Continuous Jump",
+     "ranks": [
+      30
+     ],
+     "prereq": [],
+     "effect": "Keep jumping in midair; each jump costs 10 more Stamina.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.sprint-jump",
+     "name": "Sprint Jump",
+     "ranks": [
+      35
+     ],
+     "prereq": [],
+     "effect": "Jump while sprinting, 10% faster.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.long-jump",
+     "name": "Long Jump",
+     "ranks": [
+      40
+     ],
+     "prereq": [],
+     "effect": "Your first jump is faster, more so above 40.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.chain-jump",
+     "name": "Chain Jump",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Each midair jump is faster than the last.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.dash-leap",
+     "name": "Dash Leap",
+     "ranks": [
+      50
+     ],
+     "prereq": [],
+     "effect": "Sprint jumps are 25% faster instead of 10%.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "acrobatics.quick-recovery",
+     "name": "Quick Recovery",
+     "ranks": [
+      70
+     ],
+     "prereq": [],
+     "effect": "Landing refunds 30% of the Stamina your jumps cost.",
+     "ranksEstimated": false
+    }
+   ]
+  },
+  "fishing": {
+   "verified": false,
+   "custom": true,
+   "source": "https://www.nexusmods.com/skyrimspecialedition/mods/145240",
+   "note": "Line and Lure - Fishing Perks for the Creation Club fishing content. Fishing rises only from catching fish (not junk). The tree uses normal perk points and is opened by reading the Line and Lure tome. Shiny Baubles and Drag Hooks can't both be active at once.",
+   "perks": [
+    {
+     "id": "fishing.tideborn-sense",
+     "name": "Tideborn Sense",
+     "ranks": [
+      0
+     ],
+     "prereq": [],
+     "effect": "Fishing supplies show which water you're in.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "fishing.jargon-of-the-trade",
+     "name": "Jargon of the Trade",
+     "ranks": [
+      15,
+      20,
+      30
+     ],
+     "prereq": [],
+     "effect": "Fish sell for 10%, 15%, then 20% more to fishermen and fish vendors.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "fishing.swift-cast",
+     "name": "Swift Cast",
+     "ranks": [
+      25,
+      35,
+      50
+     ],
+     "prereq": [],
+     "effect": "Cast 20%, 40%, then 60% faster.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "fishing.fishmaster",
+     "name": "Fishmaster",
+     "ranks": [
+      40,
+      55,
+      70
+     ],
+     "prereq": [],
+     "effect": "Better odds of uncommon and rare fish.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "fishing.salvager",
+     "name": "Salvager",
+     "ranks": [
+      40,
+      55,
+      70
+     ],
+     "prereq": [],
+     "effect": "Better odds of uncommon and rare junk.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "fishing.shiny-baubles",
+     "name": "Shiny Baubles",
+     "ranks": [
+      75
+     ],
+     "prereq": [],
+     "effect": "Once a day, catch only fish for 2 minutes, even at fished-out spots.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "fishing.drag-hooks",
+     "name": "Drag Hooks",
+     "ranks": [
+      75
+     ],
+     "prereq": [],
+     "effect": "Once a day, catch only junk for 2 minutes.",
+     "ranksEstimated": false
+    },
+    {
+     "id": "fishing.double-catch",
+     "name": "Double Catch",
+     "ranks": [
+      90
+     ],
+     "prereq": [],
+     "effect": "50% chance to land two common or uncommon catches at once.",
+     "ranksEstimated": false
+    }
+   ]
   }
  }
 }
