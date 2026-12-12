@@ -759,14 +759,12 @@ footer p { margin: 4px 0; max-width: 80ch; }
     </div>
     <div class="sub" data-sub="spells" hidden>
     <div class="intro">
-      <h2>Spells</h2>
-      <p class="muted">Your preferred spells, as <strong>Expedite</strong> by a milestone or <strong>Selected</strong> with no deadline. Court wizards sell Novice and Apprentice tomes; Adept tomes appear once that school reaches 40, Expert at 65, and Master spells come from the College's ritual quests, which need 90. The planner checks your perk plan against those levels and adds any quest a spell needs to the quest plan. Odin keeps that schedule for its spells; the Darenii and Kittytail packs have their own merchants and drops, shown when you pick a source.</p>
+      <h2>Spell disciplines</h2>
+      <p class="muted">Pick the kinds of magic this character focuses on, as <strong>Expedite</strong> by a milestone or <strong>Selected</strong> with no deadline. The Core disciplines are Odin's version of each school; the specialties follow the class report and gather the Darenii and Kittytail packs by theme, so a spell can turn up in more than one. Open a discipline to see its spells and where their tomes come from.</p>
     </div>
     <div class="milestones" id="spellTally"></div>
-    <div class="row" id="spellFilter" role="radiogroup" aria-label="Show spells"></div>
-    <div class="field"><label class="label" for="spellPack">Spell source</label><select id="spellPack"></select></div>
-    <div class="box" id="spellPackInfo" hidden></div>
-    <div class="field"><label class="label" for="spellSearch">Search spells</label><input type="search" id="spellSearch" class="search" placeholder="Name or effect, such as cloak or paralyze" autocomplete="off"></div>
+    <div class="row" id="spellFilter" role="radiogroup" aria-label="Show disciplines"></div>
+    <div class="field"><label class="label" for="spellSearch">Search</label><input type="search" id="spellSearch" class="search" placeholder="Discipline, spell or effect, such as moonlight or paralyze" autocomplete="off"></div>
     <div class="gear-sets" id="spellList"></div>
     </div>
     <div class="sub" data-sub="buffs" hidden>
@@ -1268,17 +1266,20 @@ footer p { margin: 4px 0; max-width: 80ch; }
   });
 
   // ---------- Perk data (data/perks.json) ----------
-  let PERKDATA, STONEDATA, SHOUTDATA, GEARDATA, ALCHDATA, SCROLLDATA, QUESTDATA, HOUSEDATA, SPELLDATA, BUFFDATA, IDDATA, COLLDATA, SPEEDDATA, DEITYDATA, MODDATA;
+  let PERKDATA, STONEDATA, SHOUTDATA, GEARDATA, ALCHDATA, SCROLLDATA, QUESTDATA, HOUSEDATA, SPELLDATA, BUFFDATA, IDDATA, COLLDATA, SPEEDDATA, DEITYDATA, MODDATA, DISCDATA;
   try {
     const get = async f => { const res = await fetch('data/' + f, { cache: 'no-cache' }); if (!res.ok) throw new Error(f); return res.json(); };
-    [PERKDATA, STONEDATA, SHOUTDATA, GEARDATA, ALCHDATA, SCROLLDATA, QUESTDATA, HOUSEDATA, SPELLDATA, BUFFDATA, IDDATA, COLLDATA, SPEEDDATA, DEITYDATA, MODDATA] = await Promise.all(['perks', 'stones', 'shouts', 'gear', 'alchemy', 'scrolls', 'quests', 'household', 'spells', 'buffs', 'ids', 'collections', 'speedrun', 'deities', 'modlist'].map(n => get(n + '.json')));
+    [PERKDATA, STONEDATA, SHOUTDATA, GEARDATA, ALCHDATA, SCROLLDATA, QUESTDATA, HOUSEDATA, SPELLDATA, BUFFDATA, IDDATA, COLLDATA, SPEEDDATA, DEITYDATA, MODDATA, DISCDATA] = await Promise.all(['perks', 'stones', 'shouts', 'gear', 'alchemy', 'scrolls', 'quests', 'household', 'spells', 'buffs', 'ids', 'collections', 'speedrun', 'deities', 'modlist', 'disciplines'].map(n => get(n + '.json')));
   } catch (e) {
     document.querySelector('main').innerHTML = `<div class="box"><h2>The game data didn't load</h2><p>The planner reads its game data from the <code>data</code> folder next to this page, and <code>${esc(e.message)}</code> didn't load. Check that every file from the download is in that folder and reload the page.</p></div>`;
     return;
   }
   const STONES = STONEDATA.stones, STN = Object.fromEntries(STONES.map(s => [s.id, s]));
   const SHOUTS = SHOUTDATA.shouts, SH = Object.fromEntries(SHOUTS.map(s => [s.id, s]));
-  const SPELLS = SPELLDATA.spells, SPL = Object.fromEntries(SPELLS.map(s => [s.id, s]));
+  const SPELLS = SPELLDATA.spells, SPID = Object.fromEntries(SPELLS.map(s => [s.id, s]));
+  // the modded planner plans spell disciplines, not single spells: state.spells is keyed by discipline id
+  const DISCS = DISCDATA.disciplines, SPL = Object.fromEntries(DISCS.map(d => [d.id, d]));
+  const discSpells = d => d.spells.map(id => SPID[id]).filter(Boolean);
   const BUFFS = BUFFDATA.buffs, BF = Object.fromEntries(BUFFS.map(b => [b.id, b]));
   const COLLS = COLLDATA.collections, CL = Object.fromEntries(COLLS.map(c => [c.id, c]));
   const SPEED = SPEEDDATA.plans, SPDP = Object.fromEntries(SPEED.map(p => [p.id, p])), SPEED_IDS = new Set([...SPEED.flatMap(p => p.rows.map(r => r.id)), 'leg-alchemy', 'leg-smithing', 'leg-enchanting']);
@@ -1977,8 +1978,8 @@ footer p { margin: 4px 0; max-width: 80ch; }
 
     const md = v != null && state.mods[g.id];
     if (md && md.how === 'crafted' && g.staffCraft) {
-      const sp = SPELLS.find(s => s.name.toLowerCase() === g.staffCraft.spell.toLowerCase()), sv = sp && state.spells[sp.id];
-      if (sp && !sv) out.push(`Crafting this needs the spell ${sp.name}, which isn't in your spells yet.`);
+      const sp = SPELLS.find(s => s.name.toLowerCase() === g.staffCraft.spell.toLowerCase()), sv = sp && DISCS.some(d => state.spells[d.id] && d.spells.includes(sp.id));
+      if (sp && !sv) out.push(`Crafting this needs the spell ${sp.name}, which isn't in any of your spell disciplines yet.`);
     }
     if (md && md.how === 'crafted') {
       const fp = forgePerk(g.forge);
@@ -2123,7 +2124,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
   function moveOptions(kind) {
     const mine = [];
     if (kind === 'shout') SHOUTS.filter(x => state.shouts[x.id]).forEach(x => mine.push(x.name));
-    if (kind === 'spell') SPELLS.filter(x => state.spells[x.id]).forEach(x => mine.push(x.name));
+    if (kind === 'spell') [...new Set(DISCS.filter(d => state.spells[d.id]).flatMap(d => discSpells(d).map(x => x.name)))].sort().forEach(x => mine.push(x));
     if (kind === 'potion' || kind === 'poison') state.potions.filter(x => EFF[x.effects[0]].positive === (kind === 'potion')).forEach(x => mine.push(potionName(x.effects)));
     if (kind === 'enchant') Object.values(state.mods).forEach(md => (md.ench || []).forEach(e => e && mine.push(e)));
     if (kind === 'power') {
@@ -2305,64 +2306,59 @@ footer p { margin: 4px 0; max-width: 80ch; }
     $('buffFilter').querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
     renderBuffs();
   });
-  // ---------- Loadout: spells ----------
+  // ---------- Loadout: spell disciplines ----------
   const SCHOOLS = [['alteration', 'Alteration'], ['conjuration', 'Conjuration'], ['destruction', 'Destruction'], ['illusion', 'Illusion'], ['restoration', 'Restoration']];
   const TIER_ORDER = ['Novice', 'Apprentice', 'Adept', 'Expert', 'Master', 'Other', 'Power'];
+  const TIER_LABEL = { Power: 'Lesser powers', Other: 'Level not given' };
   const PACKS = SPELLDATA.packs || [], PACK = Object.fromEntries(PACKS.map(p => [p.name, p]));
-  let spellPack = '';
-  const TOME_SKILL = { Adept: 40, Expert: 65, Master: 90 };   // when tomes are sold / the ritual quest opens
   let spellFilter = 'all';
-  const spellBy = m => SPELLS.filter(s => state.spells[s.id]?.tier === 'expedite' && state.spells[s.id].m <= m);
-  function spellIssues(s) {
-    const v = state.spells[s.id]; if (!v) return [];
-    const out = [], need = TOME_SKILL[s.tier];
-    if (v.tier === 'expedite' && need && (s.dlc === 'base' || s.pack === 'Odin')) {
-      const lv = skillLevels(state.picks, state.race, v.m)[s.school];
-      if (lv < need) out.push(`${s.tier} ${SK[s.school].name} spells need ${SK[s.school].name} ${need}${s.tier === 'Master' ? ' for the ritual quest' : ' before tomes are sold'}; your plan reaches ${lv} by level ${v.m}.`);
-    }
-    if (s.dlc === 'dawnguard' && state.dgSide === 'none') out.push('Dawnguard spell; you chose not to play Dawnguard.');
-    if (s.quest) { const q = pickAlt([s.quest]); if (!q) { const any = findQuest(s.quest); out.push(`Comes from ${s.quest}, which is left out: ${any ? sideBlock(any) || questConflict(any) : 'not in the quest data.'}`); } }
-    return out;
+  const spellBy = m => DISCS.filter(s => state.spells[s.id]?.tier === 'expedite' && state.spells[s.id].m <= m);
+  // a discipline is "early" if most of its main-school spells are Adept or higher and the plan keeps that school under 40
+  function spellIssues(d) {
+    const v = state.spells[d.id]; if (!v || v.tier !== 'expedite') return [];
+    const main = d.schools[0], sp = discSpells(d).filter(s => s.school === main && TIER_ORDER.indexOf(s.tier) < 5);
+    const high = sp.filter(s => ['Adept', 'Expert', 'Master'].includes(s.tier)).length;
+    const lv = skillLevels(state.picks, state.race, v.m)[main];
+    return sp.length && high / sp.length > 0.5 && lv < 40 ? [`Most of ${d.name}'s ${SK[main].name} spells are Adept or higher, which usually needs ${SK[main].name} around 40; your plan reaches ${lv} by level ${v.m}.`] : [];
   }
   function renderSpells() {
-    const ps = $('spellPack');
-    if (!ps.children.length) {
-      const grp = a => PACKS.filter(p => p.author === a).map(p => `<option value="${esc(p.name)}">${esc(p.name)} (${p.count})</option>`).join('');
-      ps.innerHTML = `<option value="">All sources (${SPELLS.length})</option>${['Odin', 'Vanilla'].filter(n => PACK[n]).map(n => `<option value="${n}">${n === 'Vanilla' ? 'Vanilla, unchanged by Odin' : 'Odin (vanilla spells rebalanced, plus new ones)'} (${PACK[n].count})</option>`).join('')}<optgroup label="Darenii">${grp('Darenii')}</optgroup><optgroup label="Kittytail">${grp('Kittytail')}</optgroup>`;
-    }
-    const pk = PACK[spellPack], info = $('spellPackInfo');
-    info.hidden = !pk;
-    if (pk) info.innerHTML = `<h3 style="margin:0">${esc(pk.name)} <span class="muted" style="font-weight:400">· ${esc(pk.author)}</span></h3><p style="margin:0">${esc(pk.desc)}</p>${pk.where ? `<p class="muted" style="margin:0">Where to get them: ${esc(pk.where)}</p>` : ''}${pk.author === 'Darenii' && SPELLDATA.ascension ? `<p class="muted" style="margin:0">${esc(SPELLDATA.ascension)}</p>` : ''}${pk.url ? `<p style="margin:0"><a href="${esc(pk.url)}" target="_blank" rel="noopener">Mod page</a></p>` : ''}${!pk.count ? '<p class="muted" style="margin:0">No spells listed yet; the mod page couldn\'t be read.</p>' : ''}`;
-    if (!$('spellFilter').children.length) $('spellFilter').innerHTML = [['all', `All ${SPELLS.length}`], ...SCHOOLS, ['wanted', 'Chosen']].map(([k, l], i) => `<button class="chip" role="radio" data-f="${k}" aria-checked="${i === 0}">${l}</button>`).join('');
-    const sel = SPELLS.filter(s => state.spells[s.id]?.tier === 'selected');
+    if (!$('spellFilter').children.length) $('spellFilter').innerHTML = [['all', `All ${DISCS.length}`], ['Core', 'Core schools'], ['Specialty', 'Specialties'], ['wanted', 'Chosen']].map(([k, l], i) => `<button class="chip" role="radio" data-f="${k}" aria-checked="${i === 0}">${l}</button>`).join('');
+    const sel = DISCS.filter(s => state.spells[s.id]?.tier === 'selected');
     $('spellTally').innerHTML = MS.map(m => {
       const by = spellBy(m), bad = by.filter(s => state.spells[s.id].m === m && spellIssues(s).length).length;
-      const schools = SCHOOLS.filter(([k]) => by.some(s => s.school === k)).map(([, l]) => l);
-      return `<div class="ms${bad ? ' under' : ''}"><div class="ms-head"><span class="ms-level">By level ${m}</span>${bad ? '<span class="pill under">Needs fixing</span>' : ''}</div>
-        <div class="ms-stats"><span><strong class="num">${by.length}</strong> spell${by.length === 1 ? '' : 's'}</span>${schools.length ? `<span>${schools.join(', ')}</span>` : ''}</div>
-        ${bad ? `<div class="warn">${bad} spell${bad === 1 ? '' : 's'} here can't be had by this level as planned.</div>` : `<div class="ms-note">${by.length ? esc(by.filter(s => state.spells[s.id].m === m).map(s => s.name).join(', ')) || 'Nothing new at this milestone.' : 'No spells to expedite by this milestone.'}</div>`}</div>`;
-    }).join('') + `<div class="ms"><div class="ms-head"><span class="ms-level">Selected</span></div><div class="ms-stats"><span><strong class="num">${sel.length}</strong> spell${sel.length === 1 ? '' : 's'}, no deadline</span></div>${sel.length ? `<div class="ms-note">${esc(sel.map(s => s.name).join(', '))}</div>` : ''}</div>`;
+      return `<div class="ms${bad ? ' under' : ''}"><div class="ms-head"><span class="ms-level">By level ${m}</span>${bad ? '<span class="pill under">Check skills</span>' : ''}</div>
+        <div class="ms-stats"><span><strong class="num">${by.length}</strong> discipline${by.length === 1 ? '' : 's'}</span></div>
+        ${bad ? `<div class="warn">${bad} discipline${bad === 1 ? '' : 's'} here may outpace your skill plan.</div>` : `<div class="ms-note">${by.length ? esc(by.filter(s => state.spells[s.id].m === m).map(s => s.name).join(', ')) || 'Nothing new at this milestone.' : 'No disciplines to expedite by this milestone.'}</div>`}</div>`;
+    }).join('') + `<div class="ms"><div class="ms-head"><span class="ms-level">Selected</span></div><div class="ms-stats"><span><strong class="num">${sel.length}</strong> discipline${sel.length === 1 ? '' : 's'}, no deadline</span></div>${sel.length ? `<div class="ms-note">${esc(sel.map(s => s.name).join(', '))}</div>` : ''}</div>`;
     const q = ($('spellSearch').value || '').trim().toLowerCase();
-    const list = SPELLS.filter(s => (!spellPack || s.pack === spellPack) && (spellFilter === 'all' || (spellFilter === 'wanted' ? state.spells[s.id] : s.school === spellFilter))
-      && (!q || [s.name, s.effect, s.pack || '', ...s.where].some(t => t.toLowerCase().includes(q))));
-    const row = s => {
-      const v = state.spells[s.id], cur = !v ? '' : v.tier === 'selected' ? 'sel' : 'e' + v.m, issues = spellIssues(s);
-      return `<div class="perk${v ? ' taken' : ''}"><div>
-        <div class="pn">${esc(s.name)}${s.dlc === 'mod' ? '' : sx(s.name)}${s.dlc !== 'base' && s.dlc !== 'mod' ? `<span class="tagd">${DLC[s.dlc] || s.dlc}</span>` : ''}${s.pack && s.pack !== 'Vanilla' && !(s.pack === 'Odin' && s.dlc === 'base') ? `<span class="tagd">${esc(s.pack.replace(/ Magic$/, ''))}</span>` : ''}${s.quest ? '<span class="tagd q">Quest</span>' : ''}${planned(s.school) ? '<span class="tagd fit">Fits your build</span>' : ''}</div>
-        <div class="pe">${esc(s.effect)}</div>
-        <div class="pr">${s.tier === 'Power' ? `Lesser power (${esc(SK[s.school].name)} pack)` : s.tier === 'Other' ? `${esc(SK[s.school].name)}, level not given` : `${esc(s.tier)} ${esc(SK[s.school].name)}`}${s.cost ? ` · ${esc(s.cost)} Magicka` : ''}${s.quest ? ` · Quest: ${esc(s.quest)}` : ''}</div>
-        ${s.where.length ? `<div class="pr">${esc(s.where.slice(0, 2).join(' · '))}</div>` : ''}
-        ${s.pack === 'Vanilla' && s.dlc === 'base' ? '<div class="pr">Not on Odin\'s spell list; Odin may have renamed or replaced it.</div>' : ''}
+    const hit = s => [s.name, s.effect, s.pack || ''].some(t => t.toLowerCase().includes(q));
+    const list = DISCS.filter(d => (spellFilter === 'all' || (spellFilter === 'wanted' ? state.spells[d.id] : d.group === spellFilter))
+      && (!q || [d.name, d.blurb, d.also].some(t => t.toLowerCase().includes(q)) || discSpells(d).some(hit)));
+    const spellRow = s => `<li><strong>${esc(s.name)}</strong>${s.pack && !['Odin', 'Vanilla'].includes(s.pack) ? ` <span class="tagd">${esc(s.pack.replace(/ Magic$/, ''))}</span>` : ''}${s.quest ? ' <span class="tagd q">Quest</span>' : ''} <span class="muted">${esc(s.effect)}</span></li>`;
+    const card = d => {
+      const v = state.spells[d.id], cur = !v ? '' : v.tier === 'selected' ? 'sel' : 'e' + v.m, issues = spellIssues(d), sp = discSpells(d);
+      const shown = q && !d.name.toLowerCase().includes(q) && ![d.blurb, d.also].some(t => t.toLowerCase().includes(q)) ? sp.filter(hit) : sp;
+      const schools = SCHOOLS.filter(([k]) => d.schools.includes(k));
+      const bySchool = schools.map(([k, l]) => [k, l, shown.filter(s => s.school === k)]).filter(([, , x]) => x.length);
+      const packs = d.packs.filter(n => PACK[n] && !['Odin', 'Vanilla'].includes(n));
+      const inner = bySchool.map(([k, l, x]) => `<h4 style="margin:.6rem 0 .2rem">${l} <span class="muted" style="font-weight:400">· ${x.length}</span></h4>` +
+          TIER_ORDER.map(t => [t, x.filter(s => s.tier === t)]).filter(([, y]) => y.length).map(([t, y]) => `<div class="pr" style="margin-top:.3rem">${TIER_LABEL[t] || t}</div><ul style="margin:.1rem 0 .3rem;padding-left:1.1rem">${y.map(spellRow).join('')}</ul>`).join('')).join('')
+        + (packs.length ? `<h4 style="margin:.8rem 0 .2rem">Where the pack spells come from</h4><ul style="margin:0;padding-left:1.1rem">${packs.map(n => { const pk = PACK[n]; return `<li><strong>${esc(n)}</strong> (${esc(pk.author)}): ${pk.where ? esc(pk.where) : 'see the mod page.'}${pk.url ? ` <a href="${esc(pk.url)}" target="_blank" rel="noopener">Mod page</a>` : ''}</li>`; }).join('')}</ul>` : '')
+        + (d.group === 'Core' ? '<p class="pr" style="margin-top:.6rem">Odin sells these through the usual court wizards and College vendors: Adept tomes appear once the school reaches about 40, Expert at 65, and Master spells come from the College ritual quests at 90.</p>' : '');
+      return `<div class="perk${v ? ' taken' : ''}" style="display:block"><div style="display:flex;gap:1rem;justify-content:space-between;align-items:flex-start"><div>
+        <div class="pn">${esc(d.name)}${d.group === 'Core' ? '<span class="tagd">Odin</span>' : ''}${schools.map(([k]) => planned(k) ? `<span class="tagd fit">${esc(SK[k].name)} planned</span>` : '').join('')}</div>
+        <div class="pe">${esc(d.blurb)}</div>
+        <div class="pr">${schools.map(([, l]) => l).join(', ')} · ${sp.length} spell${sp.length === 1 ? '' : 's'}${packs.length ? ` · ${packs.length} pack${packs.length === 1 ? '' : 's'}` : ''}</div>
+        ${d.also ? `<div class="pr">Also fits: ${esc(d.also)}</div>` : ''}
         ${issues.map(t => `<div class="pw">${esc(t)}</div>`).join('')}</div>
-        <div class="ranks"><label class="rank"><span class="rl">Want it</span><select class="${v ? 'on' : ''}" id="sp-${s.id}" data-spell="${s.id}" aria-label="${esc(s.name)}: plan">
-          <option value="">Not chosen</option>${MS.map(m => `<option value="e${m}"${cur === 'e' + m ? ' selected' : ''}>Expedite by ${m}</option>`).join('')}<option value="sel"${cur === 'sel' ? ' selected' : ''}>Selected</option></select></label></div></div>`;
+        <div class="ranks"><label class="rank"><span class="rl">Focus</span><select class="${v ? 'on' : ''}" id="sp-${d.id}" data-spell="${d.id}" aria-label="${esc(d.name)}: plan">
+          <option value="">Not chosen</option>${MS.map(m => `<option value="e${m}"${cur === 'e' + m ? ' selected' : ''}>Expedite by ${m}</option>`).join('')}<option value="sel"${cur === 'sel' ? ' selected' : ''}>Selected</option></select></label></div></div>
+        ${fold(`disc-${d.id}`, q && shown.length !== sp.length ? `Matching spells` : `Spells in ${d.name}`, inner, { count: shown.length, open: false, force: !!q && shown.length !== sp.length, cls: 'sub-fold' })}</div>`;
     };
-    const force = !!q || spellFilter !== 'all';
-    const groups = SCHOOLS.map(([k, l]) => [k, l, list.filter(s => s.school === k)]).filter(([, , l]) => l.length);
-    $('spellList').innerHTML = groups.length ? foldBar('spellList') + groups.map(([k, l, items]) => fold(`spell-${k}`, l,
-        TIER_ORDER.map(t => [t, items.filter(s => s.tier === t)]).filter(([, x]) => x.length).map(([t, x]) => fold(`spell-${k}-${t}`, t === 'Power' ? 'Lesser powers' : t === 'Other' ? 'Level not given' : t, `<div class="perks">${x.map(row).join('')}</div>`, { count: x.length, chosen: x.filter(s => state.spells[s.id]).length, open: false, force, cls: 'sub-fold' })).join(''),
-        { count: items.length, chosen: items.filter(s => state.spells[s.id]).length, open: false, force })).join('')
-      : `<div class="box"><p class="muted" style="margin:0">${q ? `Nothing matches "${esc(q)}".` : spellPack && spellFilter !== 'wanted' ? 'No spells listed for this source yet.' : 'No spells chosen yet. Pick some from All.'}</p></div>`;
+    const groups = [['Core', 'Core schools'], ['Specialty', 'Specialties']].map(([k, l]) => [k, l, list.filter(d => d.group === k)]).filter(([, , x]) => x.length);
+    $('spellList').innerHTML = groups.length ? groups.map(([k, l, items]) => fold(`discgrp-${k}`, l, `<div class="perks">${items.map(card).join('')}</div>`,
+        { count: items.length, chosen: items.filter(d => state.spells[d.id]).length, open: true, force: !!q || spellFilter !== 'all' })).join('')
+      : `<div class="box"><p class="muted" style="margin:0">${q ? `Nothing matches "${esc(q)}".` : 'No disciplines chosen yet. Pick some from All.'}</p></div>`;
   }
   $('spellList').addEventListener('change', e => {
     const el = e.target.closest('select[data-spell]'); if (!el) return;
@@ -2370,7 +2366,6 @@ footer p { margin: 4px 0; max-width: 80ch; }
     touch(); renderSpells(); renderSubtabs(); $(el.id)?.focus();
   });
   $('spellSearch').addEventListener('input', renderSpells);
-  $('spellPack').addEventListener('change', e => { spellPack = e.target.value; renderSpells(); });
   $('spellFilter').addEventListener('click', e => {
     const b = e.target.closest('[data-f]'); if (!b) return; spellFilter = b.dataset.f;
     $('spellFilter').querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
@@ -2706,10 +2701,12 @@ footer p { margin: 4px 0; max-width: 80ch; }
       const v = state.buffs[b.id]; if (!v) continue;
       for (const n of b.quests) { const q = pickAlt([n]); if (!q) { problems.push(`${b.name} comes from ${n}, which your sides or alignment leave out.`); continue; } (v.tier === 'selected' ? selectedShouts : out).push({ q, m: v.tier === 'selected' ? Infinity : v.m, label: `Buff: ${b.name}` }); }
     }
-    for (const s of SPELLS) {
-      const v = state.spells[s.id]; if (!v || !s.quest) continue;
-      const q = pickAlt([s.quest]); if (!q) { problems.push(`${s.name} comes from ${s.quest}, which your sides or alignment leave out.`); continue; }
-      (v.tier === 'selected' ? selectedShouts : out).push({ q, m: v.tier === 'selected' ? Infinity : v.m, label: `Spell: ${s.name}` });
+    for (const d of DISCS) {
+      const v = state.spells[d.id]; if (!v) continue;
+      for (const qn of [...new Set(discSpells(d).filter(s => s.quest).map(s => s.quest))]) {
+        const q = pickAlt([qn]); if (!q) { problems.push(`${d.name} includes spells from ${qn}, which your sides or alignment leave out.`); continue; }
+        (v.tier === 'selected' ? selectedShouts : out).push({ q, m: v.tier === 'selected' ? Infinity : v.m, label: `Spells: ${d.name}` });
+      }
     }
     out.forEach(t => { t.tier = 0; });   // everything above is needed by the build
     selectedShouts.forEach(t => { t.tier = 2; out.push(t); });   // shouts and spells with no deadline go in Selected
@@ -3347,7 +3344,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     const r = RC[state.race];
     const rows = MS.map(m => { const i = milestoneInfo(m), t = totals(m);
       const top = SKILLS.filter(s => i.lv[s.id] > startOf(state.race, s.id)).sort((a, b) => i.lv[b.id] - i.lv[a.id]).slice(0, 4).map(s => `${s.name} ${i.lv[s.id]}`).join(', ') || 'No perks planned yet';
-      return `<div><h3>Level ${m}</h3><dl><dt>Perks</dt><dd><span class="num">${i.used} of ${i.budget}</span> <span class="pill ${i.status}">${{ ok:'On track', over:'Ahead', under:'Needs fixing' }[i.status]}</span></dd><dt>Top skills</dt><dd>${top}</dd><dt>Attributes</dt><dd class="num">H ${t.h} · M ${t.m} · S ${t.s}</dd><dt>Stone</dt><dd>${STN[state.stones[m]]?.name || 'None chosen'} <span class="muted">(${STRETCH[m].toLowerCase()})</span></dd><dt>Shouts</dt><dd>${shoutBy(m).map(shoutLabel).join(', ') || 'None chosen'}</dd><dt>Spells</dt><dd>${spellBy(m).map(s => s.name).join(', ') || 'None chosen'}</dd><dt>Buffs</dt><dd>${buffBy(m).map(b => b.name).join(', ') || 'None chosen'}</dd></dl></div>`; }).join('');
+      return `<div><h3>Level ${m}</h3><dl><dt>Perks</dt><dd><span class="num">${i.used} of ${i.budget}</span> <span class="pill ${i.status}">${{ ok:'On track', over:'Ahead', under:'Needs fixing' }[i.status]}</span></dd><dt>Top skills</dt><dd>${top}</dd><dt>Attributes</dt><dd class="num">H ${t.h} · M ${t.m} · S ${t.s}</dd><dt>Stone</dt><dd>${STN[state.stones[m]]?.name || 'None chosen'} <span class="muted">(${STRETCH[m].toLowerCase()})</span></dd><dt>Shouts</dt><dd>${shoutBy(m).map(shoutLabel).join(', ') || 'None chosen'}</dd><dt>Spell disciplines</dt><dd>${spellBy(m).map(s => s.name).join(', ') || 'None chosen'}</dd><dt>Buffs</dt><dd>${buffBy(m).map(b => b.name).join(', ') || 'None chosen'}</dd></dl></div>`; }).join('');
     $('sheet').innerHTML = `<div><h3>${esc(state.name)}</h3><dl style="margin-top:8px">${state.gender ? `<dt>Gender</dt><dd>${state.gender === 'male' ? 'Male' : 'Female'}</dd>` : ''}<dt>Race</dt><dd>${r.name}</dd><dt>Alignment</dt><dd>${state.alignment === 'Neutral Neutral' ? 'True Neutral' : state.alignment}</dd><dt>Class</dt><dd>${ST[state.style].name}</dd>${state.creature ? `<dt>Curse</dt><dd>${CREATURE[state.creature.kind].name}, by level ${state.creature.m}</dd>` : ''}${state.survival ? '<dt>Survival Mode</dt><dd>On</dd>' : ''}<dt>Scroll use</dt><dd>${USE[state.scrollUse]}</dd><dt>Spider scrolls</dt><dd>${SPUSE[state.spiderUse]}</dd><dt>Sides</dt><dd>${esc(sidesText())}</dd>${GTIER.map(([t, tl]) => `<dt>${t === 'collect' ? 'Gear to collect' : tl + ' gear'}</dt><dd>${gearOf(t).map(g => esc(g.name) + (modText(g.id) ? ` (${esc(modText(g.id))})` : '')).join(', ') || 'None chosen'}</dd>`).join('')}<dt>Followers</dt><dd>${Object.keys(state.followers).map(id => FOL[id].name).join(', ') || 'None chosen'}</dd><dt>Spouse</dt><dd>${state.spouse ? `${SPO[state.spouse.id].name}, by level ${state.spouse.m}` : 'None chosen'}</dd><dt>Homes</dt><dd>${Object.keys(state.homes).map(id => HOM[id].name).join(', ') || 'None chosen'}</dd>${Object.keys(state.pets).length ? `<dt>Pets</dt><dd>${Object.keys(state.pets).map(id => PET[id].name).join(', ')}</dd>` : ''}<dt>Favorite potions</dt><dd>${state.potions.map(x => potionName(x.effects)).join('; ') || 'None chosen'}</dd><dt>Favorite food</dt><dd>${RECIPES.filter(r => state.food[r.id]).map(r => r.name).join(', ') || 'None chosen'}</dd>${state.scrollUse !== 'none' || state.spiderUse !== 'none' ? `<dt>Favorite scrolls</dt><dd>${[...SCROLLS.filter(s => state.scrolls[s.id]).map(s => 'Scroll of ' + s.name), ...SPIDERS.filter(s => state.spiders[s.id]).map(s => s.name)].join(', ') || 'None chosen'}</dd>` : ''}<dt>Quests</dt><dd>${(() => { const { plan } = buildQuestPlan(); const ids = Object.keys(plan); if (!ids.length) return 'None yet'; const n = t => ids.filter(id => plan[id].tier === t).length; return `${n(0)} to expedite, ${n(1)} priority, ${n(2)} selected; ${ids.filter(id => state.done[id]).length} done`; })()}</dd></dl></div>${rows}`;
     const lv = MS.map(m => skillLevels(state.picks, state.race, m));
     let only = false; try { only = localStorage.getItem('skm.sumOnly') === '1'; } catch {}
@@ -3462,7 +3459,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
         ${scrollsOn ? `<div><dt>Scroll use</dt><dd>${USE[state.scrollUse]}; spider scrolls ${SPUSE[state.spiderUse].toLowerCase()}</dd></div><div><dt>Favorite scrolls</dt><dd>${list([...SCROLLS.filter(s => state.scrolls[s.id]).map(s => 'Scroll of ' + s.name), ...SPIDERS.filter(s => state.spiders[s.id]).map(s => s.name)])}</dd></div>` : ''}
         <div><dt>Quests</dt><dd>${qn(0).length} expedite, ${qn(1).length} priority, ${qn(2).length} selected</dd></div>
         ${BUFFS.some(b => state.buffs[b.id]?.tier === 'selected') ? `<div><dt>Buffs, no deadline</dt><dd>${listCap(BUFFS.filter(b => state.buffs[b.id]?.tier === 'selected').map(b => b.name))}</dd></div>` : ''}
-        ${SPELLS.some(s => state.spells[s.id]?.tier === 'selected') ? `<div><dt>Spells, no deadline</dt><dd>${listCap(SPELLS.filter(s => state.spells[s.id]?.tier === 'selected').map(s => s.name))}</dd></div>` : ''}
+        ${DISCS.some(s => state.spells[s.id]?.tier === 'selected') ? `<div><dt>Spell disciplines, no deadline</dt><dd>${listCap(DISCS.filter(s => state.spells[s.id]?.tier === 'selected').map(s => s.name))}</dd></div>` : ''}
         ${SHOUTS.some(s => state.shouts[s.id]?.tier === 'selected') ? `<div><dt>Shouts, no deadline</dt><dd>${listCap(SHOUTS.filter(s => state.shouts[s.id]?.tier === 'selected').map(shoutLabel))}</dd></div>` : ''}
       </dl>
       <h2>Milestones</h2>
@@ -3471,7 +3468,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
         ${row('Attributes', info.map(({ t }) => `Health ${t.h} · Magicka ${t.m} · Stamina ${t.s}`))}
         ${row('Stone', MS.map(m => STN[state.stones[m]]?.name ? esc(STN[state.stones[m]].name) : '<span class="none">None</span>'))}
         ${row('New shouts', MS.map(m => list(SHOUTS.filter(s => state.shouts[s.id]?.tier === 'expedite' && state.shouts[s.id].m === m).map(shoutLabel))))}
-        ${row('New spells', MS.map(m => list(SPELLS.filter(s => state.spells[s.id]?.tier === 'expedite' && state.spells[s.id].m === m).map(s => s.name))))}
+        ${row('Spell disciplines', MS.map(m => list(DISCS.filter(s => state.spells[s.id]?.tier === 'expedite' && state.spells[s.id].m === m).map(s => s.name))))}
         ${row('New buffs', MS.map(m => list(BUFFS.filter(b => state.buffs[b.id]?.tier === 'expedite' && state.buffs[b.id].m === m).map(b => b.name))))}
       </tbody></table>
       ${gearOf('main').length || gearOf('incidental').length ? `<div class="ps-gear"><h2>Gear</h2><div class="ps-cols">${['main', 'incidental'].map(t => gearOf(t).length ? `<p><strong>${GTN[t]}:</strong> ${gearOf(t).map(g => esc(g.name) + (modText(g.id) ? ` <span class="muted">(${esc(modText(g.id))})</span>` : '')).join(', ')}</p>` : '').join('')}</div></div>` : ''}
@@ -3809,7 +3806,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     $('jStatus').textContent = `Loaded "${state.name}" with ${state.journal.length} journal entr${state.journal.length === 1 ? 'y' : 'ies'}.${kept ? ' Your previous character is under Saved builds on the Summary step.' : ''}`;
   });
   // ---------- About and credits ----------
-  const DATAFILES = [['Deities (Wintersun)', DEITYDATA], ['Modlist notes', MODDATA], ['Buffs', BUFFDATA], ['Spells', SPELLDATA], ['Perk trees', PERKDATA], ['Standing Stones', STONEDATA], ['Shouts', SHOUTDATA], ['Weapons and apparel', GEARDATA], ['Alchemy and food', ALCHDATA], ['Scrolls', SCROLLDATA], ['Quests', QUESTDATA], ['Followers, spouses and homes', HOUSEDATA], ['Collections', COLLDATA]];
+  const DATAFILES = [['Deities (Wintersun)', DEITYDATA], ['Modlist notes', MODDATA], ['Buffs', BUFFDATA], ['Spells', SPELLDATA], ['Spell disciplines', DISCDATA], ['Perk trees', PERKDATA], ['Standing Stones', STONEDATA], ['Shouts', SHOUTDATA], ['Weapons and apparel', GEARDATA], ['Alchemy and food', ALCHDATA], ['Scrolls', SCROLLDATA], ['Quests', QUESTDATA], ['Followers, spouses and homes', HOUSEDATA], ['Collections', COLLDATA]];
   const linkify = t => esc(t).replace(/https?:\/\/[^\s,;)]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${decodeURIComponent(u.replace(/^https?:\/\/(en\.uesp\.net\/wiki\/|elderscrolls\.fandom\.com\/wiki\/)?/, '')).replace(/_/g, ' ')}</a>`);
   $('credits').innerHTML = DATAFILES.map(([name, d]) => `<li><strong>${name}</strong>${d.asOf ? ` <span class="muted">· data from ${esc(d.asOf)}</span>` : ''}<div class="src">${linkify(d.license || '')}</div></li>`).join('');
   const openAbout = () => { const d = $('about'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); $('aboutClose').focus(); };
